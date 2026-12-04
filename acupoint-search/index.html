@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経穴検索｜症状別 経穴データベース（試作）</title>
+<meta name="description" content="鍼灸師・学生のための症状別経穴検索ツール。WHO標準経穴部位に準拠した主要経穴の部位・主治・注意を収録。">
+<style>
+:root{
+  --ink:#22303a; --ink-soft:#4a5a66; --paper:#f7f5f1; --card:#ffffff;
+  --teal:#0e5a5e; --teal-dark:#0a4144; --teal-soft:#e3efee;
+  --accent:#b98a2f; --line:#ddd6cb; --warn-bg:#fdf3e3; --warn-line:#e3c98f;
+  --danger:#a33b2e;
+  --radius:10px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
+  line-height:1.65;
+}
+header.site{
+  background:var(--teal-dark); color:#f2efe9; padding:20px 16px 16px;
+  border-bottom:4px solid var(--accent);
+}
+header.site .wrap{max-width:960px; margin:0 auto;}
+header.site h1{margin:0; font-size:1.45rem; letter-spacing:.06em; font-weight:700;}
+header.site h1 .sub{font-size:.82rem; font-weight:400; letter-spacing:.02em; opacity:.85; display:block; margin-top:4px;}
+header.site p.audience{margin:8px 0 0; font-size:.8rem; opacity:.8;}
+.disclaimer{
+  background:var(--warn-bg); border-bottom:1px solid var(--warn-line);
+  font-size:.8rem; color:#6b5518; padding:8px 16px;
+}
+.disclaimer .wrap{max-width:960px; margin:0 auto;}
+main{max-width:960px; margin:0 auto; padding:16px 16px 48px;}
+nav.tabs{display:flex; gap:8px; margin:8px 0 16px; flex-wrap:wrap;}
+nav.tabs button{
+  flex:1 1 auto; min-width:104px; padding:10px 8px; font-size:.95rem;
+  background:var(--card); color:var(--ink-soft); border:1px solid var(--line);
+  border-radius:var(--radius); cursor:pointer; font-family:inherit;
+}
+nav.tabs button.active{background:var(--teal); color:#fff; border-color:var(--teal); font-weight:700;}
+.searchbox{display:flex; gap:8px; margin-bottom:14px;}
+.searchbox input{
+  flex:1; padding:12px 14px; font-size:1rem; border:1px solid var(--line);
+  border-radius:var(--radius); background:#fff; font-family:inherit; min-width:0;
+}
+.searchbox input:focus{outline:2px solid var(--teal); outline-offset:0;}
+h2.section{font-size:1.05rem; margin:20px 0 10px; color:var(--teal-dark); border-left:4px solid var(--teal); padding-left:8px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+.chip{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:12px 12px; cursor:pointer; text-align:left; font-family:inherit; font-size:.98rem; color:var(--ink);
+}
+.chip:hover{border-color:var(--teal);}
+.chip small{display:block; color:var(--ink-soft); font-size:.75rem; margin-top:2px;}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 16px; margin-bottom:10px; cursor:pointer; text-align:left; width:100%; font-family:inherit; color:var(--ink);
+}
+.card:hover{border-color:var(--teal);}
+.card .pt-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.card .pt-name{font-size:1.2rem; font-weight:700;}
+.card .pt-reading{color:var(--ink-soft); font-size:.85rem;}
+.card .pt-code{
+  margin-left:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem;
+  background:var(--teal-soft); color:var(--teal-dark); border-radius:6px; padding:2px 8px; font-weight:700;
+}
+.card .pt-loc{font-size:.9rem; color:var(--ink-soft); margin-top:6px;}
+.tag{
+  display:inline-block; font-size:.72rem; border:1px solid var(--teal); color:var(--teal-dark);
+  border-radius:999px; padding:1px 8px; margin:4px 4px 0 0; background:#fff;
+}
+.tag.cat{border-color:var(--accent); color:#7d5c14;}
+.note-box{
+  background:var(--teal-soft); border-radius:var(--radius); padding:12px 14px; font-size:.92rem; margin:12px 0 16px;
+}
+.note-box b{color:var(--teal-dark);}
+.meridian-group{margin-bottom:18px;}
+.meridian-group h3{
+  font-size:1rem; margin:0 0 8px; padding:8px 12px; background:var(--teal-soft);
+  border-radius:8px; color:var(--teal-dark);
+}
+.meridian-group h3 .code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; opacity:.75; margin-left:6px;}
+.empty{color:var(--ink-soft); font-size:.92rem; padding:16px 4px;}
+.count{font-size:.82rem; color:var(--ink-soft); margin:4px 0 10px;}
+dialog#detail{
+  border:none; border-radius:14px; padding:0; max-width:640px; width:calc(100% - 24px);
+  max-height:88vh; box-shadow:0 12px 40px rgba(20,30,35,.35);
+}
+dialog#detail::backdrop{background:rgba(25,35,40,.5);}
+.dlg-inner{padding:20px 20px 24px; overflow-y:auto; max-height:88vh;}
+.dlg-inner h2{margin:0; font-size:1.5rem;}
+.dlg-inner .reading{color:var(--ink-soft); font-size:.9rem;}
+.dlg-inner .code{
+  font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--teal-soft); color:var(--teal-dark);
+  border-radius:6px; padding:2px 8px; font-weight:700; font-size:.9rem;
+}
+.dlg-inner h4{margin:16px 0 4px; font-size:.86rem; color:var(--teal-dark); letter-spacing:.05em;}
+.dlg-inner p{margin:0; font-size:.95rem;}
+.dlg-inner ul{margin:0; padding-left:1.2em; font-size:.95rem;}
+.dlg-inner .caution{
+  background:#fbeeec; border:1px solid #e5b6ae; border-radius:8px; padding:10px 12px; font-size:.9rem; color:#6e2318;
+}
+.dlg-inner .source{font-size:.78rem; color:var(--ink-soft); margin-top:14px; border-top:1px solid var(--line); padding-top:8px;}
+.dlg-close{
+  float:right; border:1px solid var(--line); background:#fff; border-radius:8px;
+  padding:6px 12px; cursor:pointer; font-family:inherit; font-size:.85rem;
+}
+footer.site{
+  border-top:1px solid var(--line); padding:20px 16px 40px; font-size:.8rem; color:var(--ink-soft);
+}
+footer.site .wrap{max-width:960px; margin:0 auto;}
+footer.site h3{font-size:.9rem; color:var(--ink); margin:0 0 6px;}
+footer.site ul{margin:0 0 12px; padding-left:1.2em;}
+.hidden{display:none !important;}
+@media (max-width:560px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));}
+  header.site h1{font-size:1.25rem;}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1>経穴検索<span class="sub">症状別 経穴データベース ― 試作版</span></h1>
+    <p class="audience">鍼灸師・鍼灸学生のための臨床参考ツール／部位はWHO標準経穴部位に準拠</p>
+  </div>
+</header>
+<div class="disclaimer">
+  <div class="wrap">本ツールは学習・臨床の参考資料です。診断・治療の代替ではありません。実際の施術は患者の状態を確認し、施術者の判断と責任のもとで行ってください。部位・適応には出典を付していますが、最終確認は原典・教科書でお願いします。</div>
+</div>
+<main>
+  <nav class="tabs" role="tablist">
+    <button id="tab-symptom" class="active" type="button">症状から探す</button>
+    <button id="tab-point" type="button">経穴を探す</button>
+    <button id="tab-meridian" type="button">経絡別一覧</button>
+  </nav>
+
+  <section id="view-symptom">
+    <div class="searchbox">
+      <input id="symptom-search" type="search" placeholder="症状名で絞り込み（例：腰、頭痛、冷え）" autocomplete="off">
+    </div>
+    <p class="count" id="symptom-count"></p>
+    <div class="grid" id="symptom-grid"></div>
+    <div id="symptom-result"></div>
+  </section>
+
+  <section id="view-point" class="hidden">
+    <div class="searchbox">
+      <input id="point-search" type="search" placeholder="穴名・読み・コードで検索（例：合谷、ごうこく、LI4）" autocomplete="off">
+    </div>
+    <p class="count" id="point-count"></p>
+    <div id="point-list"></div>
+  </section>
+
+  <section id="view-meridian" class="hidden">
+    <div id="meridian-list"></div>
+  </section>
+</main>
+
+<dialog id="detail">
+  <div class="dlg-inner" id="detail-inner"></div>
+</dialog>
+
+<footer class="site">
+  <div class="wrap">
+    <h3>主な出典</h3>
+    <ul id="source-list"></ul>
+    <h3>このツールについて</h3>
+    <p>収録経穴の部位は、WHO西太平洋地域事務局『WHO標準経穴部位』（日本語版：医道の日本社）の定義に準拠し、日本の標準的鍼灸教育で用いられる部位表現・主治・特定穴分類と照合しています。各経穴の詳細画面に出典メモを記載しています。本ツールは試作版です。データの誤りに気づかれた場合は原典を正としてください。</p>
+    <p>© 2026 MADAYS</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+let DATA = null;
+const $ = (s) => document.querySelector(s);
+
+function kana(s){ return (s||"").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-0x60)); }
+function norm(s){ return kana((s||"").toLowerCase().replace(/\s+/g,"")); }
+
+fetch("dataset.json")
+  .then(r => { if(!r.ok) throw new Error("dataset load failed"); return r.json(); })
+  .then(d => { DATA = d; init(); })
+  .catch(() => {
+    document.querySelector("main").innerHTML =
+      '<p class="empty">データ（dataset.json）を読み込めませんでした。公開ページから開いているか確認してください。</p>';
+  });
+
+function pointByCode(code){ return DATA.points.find(p => p.code === code); }
+function meridianName(code){
+  const m = DATA.meridians.find(m => m.code === code);
+  return m ? m.name : code;
+}
+
+function tagsHtml(p){
+  let h = "";
+  (p.categories||[]).forEach(c => { h += '<span class="tag cat">'+esc(c)+'</span>'; });
+  return h;
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function pointCard(p){
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "card";
+  btn.innerHTML =
+    '<div class="pt-head"><span class="pt-name">'+esc(p.name)+'</span>' +
+    '<span class="pt-reading">'+esc(p.reading)+'</span>' +
+    '<span class="pt-code">'+esc(p.code)+'</span></div>' +
+    '<div class="pt-loc">'+esc(p.location)+'</div>' +
+    '<div>'+tagsHtml(p)+'</div>';
+  btn.addEventListener("click", () => openDetail(p.code));
+  return btn;
+}
+
+function openDetail(code){
+  const p = pointByCode(code); if(!p) return;
+  let h = '<button class="dlg-close" type="button" id="dlg-close-btn">閉じる</button>';
+  h += '<h2>'+esc(p.name)+' <span class="reading">'+esc(p.reading)+'</span></h2>';
+  h += '<p><span class="code">'+esc(p.code)+'</span>　'+esc(meridianName(p.meridian))+'</p>';
+  if(p.categories && p.categories.length){
+    h += '<div>'+tagsHtml(p)+'</div>';
+  }
+  h += '<h4>部位</h4><p>'+esc(p.location)+'</p>';
+  if(p.howTo){ h += '<h4>取穴の目安</h4><p>'+esc(p.howTo)+'</p>'; }
+  if(p.indications && p.indications.length){
+    h += '<h4>主治（代表的な適応）</h4><ul>';
+    p.indications.forEach(i => { h += '<li>'+esc(i)+'</li>'; });
+    h += '</ul>';
+  }
+  if(p.caution){ h += '<h4>施術上の注意</h4><div class="caution">'+esc(p.caution)+'</div>'; }
+  if(p.source){ h += '<p class="source">出典メモ：'+esc(p.source)+'</p>'; }
+  $("#detail-inner").innerHTML = h;
+  const dlg = $("#detail");
+  $("#dlg-close-btn").addEventListener("click", () => dlg.close());
+  if(typeof dlg.showModal === "function"){ dlg.showModal(); } else { dlg.setAttribute("open",""); }
+}
+$("#detail").addEventListener("click", (e) => {
+  if(e.target.id === "detail"){ e.target.close(); }
+});
+
+/* ---------- 症状ビュー ---------- */
+function renderSymptoms(filter){
+  const grid = $("#symptom-grid"); grid.innerHTML = "";
+  const q = norm(filter);
+  const list = DATA.symptoms.filter(s => !q || norm(s.name).includes(q) || (s.keywords||[]).some(k => norm(k).includes(q)));
+  $("#symptom-count").textContent = "症状 " + list.length + " 件（全 " + DATA.symptoms.length + " 症状／収録経穴 " + DATA.points.length + " 穴）";
+  list.forEach(s => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.innerHTML = esc(s.name) + "<small>候補 " + s.points.length + " 穴</small>";
+    b.addEventListener("click", () => showSymptom(s.id));
+    grid.appendChild(b);
+  });
+  if(!list.length){ grid.innerHTML = '<p class="empty">該当する症状がありません。</p>'; }
+}
+function showSymptom(id){
+  const s = DATA.symptoms.find(x => x.id === id); if(!s) return;
+  const box = $("#symptom-result");
+  box.innerHTML = "";
+  const h = document.createElement("h2"); h.className = "section"; h.textContent = s.name + " ― 候補経穴";
+  box.appendChild(h);
+  if(s.note){
+    const n = document.createElement("div"); n.className = "note-box";
+    n.innerHTML = "<b>使い分けメモ：</b>" + esc(s.note);
+    box.appendChild(n);
+  }
+  s.points.forEach(code => {
+    const p = pointByCode(code);
+    if(p) box.appendChild(pointCard(p));
+  });
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------- 経穴ビュー ---------- */
+function renderPoints(filter){
+  const list = $("#point-list"); list.innerHTML = "";
+  const q = norm(filter);
+  const hits = DATA.points.filter(p => {
+    if(!q) return true;
+    return norm(p.name).includes(q) || norm(p.reading).includes(q) ||
+           p.code.toLowerCase() === q || p.code.toLowerCase().startsWith(q) ||
+           norm(meridianName(p.meridian)).includes(q);
+  });
+  $("#point-count").textContent = "経穴 " + hits.length + " 件";
+  if(!hits.length){ list.innerHTML = '<p class="empty">該当する経穴がありません。</p>'; return; }
+  hits.forEach(p => list.appendChild(pointCard(p)));
+}
+
+/* ---------- 経絡ビュー ---------- */
+function renderMeridians(){
+  const box = $("#meridian-list"); box.innerHTML = "";
+  DATA.meridians.forEach(m => {
+    const pts = DATA.points.filter(p => p.meridian === m.code);
+    if(!pts.length) return;
+    const g = document.createElement("div"); g.className = "meridian-group";
+    const h = document.createElement("h3");
+    h.innerHTML = esc(m.name) + '<span class="code">' + esc(m.code) + " ・ " + pts.length + "穴</span>";
+    g.appendChild(h);
+    pts.forEach(p => g.appendChild(pointCard(p)));
+    box.appendChild(g);
+  });
+}
+
+/* ---------- タブ ---------- */
+function switchTab(name){
+  ["symptom","point","meridian"].forEach(t => {
+    $("#view-"+t).classList.toggle("hidden", t !== name);
+    $("#tab-"+t).classList.toggle("active", t === name);
+  });
+}
+function init(){
+  const sl = $("#source-list");
+  (DATA.meta.sources||[]).forEach(s => {
+    const li = document.createElement("li"); li.textContent = s; sl.appendChild(li);
+  });
+  renderSymptoms("");
+  renderPoints("");
+  renderMeridians();
+  $("#symptom-search").addEventListener("input", e => renderSymptoms(e.target.value));
+  $("#point-search").addEventListener("input", e => renderPoints(e.target.value));
+  $("#tab-symptom").addEventListener("click", () => switchTab("symptom"));
+  $("#tab-point").addEventListener("click", () => switchTab("point"));
+  $("#tab-meridian").addEventListener("click", () => switchTab("meridian"));
+}
+</script>
+</body>
+</html>
