@@ -115,12 +115,12 @@ footer.site a{color:var(--accent);}
   <section id="view-home" class="view active">
     <img class="hero-img" src="img/hero.webp?v=20261204b" alt="指し棒を持って教えるミズーママと、元気に手を挙げるミズー">
     <div class="talk mama">
-      <img class="face" src="img/mama-face.webp?v=20261204b" alt="ママ">
+      <img class="face" src="img/mama-face.webp?v=20261204c" alt="ママ">
       <div class="bubble"><div class="who">ママ先生</div>
       <p>ようこそ、ツボ講座へ！ 体の「押すと気持ちいいスイッチ」＝ツボを覚えると、おうちで自分をケアできるんだよ。今日はどのお悩みにする？</p></div>
     </div>
     <div class="talk mizu">
-      <img class="face" src="img/mizu-face.webp" alt="ミズー">
+      <img class="face" src="img/mizu-face.webp?v=20261204c" alt="ミズー">
       <div class="bubble"><div class="who">ミズー</div>
       <p>はーい！ ぼくがみんなの代わりに質問する係だよ。ツボって痛くないの？ くすぐったくないの？</p></div>
     </div>
@@ -185,7 +185,7 @@ function showView(name){
   window.scrollTo({top:0});
 }
 function talk(who, text){
-  const face = who==="mama" ? "img/mama-face.webp?v=20261204b" : "img/mizu-face.webp";
+  const face = who==="mama" ? "img/mama-face.webp?v=20261204c" : "img/mizu-face.webp?v=20261204c";
   const name = who==="mama" ? "ママ先生" : "ミズー";
   return `<div class="talk ${who}"><img class="face" src="${face}" alt="${name}">
     <div class="bubble"><div class="who">${name}</div><p>${text}</p></div></div>`;
