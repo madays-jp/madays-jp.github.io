@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミズーママのツボ講座 | おうちで押せるツボをママとミズーが楽しく紹介</title>
+<meta name="description" content="肩こり・目の疲れ・眠れない夜に。家で自分で押せるツボを、ミズーママとミズーの掛け合いでやさしく紹介する講座です。ツボ検索つき。">
+<style>
+:root{
+  --cream:#fff8ec; --paper:#fffdf7; --ink:#4a3428; --ink-soft:#7a5c48;
+  --accent:#e2703a; --accent-soft:#fdeadb; --mama:#b0653a; --mizu:#3a6ea5;
+  --line:#f0ddc4; --warn-bg:#fff3f0; --warn-line:#e8a08d; --radius:18px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.7;}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 48px;}
+header.site{padding:28px 0 6px; text-align:center;}
+header.site .kicker{font-size:.85rem; color:var(--accent); font-weight:700; letter-spacing:.12em;}
+h1.title{font-size:2rem; margin:.15em 0 .1em; color:var(--ink);}
+h1.title .tsubo{color:var(--accent);}
+header.site .sub{color:var(--ink-soft); font-size:.95rem; margin:0;}
+.hero-img{width:100%; border-radius:24px; margin:18px 0 6px; box-shadow:0 6px 24px rgba(180,120,60,.18);}
+.view{display:none;}
+.view.active{display:block; animation:fade .25s ease;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+/* dialogue */
+.talk{display:flex; gap:10px; margin:14px 0; align-items:flex-start;}
+.talk .face{width:52px; height:52px; border-radius:50%; object-fit:cover; flex:none;
+  border:3px solid #fff; box-shadow:0 2px 8px rgba(120,80,40,.25); background:#fff;}
+.talk .bubble{background:#fff; border:2px solid var(--line); border-radius:16px; padding:10px 14px; position:relative; flex:1;}
+.talk .bubble::before{content:""; position:absolute; left:-9px; top:18px; width:14px; height:14px;
+  background:#fff; border-left:2px solid var(--line); border-bottom:2px solid var(--line); transform:rotate(45deg);}
+.talk .who{font-size:.78rem; font-weight:700; margin-bottom:2px;}
+.talk.mama .who{color:var(--mama);}
+.talk.mizu{flex-direction:row-reverse;}
+.talk.mizu .bubble{background:#eef5fc; border-color:#c9ddef;}
+.talk.mizu .bubble::before{left:auto; right:-9px; background:#eef5fc; border-color:#c9ddef;
+  border-left:none; border-bottom:none; border-right:2px solid #c9ddef; border-top:2px solid #c9ddef;}
+.talk.mizu .who{color:var(--mizu); text-align:right;}
+.talk p{margin:0;}
+/* category chips */
+.cats{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 6px;}
+.cat-chip{border:2px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+  padding:7px 16px; font-size:.95rem; font-weight:700; cursor:pointer; font-family:inherit;}
+.cat-chip.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+/* lesson cards */
+.lesson-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+@media (max-width:520px){.lesson-grid{grid-template-columns:1fr;}}
+.lesson-card{background:var(--paper); border:2px solid var(--line); border-radius:var(--radius);
+  padding:16px; cursor:pointer; text-align:left; font-family:inherit; width:100%; transition:transform .12s, box-shadow .12s;}
+.lesson-card:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(180,120,60,.15);}
+.lesson-card .lt{font-size:1.08rem; font-weight:800; color:var(--ink); margin:0 0 4px;}
+.lesson-card .lp{font-size:.85rem; color:var(--ink-soft); margin:0;}
+.lesson-card .tag{display:inline-block; font-size:.72rem; background:var(--accent-soft); color:var(--accent);
+  border-radius:999px; padding:2px 10px; font-weight:700; margin-bottom:8px;}
+/* buttons */
+.btn{display:inline-block; border:none; cursor:pointer; font-family:inherit; font-weight:800;
+  border-radius:999px; padding:12px 26px; font-size:1rem;}
+.btn-main{background:var(--accent); color:#fff; box-shadow:0 4px 12px rgba(226,112,58,.35);}
+.btn-sub{background:#fff; color:var(--ink); border:2px solid var(--line);}
+.back-btn{background:none; border:none; color:var(--accent); font-weight:800; font-size:1rem;
+  cursor:pointer; font-family:inherit; padding:8px 0;}
+/* lesson view */
+.lesson-img{width:100%; border-radius:20px; margin:10px 0; box-shadow:0 6px 20px rgba(180,120,60,.15);}
+.point-card{background:#fff; border:2px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin:14px 0;}
+.point-card h3{margin:0 0 2px; font-size:1.25rem;}
+.point-card h3 .reading{font-size:.85rem; color:var(--ink-soft); font-weight:600;}
+.point-card h3 .area{float:right; font-size:.72rem; background:var(--accent-soft); color:var(--accent);
+  border-radius:999px; padding:3px 10px; font-weight:700;}
+.point-card .row{margin:8px 0 0;}
+.point-card .row b{display:inline-block; background:var(--cream); border:1.5px solid var(--line);
+  border-radius:8px; padding:0 8px; font-size:.8rem; margin-right:6px; color:var(--ink-soft);}
+.warn{background:var(--warn-bg); border:1.5px solid var(--warn-line); border-radius:12px;
+  padding:8px 12px; font-size:.9rem; margin-top:10px;}
+.section-h{font-size:1.15rem; margin:26px 0 4px; display:flex; align-items:center; gap:8px;}
+.section-h::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--accent);}
+/* search */
+.search-box{width:100%; font-size:1.05rem; padding:13px 16px; border:2px solid var(--line);
+  border-radius:14px; font-family:inherit; background:#fff; color:var(--ink);}
+.search-box:focus{outline:none; border-color:var(--accent);}
+.result-item{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--line);
+  border-radius:14px; padding:12px 16px; margin:8px 0; cursor:pointer; font-family:inherit;}
+.result-item .rn{font-weight:800; font-size:1.05rem; color:var(--ink);}
+.result-item .rr{font-size:.82rem; color:var(--ink-soft);}
+.result-item .ra{float:right; font-size:.72rem; background:var(--accent-soft); color:var(--accent);
+  border-radius:999px; padding:3px 10px; font-weight:700;}
+.ind-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.ind-chips span{background:var(--cream); border:1.5px solid var(--line); border-radius:999px;
+  padding:2px 10px; font-size:.8rem;}
+.link-lesson{display:inline-block; margin:4px 6px 0 0; background:#eef5fc; color:var(--mizu);
+  border-radius:999px; padding:5px 14px; font-weight:700; font-size:.88rem; cursor:pointer; border:none; font-family:inherit;}
+/* disclaimer */
+.disclaimer{background:#fff; border:2px dashed var(--warn-line); border-radius:16px; padding:16px 18px;
+  font-size:.88rem; color:var(--ink-soft); margin-top:34px;}
+.disclaimer b{color:var(--ink);}
+footer.site{text-align:center; color:var(--ink-soft); font-size:.82rem; margin-top:26px;}
+footer.site a{color:var(--accent);}
+.cheer-img{width:100%; border-radius:24px; margin-top:26px; box-shadow:0 6px 24px rgba(180,120,60,.15);}
+.big-nav{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 4px;}
+.big-nav .btn{flex:1; text-align:center; min-width:200px;}
+.count-note{color:var(--ink-soft); font-size:.88rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="kicker">おうちでできる セルフケア講座</div>
+    <h1 class="title">ミズーママの<span class="tsubo">ツボ</span>講座</h1>
+    <p class="sub">ママが先生、ミズーが生徒。お悩み別のツボを、掛け合いで楽しく紹介します。</p>
+  </header>
+
+  <!-- ===== ホーム ===== -->
+  <section id="view-home" class="view active">
+    <img class="hero-img" src="img/hero.webp" alt="指し棒を持って教えるミズーママと、元気に手を挙げるミズー">
+    <div class="talk mama">
+      <img class="face" src="img/mama-face.webp" alt="ママ">
+      <div class="bubble"><div class="who">ママ先生</div>
+      <p>ようこそ、ツボ講座へ！ 体の「押すと気持ちいいスイッチ」＝ツボを覚えると、おうちで自分をケアできるんだよ。今日はどのお悩みにする？</p></div>
+    </div>
+    <div class="talk mizu">
+      <img class="face" src="img/mizu-face.webp" alt="ミズー">
+      <div class="bubble"><div class="who">ミズー</div>
+      <p>はーい！ ぼくがみんなの代わりに質問する係だよ。ツボって痛くないの？ くすぐったくないの？</p></div>
+    </div>
+
+    <div class="big-nav">
+      <button class="btn btn-main" onclick="showView('search')">🔍 ツボをさがす（名前・体の場所）</button>
+    </div>
+
+    <h2 class="section-h">お悩みから えらぶ</h2>
+    <div class="cats" id="cat-chips"></div>
+    <p class="count-note" id="lesson-count"></p>
+    <div class="lesson-grid" id="lesson-grid"></div>
+
+    <img class="cheer-img" src="img/cheer.webp" alt="バンザイして喜ぶミズーと拍手するママ">
+  </section>
+
+  <!-- ===== 講座 ===== -->
+  <section id="view-lesson" class="view">
+    <button class="back-btn" onclick="showView('home')">← 講座の一覧にもどる</button>
+    <h2 id="lesson-title" style="margin:4px 0 0; font-size:1.5rem;"></h2>
+    <img id="lesson-img" class="lesson-img" style="display:none" alt="">
+    <div id="lesson-body"></div>
+    <button class="back-btn" onclick="showView('home')">← 講座の一覧にもどる</button>
+  </section>
+
+  <!-- ===== ツボ検索 ===== -->
+  <section id="view-search" class="view">
+    <button class="back-btn" onclick="showView('home')">← トップにもどる</button>
+    <h2 style="margin:4px 0 10px; font-size:1.4rem;">ツボをさがす</h2>
+    <input id="search-input" class="search-box" type="search" placeholder="ツボの名前・読み方でさがす（例：あしさんり、合谷）">
+    <div class="cats" id="area-chips"></div>
+    <p class="count-note" id="search-count"></p>
+    <div id="search-results"></div>
+    <div id="point-detail"></div>
+  </section>
+
+  <div class="disclaimer">
+    <b>ご利用の前に：</b>この講座は、おうちでできるセルフケアの参考として、昔から使われてきたツボを紹介するものです。医療行為や治療の代わりにはなりません。ツボ押しは「痛気持ちいい」くらいの強さで、無理はしないでください。妊娠中の方は押してはいけないツボがあります（各ツボの注意を見てね）。痛みや不調が強いとき・長く続くとき・いつもと違う症状のときは、ツボに頼らず医療機関で相談してください。赤ちゃん・小さなお子さんには、押すのではなく優しくなでる・温める程度にしてください。
+  </div>
+
+  <footer class="site">
+    ミズーママのツボ講座（MADAYS）<br>
+    ツボの位置データはWHO標準経穴部位に基づいています。くわしい専門家向けデータは
+    <a href="../acupoint-search/">症状別 経穴検索（プロ向け）</a> へ。
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const PLAIN = window.KOZA_PLAIN || {};
+const LESSONS = window.KOZA_LESSONS || [];
+const CATS = window.KOZA_CATS || [];
+const AREAS = ["あたま・かお","くび・かた","て・うで","むね・おなか","せなか・こし","あし"];
+let ALL_POINTS = [];   // dataset.json から読み込む全366穴
+let pointByCode = {};
+let curCat = "all", curArea = "all";
+
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+name).classList.add("active");
+  window.scrollTo({top:0});
+}
+function talk(who, text){
+  const face = who==="mama" ? "img/mama-face.webp" : "img/mizu-face.webp";
+  const name = who==="mama" ? "ママ先生" : "ミズー";
+  return `<div class="talk ${who}"><img class="face" src="${face}" alt="${name}">
+    <div class="bubble"><div class="who">${name}</div><p>${text}</p></div></div>`;
+}
+function pointCard(code){
+  const base = pointByCode[code] || {};
+  const pl = PLAIN[code] || {};
+  const name = base.name || code, reading = base.reading || "";
+  const area = pl.area ? `<span class="area">${pl.area}</span>` : "";
+  const loc = pl.plain || base.howTo || base.location || "";
+  const press = pl.press || "指の腹でゆっくり、5秒押して5秒休む、を数回。痛気持ちいいくらいの強さで。";
+  const warn = pl.warn ? `<div class="warn">⚠️ ${pl.warn}</div>` : "";
+  return `<div class="point-card"><h3>${area}${name} <span class="reading">（${reading}）</span></h3>
+    <p class="row"><b>場所</b>${loc}</p>
+    <p class="row"><b>押し方</b>${press}</p>${warn}</div>`;
+}
+
+/* ---- ホーム：講座一覧 ---- */
+function renderCats(){
+  const el = document.getElementById("cat-chips");
+  el.innerHTML = `<button class="cat-chip ${curCat==='all'?'on':''}" onclick="setCat('all')">全部</button>` +
+    CATS.map(c=>`<button class="cat-chip ${curCat===c.id?'on':''}" onclick="setCat('${c.id}')">${c.emoji} ${c.label}</button>`).join("");
+}
+function setCat(id){ curCat=id; renderCats(); renderLessons(); }
+function renderLessons(){
+  const list = LESSONS.filter(l=>curCat==="all" || l.cat===curCat);
+  document.getElementById("lesson-count").textContent = `全${LESSONS.length}講座中 ${list.length}講座`;
+  document.getElementById("lesson-grid").innerHTML = list.map(l=>{
+    const cat = CATS.find(c=>c.id===l.cat) || {};
+    const pts = l.points.map(c=>(pointByCode[c]||{}).name || c).join("・");
+    return `<button class="lesson-card" onclick="openLesson('${l.id}')">
+      <span class="tag">${cat.emoji||""} ${cat.label||""}</span>
+      <p class="lt">${l.title}</p><p class="lp">ツボ：${pts}</p></button>`;
+  }).join("");
+}
+function openLesson(id){
+  const l = LESSONS.find(x=>x.id===id); if(!l) return;
+  document.getElementById("lesson-title").textContent = l.title;
+  const img = document.getElementById("lesson-img");
+  if(l.img){ img.src = "img/"+l.img+".webp"; img.style.display="block"; img.alt = l.title+"の場面イラスト"; }
+  else img.style.display="none";
+  document.getElementById("lesson-body").innerHTML =
+    talk("mizu", l.mizu) + talk("mama", l.mama) +
+    `<h3 class="section-h">今日のツボ</h3>` +
+    l.points.map(pointCard).join("") +
+    talk("mama", l.mama2);
+  showView("lesson");
+}
+
+/* ---- ツボ検索 ---- */
+function renderAreas(){
+  const el = document.getElementById("area-chips");
+  el.innerHTML = `<button class="cat-chip ${curArea==='all'?'on':''}" onclick="setArea('all')">体の場所：全部</button>` +
+    AREAS.map(a=>`<button class="cat-chip ${curArea===a?'on':''}" onclick="setArea('${a}')">${a}</button>`).join("");
+}
+function setArea(a){ curArea=a; renderAreas(); renderSearch(); }
+function areaOf(p){
+  const pl = PLAIN[p.code];
+  if(pl && pl.area) return pl.area;
+  const t = (p.location||"") + (p.howTo||"");
+  if(/頭|顔面|眉|眼|目|鼻|口|歯|耳|頬|顎|舌/.test(t)) return "あたま・かお";
+  if(/肩|頸|首/.test(t)) return "くび・かた";
+  if(/手|指|腕|肘|前腕|上腕/.test(t)) return "て・うで";
+  if(/胸|腹|臍|乳/.test(t)) return "むね・おなか";
+  if(/背|腰|仙骨|臀/.test(t)) return "せなか・こし";
+  if(/足|趾|膝|腿|踵|下腿|大腿/.test(t)) return "あし";
+  return "その他";
+}
+function renderSearch(){
+  const q = (document.getElementById("search-input").value||"").trim();
+  const box = document.getElementById("search-results");
+  document.getElementById("point-detail").innerHTML = "";
+  if(!ALL_POINTS.length){ box.innerHTML = "<p class='count-note'>データを読み込み中…</p>"; return; }
+  let list = ALL_POINTS.filter(p=>{
+    if(curArea!=="all" && areaOf(p)!==curArea) return false;
+    if(!q) return true;
+    return (p.name||"").includes(q) || (p.reading||"").includes(q) || (p.code||"").toLowerCase().includes(q.toLowerCase());
+  });
+  document.getElementById("search-count").textContent = `${list.length}件のツボ`;
+  box.innerHTML = list.slice(0,80).map(p=>{
+    const inKoza = PLAIN[p.code] ? "　⭐講座で紹介中" : "";
+    return `<button class="result-item" onclick="openPoint('${p.code}')">
+      <span class="ra">${areaOf(p)}</span>
+      <span class="rn">${p.name}</span> <span class="rr">（${p.reading}）${inKoza}</span></button>`;
+  }).join("") + (list.length>80 ? "<p class='count-note'>…多いので、名前で絞り込んでね。</p>" : "");
+}
+function openPoint(code){
+  const p = pointByCode[code]; if(!p) return;
+  const related = LESSONS.filter(l=>l.points.includes(code));
+  const ind = (p.indications||[]).map(i=>`<span>${i}</span>`).join("");
+  const rel = related.length ? `<p class="row"><b>出てくる講座</b></p>` +
+    related.map(l=>`<button class="link-lesson" onclick="openLesson('${l.id}')">${l.title}</button>`).join("") : "";
+  document.getElementById("point-detail").innerHTML =
+    pointCard(code) +
+    `<div class="point-card"><h3 style="font-size:1.05rem;">こんなお悩みに（昔からの使われ方）</h3>
+     <div class="ind-chips">${ind}</div>${rel}</div>`;
+  document.getElementById("point-detail").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---- 初期化 ---- */
+renderCats(); renderLessons(); renderAreas();
+document.getElementById("search-input").addEventListener("input", renderSearch);
+fetch("dataset.json").then(r=>r.json()).catch(()=>fetch("../acupoint-search/dataset.json").then(r=>r.json()))
+ .then(d=>{
+   ALL_POINTS = d.points || [];
+   ALL_POINTS.forEach(p=>pointByCode[p.code]=p);
+   renderLessons(); renderSearch();
+ })
+ .catch(()=>{ document.getElementById("search-count").textContent = "データの読み込みに失敗しました。通信環境を確認して、もう一度開いてみてください。"; });
+</script>
+</body>
+</html>
