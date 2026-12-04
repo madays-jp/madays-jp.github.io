@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>経穴検索｜症状別 経穴データベース（試作）</title>
-<meta name="description" content="鍼灸師・学生のための症状別経穴検索ツール。WHO標準361経穴と経外奇穴の部位・主治・注意を収録。">
+<meta name="description" content="鍼灸師・学生のための症状別経穴検索ツール。WHO標準361経穴と経外奇穴の部位・主治・注意、12分野・100症状の候補経穴を収録。">
 <style>
 :root{
   --ink:#22303a; --ink-soft:#4a5a66; --paper:#f7f5f1; --card:#ffffff;
@@ -83,6 +83,12 @@ h2.section{font-size:1.05rem; margin:20px 0 10px; color:var(--teal-dark); border
   border-radius:8px; color:var(--teal-dark);
 }
 .meridian-group h3 .code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; opacity:.75; margin-left:6px;}
+.catfilter{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
+.catfilter button{
+  padding:6px 12px; font-size:.85rem; background:var(--card); color:var(--ink-soft);
+  border:1px solid var(--line); border-radius:999px; cursor:pointer; font-family:inherit;
+}
+.catfilter button.active{background:var(--teal); color:#fff; border-color:var(--teal); font-weight:700;}
 .empty{color:var(--ink-soft); font-size:.92rem; padding:16px 4px;}
 .count{font-size:.82rem; color:var(--ink-soft); margin:4px 0 10px;}
 dialog#detail{
@@ -142,8 +148,9 @@ footer.site ul{margin:0 0 12px; padding-left:1.2em;}
     <div class="searchbox">
       <input id="symptom-search" type="search" placeholder="症状名で絞り込み（例：腰、頭痛、冷え）" autocomplete="off">
     </div>
+    <div class="catfilter" id="symptom-catfilter"></div>
     <p class="count" id="symptom-count"></p>
-    <div class="grid" id="symptom-grid"></div>
+    <div id="symptom-grid"></div>
     <div id="symptom-result"></div>
   </section>
 
@@ -245,19 +252,59 @@ $("#detail").addEventListener("click", (e) => {
 });
 
 /* ---------- 症状ビュー ---------- */
-function renderSymptoms(filter){
-  const grid = $("#symptom-grid"); grid.innerHTML = "";
-  const q = norm(filter);
-  const list = DATA.symptoms.filter(s => !q || norm(s.name).includes(q) || (s.keywords||[]).some(k => norm(k).includes(q)));
-  $("#symptom-count").textContent = "症状 " + list.length + " 件（全 " + DATA.symptoms.length + " 症状／収録経穴 " + DATA.points.length + " 穴）";
-  list.forEach(s => {
+let symptomCategory = "すべて";
+function symptomCategories(){
+  const cats = [];
+  DATA.symptoms.forEach(s => { if(s.category && !cats.includes(s.category)) cats.push(s.category); });
+  return cats;
+}
+function buildCatFilter(){
+  const box = $("#symptom-catfilter"); box.innerHTML = "";
+  ["すべて", ...symptomCategories()].forEach(cat => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "chip";
-    b.innerHTML = esc(s.name) + "<small>候補 " + s.points.length + " 穴</small>";
-    b.addEventListener("click", () => showSymptom(s.id));
-    grid.appendChild(b);
+    b.type = "button"; b.textContent = cat;
+    if(cat === symptomCategory) b.className = "active";
+    b.addEventListener("click", () => {
+      symptomCategory = cat;
+      box.querySelectorAll("button").forEach(x => x.classList.toggle("active", x.textContent === cat));
+      renderSymptoms($("#symptom-search").value);
+    });
+    box.appendChild(b);
   });
-  if(!list.length){ grid.innerHTML = '<p class="empty">該当する症状がありません。</p>'; }
+}
+function symptomChip(s){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip";
+  b.innerHTML = esc(s.name) + "<small>" + esc(s.category || "") + "・候補 " + s.points.length + " 穴</small>";
+  b.addEventListener("click", () => showSymptom(s.id));
+  return b;
+}
+function renderSymptoms(filter){
+  const container = $("#symptom-grid"); container.innerHTML = "";
+  const q = norm(filter);
+  const list = DATA.symptoms.filter(s =>
+    (symptomCategory === "すべて" || s.category === symptomCategory) &&
+    (!q || norm(s.name).includes(q) || (s.keywords||[]).some(k => norm(k).includes(q))));
+  $("#symptom-count").textContent = "症状 " + list.length + " 件（全 " + DATA.symptoms.length + " 症状／収録経穴 " + DATA.points.length + " 穴）";
+  if(!list.length){ container.innerHTML = '<p class="empty">該当する症状がありません。</p>'; return; }
+  if(!q && symptomCategory === "すべて"){
+    // 分野別にグループ表示
+    let cur = null, grid = null;
+    list.forEach(s => {
+      if(s.category !== cur){
+        cur = s.category;
+        const h = document.createElement("h2"); h.className = "section"; h.textContent = cur;
+        container.appendChild(h);
+        grid = document.createElement("div"); grid.className = "grid";
+        container.appendChild(grid);
+      }
+      grid.appendChild(symptomChip(s));
+    });
+  } else {
+    const grid = document.createElement("div"); grid.className = "grid";
+    list.forEach(s => grid.appendChild(symptomChip(s)));
+    container.appendChild(grid);
+  }
 }
 function showSymptom(id){
   const s = DATA.symptoms.find(x => x.id === id); if(!s) return;
@@ -319,6 +366,7 @@ function init(){
   (DATA.meta.sources||[]).forEach(s => {
     const li = document.createElement("li"); li.textContent = s; sl.appendChild(li);
   });
+  buildCatFilter();
   renderSymptoms("");
   renderPoints("");
   renderMeridians();
