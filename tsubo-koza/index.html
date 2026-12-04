@@ -113,9 +113,9 @@ footer.site a{color:var(--accent);}
 
   <!-- ===== ホーム ===== -->
   <section id="view-home" class="view active">
-    <img class="hero-img" src="img/hero.webp" alt="指し棒を持って教えるミズーママと、元気に手を挙げるミズー">
+    <img class="hero-img" src="img/hero.webp?v=20261204b" alt="指し棒を持って教えるミズーママと、元気に手を挙げるミズー">
     <div class="talk mama">
-      <img class="face" src="img/mama-face.webp" alt="ママ">
+      <img class="face" src="img/mama-face.webp?v=20261204b" alt="ママ">
       <div class="bubble"><div class="who">ママ先生</div>
       <p>ようこそ、ツボ講座へ！ 体の「押すと気持ちいいスイッチ」＝ツボを覚えると、おうちで自分をケアできるんだよ。今日はどのお悩みにする？</p></div>
     </div>
@@ -134,7 +134,7 @@ footer.site a{color:var(--accent);}
     <p class="count-note" id="lesson-count"></p>
     <div class="lesson-grid" id="lesson-grid"></div>
 
-    <img class="cheer-img" src="img/cheer.webp" alt="バンザイして喜ぶミズーと拍手するママ">
+    <img class="cheer-img" src="img/cheer.webp?v=20261204b" alt="バンザイして喜ぶミズーと拍手するママ">
   </section>
 
   <!-- ===== 講座 ===== -->
@@ -185,7 +185,7 @@ function showView(name){
   window.scrollTo({top:0});
 }
 function talk(who, text){
-  const face = who==="mama" ? "img/mama-face.webp" : "img/mizu-face.webp";
+  const face = who==="mama" ? "img/mama-face.webp?v=20261204b" : "img/mizu-face.webp";
   const name = who==="mama" ? "ママ先生" : "ミズー";
   return `<div class="talk ${who}"><img class="face" src="${face}" alt="${name}">
     <div class="bubble"><div class="who">${name}</div><p>${text}</p></div></div>`;
@@ -225,7 +225,7 @@ function openLesson(id){
   const l = LESSONS.find(x=>x.id===id); if(!l) return;
   document.getElementById("lesson-title").textContent = l.title;
   const img = document.getElementById("lesson-img");
-  if(l.img){ img.src = "img/"+l.img+".webp"; img.style.display="block"; img.alt = l.title+"の場面イラスト"; }
+  if(l.img){ img.src = "img/"+l.img+".webp?v=20261204b"; img.style.display="block"; img.alt = l.title+"の場面イラスト"; }
   else img.style.display="none";
   document.getElementById("lesson-body").innerHTML =
     talk("mizu", l.mizu) + talk("mama", l.mama) +
