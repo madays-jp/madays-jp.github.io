@@ -240,10 +240,22 @@
         letter-spacing: .14em; color: var(--ink); font-size: 15px;
       }
       footer p { margin: 4px 0; }
+
+      /* ---------- Language switch ---------- */
+      .lang-switch { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding-top: 14px; font-size: 12.5px; font-weight: 700; }
+      .lang-switch a, .lang-switch .cur {
+        display: inline-flex; align-items: center; padding: 2px 13px;
+        border: 1.5px solid var(--green); border-radius: 999px;
+        color: var(--green-deep); background: var(--card); text-decoration: none; line-height: 1.7;
+      }
+      .lang-switch .cur { background: var(--green-soft); }
     </style>
   </head>
   <body>
     <div class="wrap">
+      <nav class="lang-switch" aria-label="言語切り替え">
+        <span class="cur" aria-current="true">日本語</span><a href="index-en.html" hreflang="en">EN</a>
+      </nav>
 
       <!-- ================= Hero ================= -->
       <header class="hero">
@@ -364,6 +376,7 @@
           </a>
         </div>
         <p class="sec-lead" style="margin: 14px 0 0;">ブラウザゲーム「Mizu: Starpath」は<a href="https://madays-jp.github.io/mizu-starpath/" target="_blank" rel="noopener">こちら</a>から遊べます（登録不要）。</p>
+        <p class="sec-lead" style="margin: 6px 0 0;">各ゲームの紹介ページ「<a href="mizu-series.html">ミズーシリーズ</a>」もどうぞ。</p>
       </section>
 
       <!-- ================= Next ================= -->
