@@ -11,6 +11,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d7eef8">
     <title>MADAYS | Official Site</title>
+<link rel="canonical" href="https://madays.jp/index-en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MADAYS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MADAYS | Official Site">
+<meta property="og:description" content="MADAYS is an indie game developer making small, relaxing games featuring Mizu and his family — perfect for a short break in your day.">
+<meta property="og:url" content="https://madays.jp/index-en.html">
+<meta property="og:image" content="https://madays.jp/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MADAYS | Official Site">
+<meta name="twitter:description" content="MADAYS is an indie game developer making small, relaxing games featuring Mizu and his family — perfect for a short break in your day.">
+<meta name="twitter:image" content="https://madays.jp/icon-512.png">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -250,6 +262,9 @@
       }
       .lang-switch .cur { background: var(--green-soft); }
       .row-item .thumb { font-size: 14px; }
+      .play-links { display:flex; flex-wrap:wrap; gap:8px; }
+      .play-links a { display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-size:.92rem; font-weight:700; }
+      .play-links a:hover { background:var(--green-soft); }
     </style>
   </head>
   <body>
@@ -270,10 +285,11 @@
         <p class="intro">
           MADAYS is an indie game developer.
           I make calm puzzle and mini games starring Mizu, a 5-year-old boy, and his family —
-          games you can pause anytime — on the App Store and the web.
+          games you can pause anytime — on the App Store, Google Play and the web.
         </p>
         <nav class="hero-nav" aria-label="On this page">
           <a href="#games">Games</a>
+          <a href="#google-play">Google Play</a>
           <a href="#next">In Development</a>
           <a href="#goods">Stickers &amp; Shop</a>
           <a href="#about">About MADAYS</a>
@@ -283,7 +299,7 @@
       <!-- ================= Games ================= -->
       <section id="games">
         <div class="sec-head"><h2>Available Games</h2><span class="en">Games</span></div>
-        <p class="sec-lead">All games are free to play. Nothing rushes you in real time — enjoy them at your own pace.</p>
+        <p class="sec-lead">All games are free to play. Nothing rushes you in real time — enjoy them at your own pace. The icons below open the App Store; Android links are in the <a href="#google-play">Google Play</a> list right after.</p>
 
         <div class="game-icons">
           <a class="game-icon" href="https://apps.apple.com/app/id6835406940" target="_blank" rel="noopener">
@@ -418,6 +434,32 @@
             <span class="gsub">Train driving</span>
           </a>
         </div>
+
+        <div id="google-play">
+          <h3 style="margin:26px 0 6px;font-size:1.05rem;">On Google Play (Android)</h3>
+          <p class="sec-lead" style="margin:0 0 10px;">These 19 titles are also out on Google Play. Tap a name to open its store page.</p>
+          <nav class="play-links" aria-label="Google Play titles">
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.puttergolf" target="_blank" rel="noopener">Mizu Family Putter Golf</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.colorsort" target="_blank" rel="noopener">Mizu Family Color Sort</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.blockbuilder" target="_blank" rel="noopener">Mizu Family Block Builder</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.pigescape" target="_blank" rel="noopener">Mizu Ranch: Pig Escape!</a>
+            <a href="https://play.google.com/store/apps/details?id=io.madays.mizu.puzzle" target="_blank" rel="noopener">Mizu's Picture Puzzle</a>
+            <a href="https://play.google.com/store/apps/details?id=io.madays.mizu.lightgrid" target="_blank" rel="noopener">Mizu and the Light Grid</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.memorymatch" target="_blank" rel="noopener">Mizu Family Memory Match</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.mizuglobe" target="_blank" rel="noopener">Mizu's Globe</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.kaidanjanken" target="_blank" rel="noopener">Mizu Family Stair Janken</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.oyatsu" target="_blank" rel="noopener">Mizu's Snack Merge</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.hoshimichi" target="_blank" rel="noopener">Mizu and the Icy Star Path</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.pokopoko" target="_blank" rel="noopener">Mizu's Starry Sky Match</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.nyorotto" target="_blank" rel="noopener">Nyorotto Puzzle</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.truckbrake" target="_blank" rel="noopener">Pack Papa's Truck &amp; Stop It!</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.dreamlake" target="_blank" rel="noopener">Mizu Dream Lake</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.starrysteps" target="_blank" rel="noopener">Mizu: Starry Steps</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.yearprogress" target="_blank" rel="noopener">What % of the Year Is Today?</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.kondate" target="_blank" rel="noopener">Mizu Dinner Menu (Japanese)</a>
+            <a href="https://play.google.com/store/apps/details?id=jp.madays.ouchitenken" target="_blank" rel="noopener">Mizu Home Check (Japanese)</a>
+          </nav>
+        </div>
         <p class="sec-lead" style="margin: 14px 0 0;">You can also play the browser game “Mizu: Starpath” <a href="https://madays-jp.github.io/mizu-starpath/" target="_blank" rel="noopener">here</a> (no sign-up needed).</p>
         <p class="sec-lead" style="margin: 6px 0 0;">See also the <a href="mizu-series-en.html">Mizu Series</a> page, which introduces each game.</p>
       </section>
@@ -434,13 +476,13 @@
         </div>
 
         <ul class="dev-list">
-          <li>Mizu: Starry Steps <span class="st">In Review</span></li>
+          <li>Mizu: Starry Steps <span class="st">On Google Play · App Store in review</span></li>
           <li>Mizu: Dream Boat <span class="st">In Review</span></li>
           <li>Mizu Profile Scouter <span class="st">In Review</span></li>
           <li>Mizu Family Tsumitsumi Tower <span class="st">In Review</span></li>
           <li>Mizu Trash Day Calendar (lifestyle app) <span class="st">In Review</span></li>
-          <li>Mizu Dinner Menu (lifestyle app) <span class="st">In Review</span></li>
-          <li>Mizu Home Check (lifestyle app) <span class="st">In Review</span></li>
+          <li>Mizu Dinner Menu (lifestyle app) <span class="st">On Google Play · App Store in review</span></li>
+          <li>Mizu Home Check (lifestyle app) <span class="st">On Google Play · App Store in review</span></li>
           <li>SCREW TOY WORLD <span class="st">In Development</span></li>
           <li>Picture Logic <span class="st">In Development</span></li>
           <li>Pipe Connect &amp; more <span class="st">In Development</span></li>
@@ -468,13 +510,14 @@
             <span class="txt"><b>Mizu's Colored-Pencil Stickers</b><span>LINE stickers of Mizu in a colored-pencil style (8 stickers, ¥190).</span></span>
             <span class="arrow" aria-hidden="true">›</span>
           </a>
-          <div class="row-item" role="note">
+          <a class="row-item" href="fuji/">
             <span class="thumb" aria-hidden="true">Fuji</span>
             <span class="txt"><b>Today's Mt. Fuji</b><span>A page showing each morning's view of Mt. Fuji, based on live cameras at six spots including Lake Kawaguchi, plus the weather. Also posted every morning on Instagram and Threads.</span></span>
-          </div>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
           <a class="row-item" href="https://note.com/madays" target="_blank" rel="noopener">
             <span class="thumb" aria-hidden="true">Tale</span>
-            <span class="txt"><b>Short Stories</b><span>I also write short stories. All 28 tales in the “Little Stories of the Mizu Family” series are published on Kakuyomu and Alphapolis, with 21 of them also on note.</span></span>
+            <span class="txt"><b>Short Stories</b><span>I also write short stories. The “Little Stories of the Mizu Family” series keeps growing, with new tales added regularly on Kakuyomu, Alphapolis and note.</span></span>
             <span class="arrow" aria-hidden="true">›</span>
           </a>
           <div class="row-item" role="note">
