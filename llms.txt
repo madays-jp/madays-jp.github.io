@@ -1,0 +1,59 @@
+# MADAYS
+
+> MADAYS is a Japanese indie game developer creating the "Mizu Series": small, relaxing puzzle and mini games featuring Mizu and his family, plus handy everyday life apps. Games are free with ads and available on the App Store (iOS) and Google Play (Android).
+
+MADAYSは、ミズー一家が登場する小さなパズル・ミニゲーム「ミズーシリーズ」と、毎日の暮らしに使うアプリを作っている日本の個人開発者です。ゲームは広告付き無料で、App StoreとGoogle Playで公開しています。
+
+## Games and Apps / ゲーム・アプリ一覧
+
+- ミズー一家のパターゴルフ: 引いてはなすだけ。全100コースの小さなパターゴルフ。1日1回の「パターをさがせ！」も入ってます。 [App Store](https://apps.apple.com/app/mizu-pocket-greens/id6835406940) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.puttergolf)
+- ミズーのえあわせパズル: ミズーの世界の絵、100枚で遊ぶジグソーパズル。 [App Store](https://apps.apple.com/app/id6834699191) / [Google Play](https://play.google.com/store/apps/details?id=io.madays.mizu.puzzle)
+- ミズーと光のグリッド: マスをタップして光を切りかえる、100ステージのパズル。 [App Store](https://apps.apple.com/app/id6833907088) / [Google Play](https://play.google.com/store/apps/details?id=io.madays.mizu.lightgrid)
+- ミズー一家の神経衰弱: 絵柄40種、難易度6段階のカードあわせ。 [App Store](https://apps.apple.com/app/id6836664341) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.memorymatch)
+- ミズー牧場 ぶた脱出！: ぶたをタップで走らせる、全150面の脱出パズル。 [App Store](https://apps.apple.com/app/id6837985606) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.pigescape)
+- ミズーの地球儀: 地球儀を回して国と都市を当てる、全85面の地理クイズ。 [App Store](https://apps.apple.com/app/id6837947073) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.mizuglobe)
+- ミズー一家のいろソート: 色水を注ぎ分けてそろえる、全180ステージのソートパズル。 [App Store](https://apps.apple.com/app/id6838686262) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.colorsort)
+- ミズー一家の階段ジャンケン: 相手のクセを読んで勝ち進む、全100面のジャンケンパズル。 [App Store](https://apps.apple.com/app/id6838965504) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.kaidanjanken)
+- ミズーの どんなおやつができるかな！？: おやつを合わせて大きなケーキにしていく、全60ステージの合体パズル。 [App Store](https://apps.apple.com/app/id6839595308) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.oyatsu)
+- ミズーと氷のほしみち: 氷の上をすべって星をつなぐ、全100面のスライディングパズル。 [App Store](https://apps.apple.com/app/id6840328117) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.hoshimichi)
+- ミズーのほしぞらマッチ: 星空のブロックを3つそろえて消す、全60面のマッチパズル。ペットや着せ替えも楽しめます。 [App Store](https://apps.apple.com/app/id6840798981) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.pokopoko)
+- ミズーのスカウター: カメラで人やペットをかざすと戦闘力が出る、測定あそびアプリ。 [App Store](https://apps.apple.com/app/id6842417380)
+- にょろっとパズル: にょろっとした動物たちを出口へみちびく、全60面の脱出パズル。 [App Store](https://apps.apple.com/app/id6841191057) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.nyorotto)
+- ミズーパパの荷物を詰めてトラックを止めろ！！: 荷物の重さで止まる距離が変わる、全100面のトラックパズル。ちょうどいい重さに積んで、目標のゾーンにぴったり止めよう。 [App Store](https://apps.apple.com/app/id6841725539) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.truckbrake)
+- ミズー一家のブロック組み立て: お手本のモデルを見てブロックをそろえる、全72ステージの組み立てパズル。 [App Store](https://apps.apple.com/app/id6835848426) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.blockbuilder)
+- ミズーママのツボ講座: ママと一緒に、おうちで押せるツボを楽しく学ぼう。 [App Store](https://apps.apple.com/app/id6842978250)
+- ミズーのドリブル！溢れたおもちゃを蹴散らせ！！: あふれたおもちゃを蹴散らして、ゴールをねらうドリブルゲーム。 [App Store](https://apps.apple.com/app/id6843526692)
+- ミズーのスカイダイビング: 雲の上から飛び降りて、名所の真ん中をねらおう。 [App Store](https://apps.apple.com/app/id6843894584)
+- ミズーの夢物語 〜じょうろで湖作っちゃお〜: じょうろで水を注いで、1億リットルの湖を作ろう。 [App Store](https://apps.apple.com/app/id6844445844) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.dreamlake)
+- ミズーの飛行船 〜雲の海をわたる旅〜: 飛行船で雲の海をわたり、世界の名所をめぐろう。 [App Store](https://apps.apple.com/app/id6843913153)
+- そらいろ鉄道: 電車を運転して、駅にぴたりと停めよう。 [App Store](https://apps.apple.com/app/id6846947889)
+- ミズーのだるまさんがころんだ: ママが振り返る前に、こっそり近づいてプリンをゲットしよう。 [App Store](https://apps.apple.com/app/id6846586444)
+- ミズーと星色ステップ: 流れてくる音に合わせてタップすると、ステンドグラスに色がつく音楽ゲーム。全50曲。 [App Store](https://apps.apple.com/app/id6848431410) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.starrysteps)
+- ミズーの夢物語 ボートで世界一周しちゃえ〜: 長押しで漕いで、小さなボートで地球を一周しよう。 [App Store](https://apps.apple.com/app/id6848399604)
+- ミズー一家のつみつみタワー: タップでぐにゃぐにゃのミズーを落として、倒さずにタワーを積み上げる全100面。 [App Store](https://apps.apple.com/app/id6845422971)
+- ミズーのプロフィールスカウター: 写真から年齢層などを推定する、お遊びの測定アプリ。写真は端末の中だけです。 [App Store](https://apps.apple.com/app/id6843007021)
+- ミズーの献立: 開いた瞬間に、今日の夕ごはんが決まります。食材からも選べます。 [App Store](https://apps.apple.com/app/id6848648905) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.kondate)
+- ミズーのゴミ出しカレンダー: 明日の朝に出すものが、ひと目で分かります。お住まいの地域の収集日に合わせてお知らせします。 [App Store](https://apps.apple.com/app/id6848533355)
+- ミズーのおうち点検: おうちの点検や交換の時期を、忘れないようにお知らせします。 [Google Play](https://play.google.com/store/apps/details?id=jp.madays.ouchitenken)
+- ミズーのことし何％？: 今年が何％進んだかを、毎日ひと目で。 [App Store](https://apps.apple.com/app/id6845505309) / [Google Play](https://play.google.com/store/apps/details?id=jp.madays.yearprogress)
+
+Full list with English titles: https://madays.jp/mizu-series-en.html
+
+## Other Content / その他のコンテンツ
+
+- 今日の富士山 (Mt. Fuji today): daily Mt. Fuji visibility score, live cameras and forecast — https://madays.jp/fuji/
+- ミズーと氷のほしみち (browser game, free to play in the browser): https://madays.jp/mizu-starpath/
+- 絵本とぬりえ (picture books and a coloring book on Amazon Kindle): see the top page https://madays.jp/
+
+## Links / リンク
+
+- Official site (Japanese): https://madays.jp/
+- Official site (English): https://madays.jp/index-en.html
+- Game list (Japanese): https://madays.jp/mizu-series.html
+- Game list (English): https://madays.jp/mizu-series-en.html
+- X: https://x.com/madays_jp
+- Instagram: https://www.instagram.com/madays_jp/
+- Threads: https://www.threads.net/@madays_jp
+- YouTube: https://www.youtube.com/@madays_jp
+- TikTok: https://www.tiktok.com/@madays_jp
+- note: https://note.com/madays

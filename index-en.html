@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#d7eef8">
     <title>MADAYS | Official Site</title>
 <link rel="canonical" href="https://madays.jp/index-en.html">
+<link rel="alternate" hreflang="ja" href="https://madays.jp/">
+<link rel="alternate" hreflang="en" href="https://madays.jp/index-en.html">
+<link rel="alternate" hreflang="x-default" href="https://madays.jp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MADAYS">
 <meta property="og:locale" content="en_US">
@@ -266,7 +269,40 @@
       .play-links a { display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-size:.92rem; font-weight:700; }
       .play-links a:hover { background:var(--green-soft); }
     </style>
-  </head>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "MADAYS",
+      "url": "https://madays.jp/",
+      "logo": "https://madays.jp/icon-512.png",
+      "sameAs": [
+        "https://x.com/madays_jp",
+        "https://www.instagram.com/madays_jp/",
+        "https://www.threads.net/@madays_jp",
+        "https://www.youtube.com/@madays_jp",
+        "https://www.tiktok.com/@madays_jp",
+        "https://note.com/madays"
+      ],
+      "description": "MADAYS is a Japanese indie developer making small, relaxing games and handy everyday apps featuring Mizu and his family."
+    },
+    {
+      "@type": "WebSite",
+      "name": "MADAYS",
+      "url": "https://madays.jp/index-en.html",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "MADAYS",
+        "url": "https://madays.jp/"
+      }
+    }
+  ]
+}
+</script>
+</head>
   <body>
     <div class="wrap">
       <nav class="lang-switch" aria-label="Language">

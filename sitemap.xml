@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://madays.jp/</loc></url>
-  <url><loc>https://madays.jp/index-en.html</loc></url>
-  <url><loc>https://madays.jp/app-store.html</loc></url>
-  <url><loc>https://madays.jp/google-play.html</loc></url>
-  <url><loc>https://madays.jp/mizu-series.html</loc></url>
-  <url><loc>https://madays.jp/mizu-series-en.html</loc></url>
-  <url><loc>https://madays.jp/fuji/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://madays.jp/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ja" href="https://madays.jp/"/><xhtml:link rel="alternate" hreflang="en" href="https://madays.jp/index-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://madays.jp/"/></url>
+  <url><loc>https://madays.jp/index-en.html</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ja" href="https://madays.jp/"/><xhtml:link rel="alternate" hreflang="en" href="https://madays.jp/index-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://madays.jp/"/></url>
+  <url><loc>https://madays.jp/app-store.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://madays.jp/google-play.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://madays.jp/mizu-series.html</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ja" href="https://madays.jp/mizu-series.html"/><xhtml:link rel="alternate" hreflang="en" href="https://madays.jp/mizu-series-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://madays.jp/mizu-series.html"/></url>
+  <url><loc>https://madays.jp/mizu-series-en.html</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ja" href="https://madays.jp/mizu-series.html"/><xhtml:link rel="alternate" hreflang="en" href="https://madays.jp/mizu-series-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://madays.jp/mizu-series.html"/></url>
+  <url><loc>https://madays.jp/fuji/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
