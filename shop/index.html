@@ -316,6 +316,20 @@
         aspect-ratio: 3 / 4;
         box-shadow: 0 10px 30px rgba(30, 18, 4, 0.5);
       }
+      /* Framed photo on the wall (Mt. Fuji corner): CSS wood frame
+         around a landscape photo with a small caption plate. */
+      .poster.has-art.framed {
+        aspect-ratio: 4 / 3;
+        border: 5px solid #6e4a2f;
+        border-radius: 3px;
+      }
+      .poster .poster-caption {
+        position: absolute; left: 50%; bottom: 6%;
+        transform: translateX(-50%);
+        background: rgba(46, 32, 18, 0.85); color: #fdf6e3;
+        font-weight: 800; font-size: 1.9vh; letter-spacing: 0.08em;
+        padding: 0.15em 0.7em; border-radius: 3px; white-space: nowrap;
+      }
       .poster .poster-art-title {
         position: absolute;
         left: 9.3%; top: 7.2%;
@@ -692,12 +706,28 @@
         ];
         // Poster rectangles are in panorama image px (3072x1024): the left
         // wall by the window and the right wall past the counter.
+        var FUJI_GROUPS = [
+          { head: "毎日の富士山レポート", links: [
+            { label: "Instagramで見る", url: "https://www.instagram.com/madays_jp/" },
+            { label: "Threadsで見る", url: "https://www.threads.net/@madays_jp" }
+          ] },
+          { head: "富士山のたび", links: [
+            { label: "Agodaで宿を探してみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7JHOMQ+4X1W+5YJRM" },
+            { label: "Agodaで体験を探してみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+8F1NOY+4X1W+TRVYQ" }
+          ] }
+        ];
         var POSTERS = [
           {
             id: "oyakudachi", title: "暮らしのお役立ち", kind: "links",
             img: "poster-oyakudachi.jpg", artTitle: ["暮らしの", "お役立ち"],
             cx: 2595, cy: 320, w: 250, rect: [2470, 153, 250, 335],
             groups: OYAKURACHI_GROUPS, note: "広告・PRを含みます"
+          },
+          {
+            id: "fuji", title: "富士山コーナー", kind: "mixed",
+            img: "fuji-frame.jpg", framed: true, caption: "富士山",
+            cx: 2135, cy: 235, w: 250, rect: [2010, 140, 250, 190],
+            apps: [LIFE_APPS[4]], groups: FUJI_GROUPS, note: "広告・PRを含みます"
           }
         ];
         // Slot rectangles from targets.json shelves.slots (image px,
@@ -800,15 +830,24 @@
           el.style.width = (p.w / 3072 * 100) + "%";
           if (p.img) {
             el.classList.add("has-art");
+            if (p.framed) el.classList.add("framed");
             el.style.backgroundImage = "url(assets/" + p.img + ")";
-            var at = document.createElement("div");
-            at.className = "poster-art-title";
-            at.innerHTML = p.artTitle.map(function (t) {
-              var s = document.createElement("span");
-              s.textContent = t;
-              return s.outerHTML;
-            }).join("");
-            el.appendChild(at);
+            if (p.artTitle) {
+              var at = document.createElement("div");
+              at.className = "poster-art-title";
+              at.innerHTML = p.artTitle.map(function (t) {
+                var s = document.createElement("span");
+                s.textContent = t;
+                return s.outerHTML;
+              }).join("");
+              el.appendChild(at);
+            }
+            if (p.caption) {
+              var cap = document.createElement("div");
+              cap.className = "poster-caption";
+              cap.textContent = p.caption;
+              el.appendChild(cap);
+            }
             if (p.kind === "links") {
               var pr2 = document.createElement("div");
               pr2.className = "poster-pr";
@@ -871,7 +910,7 @@
           listNote.textContent = p.note || "";
           listNote.style.display = p.note ? "" : "none";
           listEntries.innerHTML = "";
-          if (p.kind === "apps") {
+          if (p.apps) {
             p.apps.forEach(function (app) {
               var row = document.createElement("div");
               row.className = "lp-app";
@@ -889,7 +928,8 @@
               row.appendChild(btns);
               listEntries.appendChild(row);
             });
-          } else {
+          }
+          if (p.groups) {
             p.groups.forEach(function (g) {
               var h = document.createElement("div");
               h.className = "lp-group";
