@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the artifact's routes and 404s. -->
+    <link rel="icon" href="../icon-192.png" />
+    <meta name="description" content="ドアを開けて店内を見回せる、MADAYSのバーチャルショップ。本棚とゲーム棚から、そのまま購入先やストアへ進めます。" />
+    <title>MADAYS バーチャルショップ</title>
+    <style>
+      /* Phone tap targets: at least 32px tall. */
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --teal: #1f6f83;
+        --teal-deep: #175263;
+        --wood: #8b5a2b;
+        --chip-bg: rgba(255, 252, 244, 0.92);
+        --chip-fg: #2c2118;
+        --chip-shadow: 0 4px 18px rgba(46, 30, 12, 0.28);
+        --page-bg: #efe6d4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --teal: #2b87a0;
+          --teal-deep: #227088;
+          --chip-bg: rgba(22, 32, 36, 0.9);
+          --chip-fg: #f2ede2;
+          --chip-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+          --page-bg: #131b1e;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      img { -webkit-user-drag: none; user-drag: none; }
+
+      #app { position: fixed; inset: 0; }
+
+      .view {
+        position: absolute; inset: 0;
+        opacity: 0; visibility: hidden;
+        transition: opacity 0.55s ease, visibility 0s linear 0.55s;
+        overflow: hidden;
+        background: var(--page-bg);
+      }
+      .view.active {
+        opacity: 1; visibility: visible;
+        transition: opacity 0.55s ease;
+      }
+
+      /* ---------- Entrance ---------- */
+      #entranceStage {
+        position: absolute;
+        will-change: transform, opacity;
+        transition: transform 0.9s ease, opacity 0.9s ease;
+      }
+      #view-entrance.leaving #entranceStage { transform: scale(1.22); opacity: 0; }
+      #entranceStage img.layer {
+        position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+        display: block;
+      }
+      /* The open-doorway photo, revealed only inside the doorway. */
+      #openLayer { clip-path: inset(36.2% 34% 11.7% 35.3%); }
+      /* Doors slide inside a wrapper clipped to the doorway frame, so they
+         disappear behind the frame edges like real automatic doors. */
+      #doorClip {
+        position: absolute;
+        left: 34.6%; top: 32.8%; width: 32.2%; height: 56%;
+        overflow: hidden;
+      }
+      #doorClip img {
+        position: absolute; top: 6.1%; height: 93%;
+        display: block;
+        transition: transform 1s cubic-bezier(0.55, 0.06, 0.35, 1);
+      }
+      #doorL { left: 2.2%; width: 46.3%; }
+      #doorR { left: 49.4%; width: 48.1%; }
+      #view-entrance.doors-open #doorL { transform: translateX(-104%); }
+      #view-entrance.doors-open #doorR { transform: translateX(104%); }
+      #doorBtn {
+        position: absolute;
+        left: 33%; top: 31%; width: 35.4%; height: 59.5%;
+        background: transparent; border: 0; padding: 0; margin: 0;
+        cursor: pointer;
+      }
+      #doorBtn:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+      /* Soft pulsing ring over the door centre. */
+      #doorPulse {
+        position: absolute;
+        left: 50.7%; top: 62.2%;
+        width: 64px; height: 64px;
+        margin: -32px 0 0 -32px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 0 2px rgba(31, 111, 131, 0.35), 0 0 22px rgba(255, 255, 255, 0.55);
+        pointer-events: none;
+        animation: pulse 2.2s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.72); opacity: 0.95; }
+        70% { transform: scale(1.25); opacity: 0; }
+        100% { transform: scale(1.25); opacity: 0; }
+      }
+      #view-entrance.doors-open #doorPulse,
+      #view-entrance.leaving #doorPulse { display: none; }
+
+      .hint-chip {
+        position: absolute;
+        left: 50%; transform: translateX(-50%);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 17px; font-weight: 700; letter-spacing: 0.04em;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      /* ---------- Panorama ---------- */
+      #panoView { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+      #panoView:active { cursor: grabbing; }
+      #panoView:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+      #panoTrack { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+      #panoTrack > img { display: block; height: 100%; pointer-events: none; }
+      .marker {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        display: flex; flex-direction: column; align-items: center; gap: 7px;
+        pointer-events: none;
+      }
+      .marker .dot {
+        width: 26px; height: 26px; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+        border: 2px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 0 0 3px rgba(31, 111, 131, 0.35), 0 0 18px 4px rgba(255, 244, 200, 0.75);
+        position: relative;
+      }
+      .marker .dot::after {
+        content: ""; position: absolute; inset: -2px; border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        animation: pulse 2.4s ease-out infinite;
+      }
+      .marker .tag {
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .bar {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+        padding: 14px 16px;
+        padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
+        pointer-events: none;
+      }
+      .bar > * { pointer-events: auto; }
+      .nav-btn {
+        appearance: none; border: 0; cursor: pointer;
+        background: var(--teal); color: #fff;
+        font: inherit; font-size: 17px; font-weight: 700; letter-spacing: 0.03em;
+        border-radius: 999px;
+        min-height: 48px; padding: 10px 22px;
+        white-space: nowrap;
+        box-shadow: 0 4px 16px rgba(20, 40, 48, 0.35);
+      }
+      .nav-btn:active { background: var(--teal-deep); }
+      .nav-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+      #dragHint {
+        margin-left: auto;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 14px; font-weight: 700; white-space: nowrap;
+        transition: opacity 0.8s ease;
+        pointer-events: none;
+      }
+      #dragHint.gone { opacity: 0; }
+
+      /* ---------- Scene ---------- */
+      /* The scene photo is staged at its native 1536x1024 aspect and
+         cover-fitted by JS, so shelf products can be pinned to the exact
+         slot rectangles from targets.json in image coordinates. */
+      #sceneStage { position: absolute; }
+      #sceneImg {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        display: block;
+      }
+      #view-scene.entered #sceneStage { animation: sceneIn 0.65s ease both; }
+      #slotLayer { position: absolute; inset: 0; }
+      .slot-item {
+        position: absolute;
+        appearance: none; border: 0; padding: 0; margin: 0;
+        background: transparent; cursor: pointer;
+      }
+      .slot-item img {
+        display: block; width: 100%; height: 100%;
+        object-fit: cover;
+        border-radius: 3px;
+        box-shadow: 0 2px 7px rgba(30, 18, 4, 0.4);
+        pointer-events: none;
+      }
+      .slot-item:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; z-index: 2; }
+
+      /* ---------- Product panel ---------- */
+      #productPanel {
+        position: absolute; left: 50%; transform: translateX(-50%);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 96px);
+        width: min(92vw, 400px);
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 20px;
+        padding: 18px 20px 14px;
+        text-align: center;
+        z-index: 5;
+      }
+      #productPanel[hidden] { display: none; }
+      #productPanel .p-title {
+        font-size: 19px; font-weight: 800; line-height: 1.45;
+        margin: 0 0 14px;
+      }
+      #productPanel .p-links {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      }
+      #productPanel .p-link {
+        background: var(--teal); color: #fff; text-decoration: none;
+        font-size: 16px; font-weight: 700; letter-spacing: 0.03em;
+        border-radius: 999px; min-height: 48px; padding: 10px 22px;
+        display: inline-flex; align-items: center;
+        box-shadow: 0 4px 14px rgba(20, 40, 48, 0.3);
+      }
+      #productPanel .p-link:active { background: var(--teal-deep); }
+      #productPanel .p-link:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+      #productPanel .p-close {
+        appearance: none; border: 0; cursor: pointer;
+        background: transparent; color: var(--chip-fg);
+        font: inherit; font-size: 15px; font-weight: 700;
+        margin-top: 10px; padding: 8px 18px; min-height: 40px;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      @keyframes sceneIn {
+        from { transform: scale(1.14); opacity: 0.4; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      .scene-note {
+        margin-left: auto;
+        display: flex; align-items: center; gap: 8px;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 14px; font-weight: 700; white-space: nowrap;
+        max-width: 62vw;
+      }
+      .scene-note img { width: 26px; height: 26px; display: block; }
+      @media (max-width: 480px) {
+        .scene-note { white-space: normal; text-align: left; border-radius: 18px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #doorPulse, .marker .dot::after { animation: none; }
+        #view-scene.entered #sceneStage { animation: none; }
+        .view, #entranceStage, #doorClip img { transition-duration: 0.15s; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Entrance -->
+      <section id="view-entrance" class="view active" aria-label="お店の入口">
+        <div id="entranceStage">
+          <img class="layer" src="assets/entrance-closed.jpg" alt="MADAYSのお店の入口。自動ドアが閉まっている" />
+          <img class="layer" id="openLayer" src="assets/entrance-open.jpg" alt="" aria-hidden="true" />
+          <div id="doorClip" aria-hidden="true">
+            <img id="doorL" src="assets/door-left.webp" alt="" />
+            <img id="doorR" src="assets/door-right.webp" alt="" />
+          </div>
+          <div id="doorPulse" aria-hidden="true"></div>
+          <button id="doorBtn" type="button" aria-label="ドアを開けて店内に入る"></button>
+        </div>
+        <div class="hint-chip">ドアをタップして入る</div>
+      </section>
+
+      <!-- Panorama -->
+      <section id="view-pano" class="view" aria-label="店内">
+        <div id="panoView" tabindex="0" role="application"
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、案内カウンターをタップすると近づけます。">
+          <div id="panoTrack">
+            <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" />
+          </div>
+        </div>
+        <div class="bar">
+          <button id="toEntranceBtn" class="nav-btn" type="button">← 入口にもどる</button>
+          <div id="dragHint">ドラッグで見回せます</div>
+        </div>
+      </section>
+
+      <!-- Scene (bookshelf / game shelf / counter close-up) -->
+      <section id="view-scene" class="view" aria-label="売り場">
+        <div id="sceneStage">
+          <img id="sceneImg" src="assets/books.jpg" alt="" />
+          <div id="slotLayer"></div>
+        </div>
+        <div id="productPanel" hidden role="dialog" aria-label="商品のご案内">
+          <p class="p-title" id="panelTitle"></p>
+          <div class="p-links" id="panelLinks"></div>
+          <button class="p-close" id="panelClose" type="button">とじる</button>
+        </div>
+        <div class="bar">
+          <button id="toPanoBtn" class="nav-btn" type="button">← 店内にもどる</button>
+          <div class="scene-note" id="sceneNote"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var views = {
+          entrance: document.getElementById("view-entrance"),
+          pano: document.getElementById("view-pano"),
+          scene: document.getElementById("view-scene")
+        };
+        function show(name) {
+          for (var k in views) views[k].classList.toggle("active", k === name);
+        }
+
+        /* ================= Entrance ================= */
+        var stage = document.getElementById("entranceStage");
+        function layoutEntrance() {
+          var vw = window.innerWidth, vh = window.innerHeight;
+          var s = Math.max(vw / 1536, vh / 1024);
+          var w = 1536 * s, h = 1024 * s;
+          stage.style.width = w + "px";
+          stage.style.height = h + "px";
+          stage.style.left = ((vw - w) / 2) + "px";
+          stage.style.top = ((vh - h) / 2) + "px";
+        }
+
+        var entering = false;
+        document.getElementById("doorBtn").addEventListener("click", function () {
+          if (entering) return;
+          entering = true;
+          views.entrance.classList.add("doors-open");
+          window.setTimeout(function () {
+            views.entrance.classList.add("leaving");
+            show("pano");
+            Pano.resetToCenter();
+            Pano.layout();
+          }, REDUCED ? 250 : 1250);
+          window.setTimeout(function () {
+            views.entrance.classList.remove("leaving", "doors-open");
+            entering = false;
+          }, REDUCED ? 600 : 2300);
+        });
+
+        document.getElementById("toEntranceBtn").addEventListener("click", function () {
+          show("entrance");
+        });
+
+        /* ================= Panorama ================= */
+        // Zone definitions from panorama-v1/targets.json (image px, 3072x1024).
+        // Shelf stock, from madays-shop-stock-20261227/manifest.md.
+        // Order is row-major: row 1 (top) columns 1-5, then row 2.
+        function bookLinks(url, label) { return [{ label: label, url: url }]; }
+        function gameLinks(ios, play) {
+          return [
+            { label: "App Store", url: ios },
+            { label: "Google Play", url: play }
+          ];
+        }
+        var BOOKS = [
+          { title: "ミズーのぬりえ", img: "book-nurie.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HX2KL72G", "Amazonで見る") },
+          { title: "パパのたんじょうび", img: "book-papa-tanjobi.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HWRCSXK8", "Amazonで見る") },
+          { title: "ママのかぜ", img: "book-mama-kaze.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HWRGS4NC", "Amazonで見る") },
+          { title: "5つめのプリン", img: "book-fifth-pudding.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HTKDZ789", "Amazonで見る") },
+          { title: "ミズーとパパのくつみがき", img: "novel-story48-kutsumigaki.jpg",
+            links: bookLinks("https://note.com/madays/n/n96192a1043cc", "noteで読む") },
+          { title: "ミズーとカレンダーのあと三日", img: "novel-story47-calendar.jpg",
+            links: bookLinks("https://note.com/madays/n/n1ba89fad126d", "noteで読む") },
+          { title: "ミズーと雪の足あと", img: "novel-story44-yuki-ashiato.jpg",
+            links: bookLinks("https://note.com/madays/n/nacbf898c5f37", "noteで読む") },
+          { title: "ミズーとクリスマスの星クッキー", img: "novel-story43-christmas-cookie.jpg",
+            links: bookLinks("https://note.com/madays/n/nbeb013090b9b", "noteで読む") },
+          { title: "ミズーと冷蔵庫の絵", img: "novel-story36-reizoko.jpg",
+            links: bookLinks("https://note.com/madays/n/n8b94ac00d5e7", "noteで読む") },
+          { title: "ミズーとこたつのみかん係", img: "novel-story35-kotatsu-mikan.jpg",
+            links: bookLinks("https://note.com/madays/n/n5b3e896c90cb", "noteで読む") }
+        ];
+        var GAMES = [
+          { title: "ミズー一家のパターゴルフ", img: "game-putter-golf.webp",
+            links: gameLinks("https://apps.apple.com/app/mizu-pocket-greens/id6835406940", "https://play.google.com/store/apps/details?id=jp.madays.puttergolf") },
+          { title: "ミズー一家のいろソート", img: "game-color-sort.webp",
+            links: gameLinks("https://apps.apple.com/app/id6838686262", "https://play.google.com/store/apps/details?id=jp.madays.colorsort") },
+          { title: "ミズー一家のブロック組み立て", img: "game-block-builder.webp",
+            links: gameLinks("https://apps.apple.com/app/id6835848426", "https://play.google.com/store/apps/details?id=jp.madays.blockbuilder") },
+          { title: "ミズーママのツボ講座", img: "game-tsubo-koza.webp",
+            links: gameLinks("https://apps.apple.com/app/id6842978250", "https://play.google.com/store/apps/details?id=jp.madays.tsubokoza") },
+          { title: "ミズー一家のつみつみタワー", img: "game-tsumitsumi-tower.webp",
+            links: gameLinks("https://apps.apple.com/app/id6845422971", "https://play.google.com/store/apps/details?id=jp.madays.tsumitsumi") },
+          { title: "にょろっとパズル", img: "game-nyorotto.webp",
+            links: gameLinks("https://apps.apple.com/app/id6841191057", "https://play.google.com/store/apps/details?id=jp.madays.nyorotto") },
+          { title: "ミズーのことし何％？", img: "game-year-progress.webp",
+            links: gameLinks("https://apps.apple.com/app/id6845505309", "https://play.google.com/store/apps/details?id=jp.madays.yearprogress") },
+          { title: "ミズーの富士山帳", img: "game-fujicho.webp",
+            links: gameLinks("https://apps.apple.com/app/id6850121008", "https://play.google.com/store/apps/details?id=jp.madays.fujicho") },
+          { title: "ミズー牧場 ぶた脱出！", img: "game-pig-escape.webp",
+            links: gameLinks("https://apps.apple.com/app/id6837985606", "https://play.google.com/store/apps/details?id=jp.madays.pigescape") },
+          { title: "ミズー一家の階段ジャンケン", img: "game-kaidan-janken.webp",
+            links: gameLinks("https://apps.apple.com/app/id6838965504", "https://play.google.com/store/apps/details?id=jp.madays.kaidanjanken") }
+        ];
+        // Slot rectangles from targets.json shelves.slots (image px,
+        // 1536x1024): cover = 95x152 on the bookshelf, icon = 140x140 on
+        // the game shelf, both 2 rows x 5 columns, row-major.
+        var COVER_SLOTS = [
+          [385, 398], [553, 398], [721, 398], [889, 398], [1057, 398],
+          [385, 628], [553, 628], [721, 628], [889, 628], [1057, 628]
+        ];
+        var ICON_SLOTS = [
+          [362, 410], [530, 410], [698, 410], [866, 410], [1034, 410],
+          [362, 640], [530, 640], [698, 640], [866, 640], [1034, 640]
+        ];
+
+        var ZONES = [
+          {
+            id: "books", label: "本棚", scene: "assets/books.jpg",
+            alt: "本棚の売り場",
+            note: "", basket: false, products: BOOKS, slots: COVER_SLOTS, slotW: 95, slotH: 152,
+            focus: [807, 568],
+            rects: [[438, 330, 738, 476], [718, 282, 180, 48]]
+          },
+          {
+            id: "games", label: "ゲーム棚", scene: "assets/games.jpg",
+            alt: "ゲーム棚の売り場",
+            note: "", basket: false, products: GAMES, slots: ICON_SLOTS, slotW: 140, slotH: 140,
+            focus: [1591, 568],
+            rects: [[1226, 330, 730, 476], [1500, 282, 184, 48]]
+          },
+          {
+            id: "counter", label: "案内カウンター", scene: "assets/counter.jpg",
+            alt: "案内カウンター",
+            note: "お買い物は各ストアでご案内します", basket: true,
+            focus: [2580, 723],
+            rects: [[1996, 600, 790, 246], [2004, 470, 168, 130], [2538, 504, 146, 96], [2684, 558, 58, 42]]
+          }
+        ];
+
+        var panoView = document.getElementById("panoView");
+        var track = document.getElementById("panoTrack");
+        var dragHint = document.getElementById("dragHint");
+
+        // Build hint markers at each zone's focus point.
+        ZONES.forEach(function (z) {
+          var m = document.createElement("div");
+          m.className = "marker";
+          m.style.left = (z.focus[0] / 3072 * 100) + "%";
+          m.style.top = (z.focus[1] / 1024 * 100) + "%";
+          m.innerHTML = '<span class="dot"></span><span class="tag"></span>';
+          m.querySelector(".tag").textContent = z.label;
+          track.appendChild(m);
+        });
+
+        var Pano = {
+          pan: 0, maxPan: 0, padX: 0, dispW: 0, viewW: 0,
+          // The position is kept as centerU: the normalised image coordinate
+          // (0..1 across the 3072px width) sitting at the centre of the
+          // viewport. The raw pixel pan is only ever derived from it, so
+          // when the frame size changes while a scene is open, layout()
+          // re-projects the same centre onto the new size and the zone in
+          // view (e.g. the counter) stays centred on return.
+          centerU: null,
+          layout: function () {
+            var W = panoView.clientWidth, H = panoView.clientHeight;
+            if (!W || !H) return;
+            this.dispW = 3 * H; // scale = H/1024, image is 3072 wide
+            this.padX = Math.max(0, (W - this.dispW) / 2);
+            this.maxPan = Math.max(0, this.dispW - W);
+            this.viewW = W;
+            if (this.centerU !== null) {
+              this.pan = clamp(this.centerU * this.dispW + this.padX - W / 2, 0, this.maxPan);
+            } else {
+              this.pan = clamp(this.pan, 0, this.maxPan);
+            }
+            track.style.width = this.dispW + "px";
+            this.apply();
+          },
+          resetToCenter: function () {
+            this.centerU = 0.5; // image centre (1536px)
+            this.layout();
+          },
+          apply: function () {
+            track.style.transform = "translate3d(" + (this.padX - this.pan) + "px,0,0)";
+            if (this.dispW > 0 && this.viewW > 0) {
+              this.centerU = (this.pan - this.padX + this.viewW / 2) / this.dispW;
+            }
+          }
+        };
+        function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+        // Drag with a little inertia; a short, still press counts as a tap.
+        // Active pointers are counted so a second finger (pinch) cancels the
+        // gesture outright: its release must never be read as a tap. A drag
+        // that strays past the threshold in any direction, vertical included,
+        // is marked moved in pointermove and likewise never becomes a tap.
+        var drag = null, rafId = null, vel = 0;
+        var activePointers = {}, pointerCount = 0, multiTouch = false;
+        function stopInertia() {
+          if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+          vel = 0;
+        }
+        function startInertia(v0) {
+          if (REDUCED) return;
+          vel = v0;
+          var last = performance.now();
+          function step(now) {
+            var dt = Math.min(50, now - last); last = now;
+            Pano.pan = clamp(Pano.pan + vel * dt, 0, Pano.maxPan);
+            Pano.apply();
+            vel *= Math.pow(0.12, dt / 1000); // friction
+            if (Math.abs(vel) > 0.004 && Pano.pan > 0 && Pano.pan < Pano.maxPan) {
+              rafId = requestAnimationFrame(step);
+            } else { rafId = null; vel = 0; }
+          }
+          rafId = requestAnimationFrame(step);
+        }
+
+        panoView.addEventListener("pointerdown", function (e) {
+          if (!Object.prototype.hasOwnProperty.call(activePointers, e.pointerId)) {
+            activePointers[e.pointerId] = true;
+            pointerCount++;
+          }
+          if (pointerCount > 1) {
+            // A second finger means a pinch, not a tap or a drag: drop any
+            // drag in progress so the release cannot open a shelf.
+            multiTouch = true;
+            drag = null;
+            stopInertia();
+            return;
+          }
+          stopInertia();
+          drag = {
+            id: e.pointerId, startX: e.clientX, startY: e.clientY,
+            startPan: Pano.pan, moved: false,
+            lastX: e.clientX, lastT: performance.now(), vel: 0
+          };
+          panoView.setPointerCapture(e.pointerId);
+        });
+        panoView.addEventListener("pointermove", function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dx = e.clientX - drag.startX;
+          var dy = e.clientY - drag.startY;
+          if (!drag.moved && Math.hypot(dx, dy) > 8) { // targets.json dragThresholdCssPx
+            drag.moved = true;
+            dragHint.classList.add("gone");
+          }
+          if (drag.moved) {
+            var now = performance.now();
+            var newPan = clamp(drag.startPan - dx, 0, Pano.maxPan);
+            var dt = now - drag.lastT;
+            if (dt > 0) drag.vel = (newPan - Pano.pan) / dt;
+            drag.lastX = e.clientX; drag.lastT = now;
+            Pano.pan = newPan;
+            Pano.apply();
+          }
+        });
+        function releasePointer(e) {
+          if (Object.prototype.hasOwnProperty.call(activePointers, e.pointerId)) {
+            delete activePointers[e.pointerId];
+            pointerCount--;
+          }
+          var wasMulti = multiTouch;
+          if (pointerCount === 0) multiTouch = false;
+          return wasMulti;
+        }
+        function endPointer(e) {
+          var wasMulti = releasePointer(e);
+          if (!drag || e.pointerId !== drag.id) return;
+          var wasDrag = drag.moved;
+          var v = drag.vel;
+          var x = e.clientX, y = e.clientY;
+          drag = null;
+          if (wasMulti) return; // the gesture involved a second finger: never a tap
+          if (wasDrag) { startInertia(v); return; }
+          handleTap(x, y);
+        }
+        panoView.addEventListener("pointerup", endPointer);
+        panoView.addEventListener("pointercancel", function (e) {
+          releasePointer(e);
+          if (drag && e.pointerId === drag.id) drag = null;
+        });
+
+        // Desktop wheel: look around with the wheel too.
+        panoView.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          stopInertia();
+          var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          Pano.pan = clamp(Pano.pan + d, 0, Pano.maxPan);
+          Pano.apply();
+          dragHint.classList.add("gone");
+        }, { passive: false });
+
+        // Keyboard: arrows pan, 1/2/3 jump to a shelf.
+        panoView.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") { stopInertia(); Pano.pan = clamp(Pano.pan - 140, 0, Pano.maxPan); Pano.apply(); }
+          else if (e.key === "ArrowRight") { stopInertia(); Pano.pan = clamp(Pano.pan + 140, 0, Pano.maxPan); Pano.apply(); }
+          else if (e.key >= "1" && e.key <= "3") { openScene(ZONES[Number(e.key) - 1]); }
+        });
+
+        function handleTap(clientX, clientY) {
+          var r = panoView.getBoundingClientRect();
+          var H = panoView.clientHeight;
+          // u / v per targets.json layout formulas.
+          var u = (clientX - r.left - Pano.padX + Pano.pan) / (3 * H);
+          var v = (clientY - r.top) / H;
+          var ix = u * 3072, iy = v * 1024;
+          for (var i = 0; i < ZONES.length; i++) {
+            var rects = ZONES[i].rects;
+            for (var j = 0; j < rects.length; j++) {
+              var rc = rects[j];
+              if (ix >= rc[0] && ix < rc[0] + rc[2] && iy >= rc[1] && iy < rc[1] + rc[3]) {
+                openScene(ZONES[i]);
+                return;
+              }
+            }
+          }
+        }
+
+        /* ================= Scenes ================= */
+        var sceneStage = document.getElementById("sceneStage");
+        var sceneImg = document.getElementById("sceneImg");
+        var sceneNote = document.getElementById("sceneNote");
+        var slotLayer = document.getElementById("slotLayer");
+
+        // Fit the 1536x1024 scene photo to the screen so slot percentages
+        // land on the painted shelf frames. Landscape screens get the
+        // centred cover-fit (like the entrance stage). On portrait screens
+        // the shelf scenes switch to the portrait crop defined in
+        // targets.json (shelves.portrait: x 228, width 1080) fitted whole,
+        // so all five columns of products stay on screen and tappable
+        // instead of the outer columns being cropped away.
+        var sceneFraming = "cover";
+        function layoutScene() {
+          var vw = window.innerWidth, vh = window.innerHeight;
+          var s, w, h, left, top;
+          if (sceneFraming === "shelf" && vw / vh < 1536 / 1024) {
+            s = Math.min(vw / 1080, vh / 1024);
+            w = 1536 * s; h = 1024 * s;
+            left = (vw - 1080 * s) / 2 - 228 * s;
+            top = (vh - h) / 2;
+          } else {
+            s = Math.max(vw / 1536, vh / 1024);
+            w = 1536 * s; h = 1024 * s;
+            left = (vw - w) / 2;
+            top = (vh - h) / 2;
+          }
+          sceneStage.style.width = w + "px";
+          sceneStage.style.height = h + "px";
+          sceneStage.style.left = left + "px";
+          sceneStage.style.top = top + "px";
+        }
+
+        /* ---------- Product panel ---------- */
+        var panel = document.getElementById("productPanel");
+        var panelTitle = document.getElementById("panelTitle");
+        var panelLinks = document.getElementById("panelLinks");
+        function openPanel(product) {
+          panelTitle.textContent = product.title;
+          panelLinks.innerHTML = "";
+          product.links.forEach(function (l) {
+            var a = document.createElement("a");
+            a.className = "p-link";
+            a.href = l.url;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = l.label;
+            panelLinks.appendChild(a);
+          });
+          panel.hidden = false;
+        }
+        function closePanel() { panel.hidden = true; }
+        document.getElementById("panelClose").addEventListener("click", closePanel);
+
+        // Pin each product image into its painted shelf frame; the whole
+        // frame is the tap target.
+        function buildSlots(zone) {
+          slotLayer.innerHTML = "";
+          if (!zone.products) return;
+          zone.products.forEach(function (p, i) {
+            var r = zone.slots[i];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "slot-item";
+            btn.style.left = (r[0] / 1536 * 100) + "%";
+            btn.style.top = (r[1] / 1024 * 100) + "%";
+            btn.style.width = (zone.slotW / 1536 * 100) + "%";
+            btn.style.height = (zone.slotH / 1024 * 100) + "%";
+            btn.setAttribute("aria-label", p.title + "のご案内を開く");
+            var im = document.createElement("img");
+            im.src = "assets/" + p.img;
+            im.alt = "";
+            btn.appendChild(im);
+            btn.addEventListener("click", function () { openPanel(p); });
+            slotLayer.appendChild(btn);
+          });
+        }
+
+        function openScene(zone) {
+          closePanel();
+          sceneFraming = zone.products ? "shelf" : "cover";
+          sceneImg.src = zone.scene;
+          sceneImg.alt = zone.alt;
+          buildSlots(zone);
+          sceneNote.innerHTML = "";
+          sceneNote.style.display = zone.note ? "" : "none";
+          if (zone.basket) {
+            var b = document.createElement("img");
+            b.src = "assets/basket.webp";
+            b.alt = "";
+            sceneNote.appendChild(b);
+          }
+          if (zone.note) sceneNote.appendChild(document.createTextNode(zone.note));
+          views.scene.classList.remove("entered");
+          show("scene");
+          layoutScene();
+          // Restart the gentle zoom-in.
+          void sceneStage.offsetWidth;
+          views.scene.classList.add("entered");
+        }
+        document.getElementById("toPanoBtn").addEventListener("click", function () {
+          closePanel();
+          views.scene.classList.remove("entered");
+          show("pano");
+          Pano.layout();
+        });
+
+        /* ================= Common ================= */
+        function layoutAll() { layoutEntrance(); layoutScene(); Pano.layout(); }
+        window.addEventListener("resize", layoutAll);
+        window.addEventListener("orientationchange", layoutAll);
+        layoutAll();
+
+        // Warm up the heavier images while the visitor is at the door.
+        window.addEventListener("load", function () {
+          ["assets/panorama.webp", "assets/books.jpg", "assets/games.jpg", "assets/counter.jpg"]
+            .concat(BOOKS.map(function (p) { return "assets/" + p.img; }))
+            .concat(GAMES.map(function (p) { return "assets/" + p.img; }))
+            .forEach(function (src) { var im = new Image(); im.src = src; });
+          window.setTimeout(function () { dragHint.classList.add("gone"); }, 9000);
+        });
+      })();
+    </script>
+  </body>
+</html>
