@@ -234,6 +234,30 @@
       #langSwitch button.on { background: var(--teal); color: #fff; }
       #langSwitch button:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
       #langSwitch .sep { opacity: 0.5; font-size: 13px; }
+      #langSwitch #soundBtn { font-size: 16px; padding: 6px 10px; position: relative; }
+      #langSwitch #soundBtn.off { opacity: 0.45; }
+      #langSwitch #soundBtn.off::after {
+        content: ""; position: absolute; left: 5px; right: 5px; top: 50%;
+        height: 2px; background: currentColor; transform: rotate(-18deg);
+      }
+
+      /* ---------- Welcome bubble (clerk greeting on entry) ---------- */
+      #welcomeBubble {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 64px); left: 50%;
+        transform: translate(-50%, -6px);
+        display: flex; align-items: center; gap: 8px;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 6px 16px 6px 6px;
+        font-size: 15px; font-weight: 700; white-space: nowrap;
+        opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease;
+        pointer-events: none; z-index: 30;
+      }
+      #welcomeBubble[hidden] { display: none; }
+      #welcomeBubble.show { opacity: 1; transform: translate(-50%, 0); }
+      #welcomeBubble img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; }
 
       /* ---------- Scene ---------- */
       /* The scene photo is staged at its native 1536x1024 aspect and
@@ -530,6 +554,24 @@
         max-width: 560px; margin: 0 auto; padding: 16px 16px 8px;
         display: flex; flex-direction: column; gap: 12px;
       }
+      /* Clerk (Mama) with a speech bubble at the top of the counter. */
+      .clerk { display: flex; align-items: flex-start; gap: 10px; }
+      .clerk-face {
+        width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+        flex: none; border: 2px solid #fff; box-shadow: var(--chip-shadow);
+        display: block;
+      }
+      .clerk-bubble {
+        position: relative; flex: 1; min-width: 0;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 14px; padding: 10px 14px;
+        font-size: 14.5px; font-weight: 700; line-height: 1.55;
+      }
+      .clerk-bubble::before {
+        content: ""; position: absolute; left: -6px; top: 19px;
+        border: 6px solid transparent; border-right-color: var(--chip-bg); border-left: 0;
+      }
       #view-checkout .co-title { margin: 0; font-size: 21px; font-weight: 800; text-align: center; }
       #view-checkout .co-lead { margin: 0; font-size: 14px; line-height: 1.6; text-align: center; opacity: 0.85; }
       #cartList { display: flex; flex-direction: column; gap: 10px; }
@@ -636,6 +678,8 @@
         <button type="button" id="langJa">日本語</button>
         <span class="sep" aria-hidden="true">｜</span>
         <button type="button" id="langEn">English</button>
+        <span class="sep" aria-hidden="true">｜</span>
+        <button type="button" id="soundBtn" aria-label="音のオン・オフ" data-i18n-aria="soundAria" aria-pressed="true">♪</button>
       </div>
       <!-- Entrance -->
       <section id="view-entrance" class="view active" aria-label="お店の入口" data-i18n-aria="entranceAria">
@@ -669,6 +713,10 @@
           <p class="lp-note" id="listNote"></p>
           <div id="listEntries"></div>
           <button class="p-close" id="listClose" type="button" data-i18n="close">とじる</button>
+        </div>
+        <div id="welcomeBubble" hidden>
+          <img src="assets/clerk-mama.webp" alt="" />
+          <span data-i18n="clerkWelcome">いらっしゃいませ！</span>
         </div>
         <div class="bar">
           <button id="toEntranceBtn" class="nav-btn" type="button" data-i18n="backToEntrance">← 入口にもどる</button>
@@ -769,6 +817,10 @@
         <div class="co-scroll">
           <img class="co-banner" src="assets/counter.jpg" alt="" />
           <div class="co-inner">
+            <div class="clerk">
+              <img class="clerk-face" src="assets/clerk-mama.webp" alt="" />
+              <div class="clerk-bubble"><span id="clerkLine">いらっしゃいませ！</span></div>
+            </div>
             <h2 class="co-title" data-i18n="checkoutTitle">レジ（案内カウンター）</h2>
             <p class="co-lead" data-i18n="checkoutLead">カートに入れた商品です。お買い物は、それぞれの購入先でお願いします。</p>
             <div id="cartList"></div>
@@ -791,6 +843,7 @@
         </div>
       </section>
     </div>
+    <audio id="bgm" src="assets/bgm-shop.mp3" loop preload="auto" aria-hidden="true"></audio>
 
     <script>
       (function () {
@@ -865,7 +918,11 @@
             receiptTitle: "レシート",
             receiptNote: "お買い物は各ストアでお願いします",
             receiptThanks: "ありがとうございました！",
-            checkoutName: "レジ"
+            checkoutName: "レジ",
+            clerkWelcome: "いらっしゃいませ！",
+            clerkEmpty: "気になるものがあったら、カートに入れてみてくださいね",
+            clerkThanks: "ありがとうございました！また来てくださいね",
+            soundAria: "音のオン・オフ"
           },
           en: {
             docTitle: "MADAYS Virtual Shop",
@@ -933,7 +990,11 @@
             receiptTitle: "Receipt",
             receiptNote: "Please complete your purchase at each store.",
             receiptThanks: "Thank you for visiting!",
-            checkoutName: "Checkout"
+            checkoutName: "Checkout",
+            clerkWelcome: "Welcome in!",
+            clerkEmpty: "If anything catches your eye, pop it in your cart!",
+            clerkThanks: "Thank you so much! Please come again!",
+            soundAria: "Toggle sound"
           }
         };
         var lang = (function () {
@@ -980,12 +1041,17 @@
         document.getElementById("doorBtn").addEventListener("click", function () {
           if (entering) return;
           entering = true;
+          audioCtx(); // unlock audio inside the tap, per autoplay policy
+          sfxDoor();
+          entered = true;
+          startBgm();
           views.entrance.classList.add("doors-open");
           window.setTimeout(function () {
             views.entrance.classList.add("leaving");
             show("pano");
             Pano.resetToCenter();
             Pano.layout();
+            showWelcome();
           }, REDUCED ? 250 : 1250);
           window.setTimeout(function () {
             views.entrance.classList.remove("leaving", "doors-open");
@@ -1786,6 +1852,7 @@
           if (i < 0) return;
           cart.splice(i, 1);
           saveCart();
+          clerkState = "welcome"; // let renderCart re-pick her line
           renderCart();
         }
 
@@ -1797,7 +1864,10 @@
           panelCartBtn.classList.toggle("in", inCart);
         }
         panelCartBtn.addEventListener("click", function () {
-          if (currentProduct) cartToggle(currentProduct);
+          if (!currentProduct) return;
+          var adding = !cartHas(currentProduct);
+          cartToggle(currentProduct);
+          if (adding) sfxCart();
         });
 
         function updateCartUI() {
@@ -1818,6 +1888,17 @@
         var cartActions = document.getElementById("cartActions");
         var receiptWrap = document.getElementById("receiptWrap");
         var receiptEl = document.getElementById("receipt");
+        // Mama the clerk: her line follows the state of the counter —
+        // a welcome, a nudge when the cart is empty, thanks after checkout.
+        var clerkLine = document.getElementById("clerkLine");
+        var clerkState = "welcome"; // welcome | empty | thanks
+        function paintClerk() {
+          if (!clerkLine) return;
+          clerkLine.textContent = t(
+            clerkState === "thanks" ? "clerkThanks" :
+            clerkState === "empty" ? "clerkEmpty" : "clerkWelcome"
+          );
+        }
         function hideReceipt() {
           receiptWrap.hidden = true;
           receiptWrap.classList.remove("show");
@@ -1865,6 +1946,8 @@
           cartActions.style.display = empty ? "none" : "";
           hideReceipt();
           updateCartUI();
+          if (clerkState !== "thanks") clerkState = empty ? "empty" : "welcome";
+          paintClerk();
         }
         function dashLine() {
           var d = document.createElement("div");
@@ -1919,6 +2002,7 @@
         function openCheckout() {
           closePanel();
           closeListPanel();
+          clerkState = "welcome"; // fresh greeting each visit to the counter
           renderCart();
           show("checkout");
           var sc = document.querySelector("#view-checkout .co-scroll");
@@ -1937,10 +2021,14 @@
         document.getElementById("clearCartBtn").addEventListener("click", function () {
           cart = [];
           saveCart();
+          clerkState = "welcome"; // let renderCart re-pick her line
           renderCart();
         });
         document.getElementById("checkoutBtn").addEventListener("click", function () {
           if (!cart.length) return;
+          sfxCheckout();
+          clerkState = "thanks";
+          paintClerk();
           buildReceipt();
           receiptWrap.hidden = false;
           receiptWrap.classList.remove("show");
@@ -1949,6 +2037,95 @@
           receiptWrap.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
         });
         updateCartUI();
+
+        /* ================= Sound: shop BGM + Web Audio effects ================= */
+        // One master switch (persisted) drives both the looping BGM and
+        // the little synthesized effects. The AudioContext is only ever
+        // created/resumed inside tap handlers, so autoplay policies are
+        // satisfied and nothing errors when audio is unavailable.
+        var SOUND_KEY = "madays-shop-sound";
+        var soundOn = true;
+        try {
+          var savedSound = localStorage.getItem(SOUND_KEY);
+          if (savedSound != null) soundOn = savedSound === "1";
+        } catch (e) {}
+        var bgmEl = document.getElementById("bgm");
+        bgmEl.volume = 0.15;
+        var entered = false; // true once the visitor has come through the door
+        var actx = null;
+        function audioCtx() {
+          if (!soundOn) return null;
+          try {
+            if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === "suspended") actx.resume();
+            return actx;
+          } catch (e) { return null; }
+        }
+        function tone(freq, delay, dur, peak) {
+          var ctx = audioCtx();
+          if (!ctx) return;
+          try {
+            var t0 = ctx.currentTime + (delay || 0);
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(peak || 0.07, t0 + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.05);
+          } catch (e) {}
+        }
+        // Automatic-door chime: a soft two-note "pin-pon".
+        function sfxDoor() { tone(659.25, 0, 0.35, 0.06); tone(523.25, 0.16, 0.55, 0.06); }
+        // One short register-style beep when an item lands in the cart.
+        function sfxCart() { tone(1318.5, 0, 0.09, 0.05); }
+        // Checkout: beep, beep, then a little two-note closing chime.
+        function sfxCheckout() {
+          tone(1318.5, 0, 0.09, 0.05);
+          tone(1318.5, 0.16, 0.09, 0.05);
+          tone(783.99, 0.34, 0.3, 0.055);
+          tone(1046.5, 0.34, 0.45, 0.055);
+        }
+        function startBgm() {
+          if (!soundOn) return;
+          try {
+            var p = bgmEl.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        }
+        var soundBtn = document.getElementById("soundBtn");
+        function paintSoundBtn() {
+          soundBtn.classList.toggle("off", !soundOn);
+          soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        }
+        soundBtn.addEventListener("click", function () {
+          soundOn = !soundOn;
+          try { localStorage.setItem(SOUND_KEY, soundOn ? "1" : "0"); } catch (e) {}
+          paintSoundBtn();
+          if (!soundOn) { try { bgmEl.pause(); } catch (e) {} }
+          else { audioCtx(); if (entered) startBgm(); }
+        });
+        paintSoundBtn();
+
+        // Mama's welcome bubble, shown briefly after entering the shop.
+        var welcomeBubble = document.getElementById("welcomeBubble");
+        var welcomeTimer = null;
+        function showWelcome() {
+          if (!welcomeBubble) return;
+          welcomeBubble.hidden = false;
+          // Force a reflow so the fade-in transition runs from hidden.
+          void welcomeBubble.offsetWidth;
+          welcomeBubble.classList.add("show");
+          if (welcomeTimer) window.clearTimeout(welcomeTimer);
+          welcomeTimer = window.setTimeout(function () {
+            welcomeBubble.classList.remove("show");
+            welcomeTimer = window.setTimeout(function () { welcomeBubble.hidden = true; }, 500);
+          }, 3600);
+        }
 
         /* ================= Common ================= */
         function layoutAll() { layoutEntrance(); layoutScene(); Pano.layout(); }
