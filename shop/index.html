@@ -181,6 +181,19 @@
         box-shadow: 0 4px 16px rgba(20, 40, 48, 0.35);
       }
       .nav-btn:active { background: var(--teal-deep); }
+      a.nav-btn.exit-link {
+        text-decoration: none;
+        display: inline-flex; align-items: center;
+      }
+      .bar-hint {
+        margin-left: auto;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 14px; font-weight: 700; white-space: nowrap;
+        pointer-events: none;
+      }
       .nav-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
       #dragHint {
         margin-left: auto;
@@ -436,13 +449,16 @@
           <div id="doorPulse" aria-hidden="true"></div>
           <button id="doorBtn" type="button" aria-label="ドアを開けて店内に入る"></button>
         </div>
-        <div class="hint-chip">ドアをタップして入る</div>
+        <div class="bar">
+          <a class="nav-btn exit-link" href="../">← お店を出る</a>
+          <div class="bar-hint">ドアをタップして入る</div>
+        </div>
       </section>
 
       <!-- Panorama -->
       <section id="view-pano" class="view" aria-label="店内">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、生活アプリと暮らしのお役立ちが開きます。">
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" />
           </div>
