@@ -274,6 +274,120 @@
         .scene-note { white-space: normal; text-align: left; border-radius: 18px; }
       }
 
+      /* ---------- Posters on the panorama wall ---------- */
+      .poster {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        background: #fffaf0;
+        color: #2c2118;
+        border: 4px solid var(--wood);
+        border-radius: 8px;
+        box-shadow: 0 8px 26px rgba(30, 18, 4, 0.45);
+        text-align: center;
+        padding: 2.6vh 1.8vh;
+        pointer-events: none;
+      }
+      .poster { font-size: 2.4vh; }
+      .poster .poster-head {
+        background: var(--teal);
+        color: #fff;
+        font-weight: 800; font-size: 3.1vh;
+        letter-spacing: 0.05em;
+        border-radius: 5px;
+        padding: 0.35em 0.2em;
+        line-height: 1.3;
+      }
+      .poster .poster-icons {
+        display: flex; justify-content: center; gap: 6%;
+        margin: 7% 0 4%;
+      }
+      .poster .poster-icons img {
+        width: 21%; aspect-ratio: 1; border-radius: 18%;
+        box-shadow: 0 2px 6px rgba(30, 18, 4, 0.3);
+        display: block;
+      }
+      .poster .poster-lines {
+        font-weight: 700; line-height: 1.65;
+        margin: 6% 0 3%;
+      }
+      .poster .poster-sub { opacity: 0.75; font-weight: 700; }
+      .poster .poster-pr {
+        display: inline-block;
+        border: 2px solid #2c2118; border-radius: 4px;
+        font-weight: 800; padding: 0 0.45em; margin-top: 4%;
+        line-height: 1.5;
+      }
+
+      /* ---------- List panel (posters) ---------- */
+      #listPanel {
+        position: absolute; left: 50%; transform: translateX(-50%);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 96px);
+        width: min(92vw, 420px);
+        max-height: 62vh;
+        display: flex; flex-direction: column;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 20px;
+        padding: 18px 20px 14px;
+        z-index: 5;
+      }
+      #listEntries { overflow-y: auto; min-height: 0; }
+      #listPanel[hidden] { display: none; }
+      #listPanel .lp-title { font-size: 19px; font-weight: 800; margin: 0 0 6px; text-align: center; }
+      #listPanel .lp-note { font-size: 13px; opacity: 0.8; margin: 0 0 10px; text-align: center; }
+      #listPanel .lp-group {
+        font-size: 15px; font-weight: 800; margin: 14px 0 8px;
+        border-left: 5px solid var(--teal); padding-left: 9px;
+      }
+      #listPanel .lp-app {
+        display: flex; align-items: center; gap: 12px;
+        flex-wrap: wrap;
+        padding: 8px 0;
+      }
+      #listPanel .lp-app img { width: 46px; height: 46px; border-radius: 11px; display: block; }
+      #listPanel .lp-app .lp-name { flex: 1; min-width: 130px; font-weight: 700; font-size: 15px; line-height: 1.4; }
+      #listPanel .lp-btns { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; margin-left: 58px; }
+      #listPanel .lp-btn {
+        background: var(--teal); color: #fff; text-decoration: none;
+        font-size: 14px; font-weight: 700;
+        border-radius: 999px; min-height: 40px; padding: 7px 15px;
+        display: inline-flex; align-items: center;
+      }
+      #listPanel .lp-btn:active { background: var(--teal-deep); }
+      #listPanel .lp-links { display: flex; flex-direction: column; gap: 8px; }
+      #listPanel .lp-links .lp-btn { justify-content: center; }
+      #listPanel .p-close {
+        appearance: none; border: 0; cursor: pointer;
+        background: transparent; color: var(--chip-fg);
+        font: inherit; font-size: 15px; font-weight: 700;
+        display: block; margin: 12px auto 0; padding: 8px 18px; min-height: 40px;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+
+      /* ---------- Shelf pager ---------- */
+      #pager {
+        margin-left: auto;
+        display: flex; align-items: center; gap: 10px;
+        pointer-events: auto;
+      }
+      #pager[hidden] { display: none; }
+      .pager-btn {
+        appearance: none; border: 0; cursor: pointer;
+        background: var(--teal); color: #fff;
+        font: inherit; font-size: 15px; font-weight: 700;
+        border-radius: 999px; min-height: 44px; padding: 8px 16px;
+        white-space: nowrap;
+        box-shadow: 0 4px 14px rgba(20, 40, 48, 0.3);
+      }
+      .pager-btn:active { background: var(--teal-deep); }
+      .pager-btn[disabled] { opacity: 0.35; cursor: default; }
+      #pageLabel {
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px; padding: 7px 14px;
+        font-size: 14px; font-weight: 700; white-space: nowrap;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         #doorPulse, .marker .dot::after { animation: none; }
         #view-scene.entered #sceneStage { animation: none; }
@@ -301,10 +415,16 @@
       <!-- Panorama -->
       <section id="view-pano" class="view" aria-label="店内">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、案内カウンターをタップすると近づけます。">
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、生活アプリと暮らしのお役立ちが開きます。">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" />
           </div>
+        </div>
+        <div id="listPanel" hidden role="dialog" aria-label="ポスターのご案内">
+          <p class="lp-title" id="listTitle"></p>
+          <p class="lp-note" id="listNote"></p>
+          <div id="listEntries"></div>
+          <button class="p-close" id="listClose" type="button">とじる</button>
         </div>
         <div class="bar">
           <button id="toEntranceBtn" class="nav-btn" type="button">← 入口にもどる</button>
@@ -325,6 +445,11 @@
         </div>
         <div class="bar">
           <button id="toPanoBtn" class="nav-btn" type="button">← 店内にもどる</button>
+          <div id="pager" hidden>
+            <button id="pagePrev" class="pager-btn" type="button">← まえの棚</button>
+            <span id="pageLabel"></span>
+            <button id="pageNext" class="pager-btn" type="button">つぎの棚 →</button>
+          </div>
           <div class="scene-note" id="sceneNote"></div>
         </div>
       </section>
@@ -374,6 +499,7 @@
         });
 
         document.getElementById("toEntranceBtn").addEventListener("click", function () {
+          closeListPanel();
           show("entrance");
         });
 
@@ -383,10 +509,10 @@
         // Order is row-major: row 1 (top) columns 1-5, then row 2.
         function bookLinks(url, label) { return [{ label: label, url: url }]; }
         function gameLinks(ios, play) {
-          return [
-            { label: "App Store", url: ios },
-            { label: "Google Play", url: play }
-          ];
+          var out = [];
+          if (ios) out.push({ label: "App Store", url: ios });
+          if (play) out.push({ label: "Google Play", url: play });
+          return out;
         }
         var BOOKS = [
           { title: "ミズーのぬりえ", img: "book-nurie.jpg",
@@ -430,7 +556,107 @@
           { title: "ミズー牧場 ぶた脱出！", img: "game-pig-escape.webp",
             links: gameLinks("https://apps.apple.com/app/id6837985606", "https://play.google.com/store/apps/details?id=jp.madays.pigescape") },
           { title: "ミズー一家の階段ジャンケン", img: "game-kaidan-janken.webp",
-            links: gameLinks("https://apps.apple.com/app/id6838965504", "https://play.google.com/store/apps/details?id=jp.madays.kaidanjanken") }
+            links: gameLinks("https://apps.apple.com/app/id6838965504", "https://play.google.com/store/apps/details?id=jp.madays.kaidanjanken") },
+          { title: "ミズーのえあわせパズル", img: "game-eawase.webp",
+            links: gameLinks("https://apps.apple.com/app/id6834699191", "https://play.google.com/store/apps/details?id=io.madays.mizu.puzzle") },
+          { title: "ミズーと光のグリッド", img: "game-grid.webp",
+            links: gameLinks("https://apps.apple.com/app/id6833907088", "https://play.google.com/store/apps/details?id=io.madays.mizu.lightgrid") },
+          { title: "ミズー一家の神経衰弱", img: "game-memory.webp",
+            links: gameLinks("https://apps.apple.com/app/id6836664341", "https://play.google.com/store/apps/details?id=jp.madays.memorymatch") },
+          { title: "ミズーの地球儀", img: "game-globe.webp",
+            links: gameLinks("https://apps.apple.com/app/id6837947073", "https://play.google.com/store/apps/details?id=jp.madays.mizuglobe") },
+          { title: "ミズーの どんなおやつができるかな！？", img: "game-oyatsu.webp",
+            links: gameLinks("https://apps.apple.com/app/id6839595308", "https://play.google.com/store/apps/details?id=jp.madays.oyatsu") },
+          { title: "ミズーと氷のほしみち", img: "game-hoshimichi.webp",
+            links: gameLinks("https://apps.apple.com/app/id6840328117", "https://play.google.com/store/apps/details?id=jp.madays.hoshimichi") },
+          { title: "ミズーのほしぞらマッチ", img: "game-hoshizora.webp",
+            links: gameLinks("https://apps.apple.com/app/id6840798981", "https://play.google.com/store/apps/details?id=jp.madays.pokopoko") },
+          { title: "ミズーのスカウター", img: "game-scouter.webp",
+            links: gameLinks("https://apps.apple.com/app/id6842417380", "") },
+          { title: "ミズーパパの荷物を詰めてトラックを止めろ！！", img: "game-truck.webp",
+            links: gameLinks("https://apps.apple.com/app/id6841725539", "https://play.google.com/store/apps/details?id=jp.madays.truckbrake") },
+          { title: "ミズーのドリブル！溢れたおもちゃを蹴散らせ！！", img: "game-dribble.webp",
+            links: gameLinks("https://apps.apple.com/app/id6843526692", "https://play.google.com/store/apps/details?id=jp.madays.dribble") },
+          { title: "ミズーのスカイダイビング", img: "game-skydiving.webp",
+            links: gameLinks("https://apps.apple.com/app/id6843894584", "") },
+          { title: "ミズーの夢物語 〜じょうろで湖作っちゃお〜", img: "game-dreamlake.webp",
+            links: gameLinks("https://apps.apple.com/app/id6844445844", "https://play.google.com/store/apps/details?id=jp.madays.dreamlake") },
+          { title: "ミズーの飛行船 〜雲の海をわたる旅〜", img: "game-airship.webp",
+            links: gameLinks("https://apps.apple.com/app/id6843913153", "") },
+          { title: "そらいろ鉄道", img: "game-sorairo.webp",
+            links: gameLinks("https://apps.apple.com/app/id6846947889", "") },
+          { title: "ミズーのだるまさんがころんだ", img: "game-daruma.webp",
+            links: gameLinks("https://apps.apple.com/app/id6846586444", "") },
+          { title: "ミズーと星色ステップ", img: "game-starrysteps.webp",
+            links: gameLinks("https://apps.apple.com/app/id6848431410", "https://play.google.com/store/apps/details?id=jp.madays.starrysteps") },
+          { title: "ミズーの夢物語 ボートで世界一周しちゃえ〜", img: "game-boat.webp",
+            links: gameLinks("https://apps.apple.com/app/id6848399604", "") },
+          { title: "ミズーのプロフィールスカウター", img: "game-profile.webp",
+            links: gameLinks("https://apps.apple.com/app/id6843007021", "") },
+          { title: "ミズーの献立", img: "game-kondate.webp",
+            links: gameLinks("https://apps.apple.com/app/id6848648905", "https://play.google.com/store/apps/details?id=jp.madays.kondate") },
+          { title: "ミズーのゴミ出しカレンダー", img: "game-gomi.webp",
+            links: gameLinks("https://apps.apple.com/app/id6848533355", "https://play.google.com/store/apps/details?id=jp.madays.gomicalendar") },
+          { title: "ミズーのおうち点検", img: "game-ouchi.webp",
+            links: gameLinks("", "https://play.google.com/store/apps/details?id=jp.madays.ouchitenken") }
+        ];
+        // Posters pinned on the panorama walls. Content mirrors the
+        // homepage sections (生活アプリ / 暮らしのお役立ち on mizu-series.html).
+        var LIFE_APPS = [
+          { title: "ミズーの献立", img: "game-kondate.webp",
+            links: gameLinks("https://apps.apple.com/app/id6848648905", "https://play.google.com/store/apps/details?id=jp.madays.kondate") },
+          { title: "ミズーのゴミ出しカレンダー", img: "game-gomi.webp",
+            links: gameLinks("https://apps.apple.com/app/id6848533355", "https://play.google.com/store/apps/details?id=jp.madays.gomicalendar") },
+          { title: "ミズーのおうち点検", img: "game-ouchi.webp",
+            links: gameLinks("", "https://play.google.com/store/apps/details?id=jp.madays.ouchitenken") },
+          { title: "ミズーのことし何％？", img: "game-year-progress.webp",
+            links: gameLinks("https://apps.apple.com/app/id6845505309", "https://play.google.com/store/apps/details?id=jp.madays.yearprogress") },
+          { title: "ミズーの富士山帳", img: "game-fujicho.webp",
+            links: gameLinks("https://apps.apple.com/app/id6850121008", "https://play.google.com/store/apps/details?id=jp.madays.fujicho") }
+        ];
+        var OYAKURACHI_GROUPS = [
+          { head: "食材宅配・ミールキット", links: [
+            { label: "Oisixのおためしセットを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4EDBOY+3RK+2TBJQA" }
+          ] },
+          { head: "不用品回収・買取", links: [
+            { label: "ぽいみつで不用品回収の無料一括見積りをしてみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5JG8FM+5Y1K+5YJRM" }
+          ] },
+          { head: "パパのコーヒーとお茶", links: [
+            { label: "珈琲きゃろっとを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4JQ84Y+2CG0+5YJRM" },
+            { label: "Kurasuのコーヒーを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+53YYPE+5T88+5YJRM" },
+            { label: "Blue Bottle Coffeeを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+75SPPU+5UFU+5YJRM" },
+            { label: "INICコーヒーを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+6TAM0I+3NWC+5YJRM" },
+            { label: "山本山のお茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7T0MB6+5K8M+5YJRM" }
+          ] },
+          { head: "ママの紅茶", links: [
+            { label: "KUSMI TEAの紅茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5E3BZM+3XE0+5YJRM" },
+            { label: "雅紅茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5H2I0I+5VKE+5YJRM" },
+            { label: "霧ト晴レのフレーバーティーを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+73EZAQ+5Z46+5YJRM" },
+            { label: "祇園辻利の宇治茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7E4S6Q+5E0Q+5YJRM" }
+          ] },
+          { head: "For visitors from overseas", links: [
+            { label: "NordVPN – stay secure on travel Wi-Fi", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7H3Y7M+3YFI+66OZ6" },
+            { label: "ExpressVPN – fast, simple online protection", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+84XAEQ+5JSS+5YJRM" },
+            { label: "Saily eSIM – travel data for your Japan trip", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+86PL82+5L2C+5YJRM" },
+            { label: "Agoda – book hotels in Japan", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7JHOMQ+4X1W+5YJRM" },
+            { label: "Agoda – find experiences and activities", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+8F1NOY+4X1W+TRVYQ" }
+          ] }
+        ];
+        // Poster rectangles are in panorama image px (3072x1024): the left
+        // wall by the window and the right wall past the counter.
+        var POSTERS = [
+          {
+            id: "life", title: "生活アプリ", kind: "apps",
+            cx: 200, cy: 415, w: 250, rect: [75, 250, 250, 330],
+            icons: ["game-kondate.webp", "game-gomi.webp", "game-ouchi.webp", "game-year-progress.webp"],
+            apps: LIFE_APPS, note: "毎日の暮らしに使う、ミズー一家のアプリです。"
+          },
+          {
+            id: "oyakudachi", title: "暮らしのお役立ち", kind: "links",
+            cx: 2872, cy: 415, w: 250, rect: [2747, 250, 250, 330],
+            lines: ["パパのコーヒーとお茶", "ママの紅茶", "食材宅配・不用品回収", "海外旅行の備え"],
+            groups: OYAKURACHI_GROUPS, note: "広告・PRを含みます"
+          }
         ];
         // Slot rectangles from targets.json shelves.slots (image px,
         // 1536x1024): cover = 95x152 on the bookshelf, icon = 140x140 on
@@ -482,6 +708,101 @@
           m.querySelector(".tag").textContent = z.label;
           track.appendChild(m);
         });
+
+        // Build the two wall posters (DOM overlays on the panorama).
+        POSTERS.forEach(function (p) {
+          var el = document.createElement("div");
+          el.className = "poster";
+          el.style.left = (p.cx / 3072 * 100) + "%";
+          el.style.top = (p.cy / 1024 * 100) + "%";
+          el.style.width = (p.w / 3072 * 100) + "%";
+          var head = document.createElement("div");
+          head.className = "poster-head";
+          head.textContent = p.title;
+          el.appendChild(head);
+          if (p.icons) {
+            var row = document.createElement("div");
+            row.className = "poster-icons";
+            p.icons.forEach(function (src) {
+              var im = document.createElement("img");
+              im.src = "assets/" + src;
+              im.alt = "";
+              row.appendChild(im);
+            });
+            el.appendChild(row);
+          }
+          if (p.lines) {
+            var lines = document.createElement("div");
+            lines.className = "poster-lines";
+            lines.textContent = p.lines.join("　");
+            el.appendChild(lines);
+          }
+          var sub = document.createElement("div");
+          sub.className = "poster-sub";
+          sub.textContent = "タップで開く";
+          el.appendChild(sub);
+          if (p.kind === "links") {
+            var pr = document.createElement("div");
+            pr.className = "poster-pr";
+            pr.textContent = "PR";
+            el.appendChild(pr);
+          }
+          track.appendChild(el);
+        });
+
+        /* ---------- List panel (posters) ---------- */
+        var listPanel = document.getElementById("listPanel");
+        var listTitle = document.getElementById("listTitle");
+        var listNote = document.getElementById("listNote");
+        var listEntries = document.getElementById("listEntries");
+        function makeLinkBtn(l) {
+          var a = document.createElement("a");
+          a.className = "lp-btn";
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = l.label;
+          return a;
+        }
+        function openPoster(p) {
+          listTitle.textContent = p.title;
+          listNote.textContent = p.note || "";
+          listNote.style.display = p.note ? "" : "none";
+          listEntries.innerHTML = "";
+          if (p.kind === "apps") {
+            p.apps.forEach(function (app) {
+              var row = document.createElement("div");
+              row.className = "lp-app";
+              var im = document.createElement("img");
+              im.src = "assets/" + app.img;
+              im.alt = "";
+              row.appendChild(im);
+              var name = document.createElement("div");
+              name.className = "lp-name";
+              name.textContent = app.title;
+              row.appendChild(name);
+              var btns = document.createElement("div");
+              btns.className = "lp-btns";
+              app.links.forEach(function (l) { btns.appendChild(makeLinkBtn(l)); });
+              row.appendChild(btns);
+              listEntries.appendChild(row);
+            });
+          } else {
+            p.groups.forEach(function (g) {
+              var h = document.createElement("div");
+              h.className = "lp-group";
+              h.textContent = g.head;
+              listEntries.appendChild(h);
+              var box = document.createElement("div");
+              box.className = "lp-links";
+              g.links.forEach(function (l) { box.appendChild(makeLinkBtn(l)); });
+              listEntries.appendChild(box);
+            });
+          }
+          listPanel.hidden = false;
+        }
+        function closeListPanel() { listPanel.hidden = true; }
+        document.getElementById("listClose").addEventListener("click", closeListPanel);
 
         var Pano = {
           pan: 0, maxPan: 0, padX: 0, dispW: 0, viewW: 0,
@@ -636,6 +957,13 @@
           var u = (clientX - r.left - Pano.padX + Pano.pan) / (3 * H);
           var v = (clientY - r.top) / H;
           var ix = u * 3072, iy = v * 1024;
+          for (var pi = 0; pi < POSTERS.length; pi++) {
+            var prc = POSTERS[pi].rect;
+            if (ix >= prc[0] && ix < prc[0] + prc[2] && iy >= prc[1] && iy < prc[1] + prc[3]) {
+              openPoster(POSTERS[pi]);
+              return;
+            }
+          }
           for (var i = 0; i < ZONES.length; i++) {
             var rects = ZONES[i].rects;
             for (var j = 0; j < rects.length; j++) {
@@ -703,12 +1031,59 @@
         function closePanel() { panel.hidden = true; }
         document.getElementById("panelClose").addEventListener("click", closePanel);
 
+        // Shelf pagination: 10 slots per page, pages turn with the pager.
+        var PAGE_SIZE = 10;
+        var sceneState = { zone: null, page: 0 };
+        var pager = document.getElementById("pager");
+        var pageLabel = document.getElementById("pageLabel");
+        var pagePrev = document.getElementById("pagePrev");
+        var pageNext = document.getElementById("pageNext");
+        // Page 1 keeps the curated 10; the rest is spread evenly over the
+        // remaining pages so the last page is not left nearly empty.
+        function pageSizes(zone) {
+          var total = zone.products ? zone.products.length : 0;
+          if (total <= PAGE_SIZE) return [total];
+          var sizes = [PAGE_SIZE];
+          var rest = total - PAGE_SIZE;
+          var restPages = Math.ceil(rest / PAGE_SIZE);
+          var base = Math.floor(rest / restPages), extra = rest % restPages;
+          for (var i = 0; i < restPages; i++) sizes.push(base + (i < extra ? 1 : 0));
+          return sizes;
+        }
+        function pageCount(zone) { return pageSizes(zone).length; }
+        function pageOffset(zone, page) {
+          var s = pageSizes(zone), o = 0;
+          for (var i = 0; i < page; i++) o += s[i];
+          return o;
+        }
+        function updatePager() {
+          var n = pageCount(sceneState.zone || {});
+          pager.hidden = !(sceneState.zone && sceneState.zone.products && n > 1);
+          if (pager.hidden) return;
+          pageLabel.textContent = (sceneState.page + 1) + " / " + n;
+          pagePrev.disabled = sceneState.page <= 0;
+          pageNext.disabled = sceneState.page >= n - 1;
+        }
+        function turnPage(dir) {
+          var n = pageCount(sceneState.zone || {});
+          var next = sceneState.page + dir;
+          if (next < 0 || next >= n) return;
+          sceneState.page = next;
+          closePanel();
+          buildSlots(sceneState.zone);
+          updatePager();
+        }
+        pagePrev.addEventListener("click", function () { turnPage(-1); });
+        pageNext.addEventListener("click", function () { turnPage(1); });
+
         // Pin each product image into its painted shelf frame; the whole
         // frame is the tap target.
         function buildSlots(zone) {
           slotLayer.innerHTML = "";
           if (!zone.products) return;
-          zone.products.forEach(function (p, i) {
+          var start = pageOffset(zone, sceneState.page);
+          var count = pageSizes(zone)[sceneState.page];
+          zone.products.slice(start, start + count).forEach(function (p, i) {
             var r = zone.slots[i];
             var btn = document.createElement("button");
             btn.type = "button";
@@ -729,10 +1104,14 @@
 
         function openScene(zone) {
           closePanel();
+          closeListPanel();
+          sceneState.zone = zone;
+          sceneState.page = 0;
           sceneFraming = zone.products ? "shelf" : "cover";
           sceneImg.src = zone.scene;
           sceneImg.alt = zone.alt;
           buildSlots(zone);
+          updatePager();
           sceneNote.innerHTML = "";
           sceneNote.style.display = zone.note ? "" : "none";
           if (zone.basket) {
