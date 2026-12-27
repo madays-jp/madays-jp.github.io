@@ -212,6 +212,29 @@
       }
       #dragHint.gone { opacity: 0; }
 
+      /* ---------- Language switch (all views, fixed top-right) ---------- */
+      #langSwitch {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 10px);
+        right: 12px;
+        z-index: 60;
+        display: flex; align-items: center; gap: 2px;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 4px;
+      }
+      #langSwitch button {
+        appearance: none; border: 0; cursor: pointer;
+        background: transparent; color: inherit;
+        font: inherit; font-size: 14px; font-weight: 700;
+        border-radius: 999px; padding: 6px 12px;
+        white-space: nowrap;
+      }
+      #langSwitch button.on { background: var(--teal); color: #fff; }
+      #langSwitch button:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+      #langSwitch .sep { opacity: 0.5; font-size: 13px; }
+
       /* ---------- Scene ---------- */
       /* The scene photo is staged at its native 1536x1024 aspect and
          cover-fitted by JS, so shelf products can be pinned to the exact
@@ -503,109 +526,126 @@
   </head>
   <body>
     <div id="app">
+      <div id="langSwitch" role="group" aria-label="Language / 言語">
+        <button type="button" id="langJa">日本語</button>
+        <span class="sep" aria-hidden="true">｜</span>
+        <button type="button" id="langEn">English</button>
+      </div>
       <!-- Entrance -->
-      <section id="view-entrance" class="view active" aria-label="お店の入口">
+      <section id="view-entrance" class="view active" aria-label="お店の入口" data-i18n-aria="entranceAria">
         <div id="entranceStage">
-          <img class="layer" src="assets/entrance-closed.jpg" alt="MADAYSのお店の入口。自動ドアが閉まっている" />
+          <img class="layer" src="assets/entrance-closed.jpg" alt="MADAYSのお店の入口。自動ドアが閉まっている" data-i18n-alt="entranceAlt" />
           <img class="layer" id="openLayer" src="assets/entrance-open.jpg" alt="" aria-hidden="true" />
           <div id="doorClip" aria-hidden="true">
             <img id="doorL" src="assets/door-left.webp" alt="" />
             <img id="doorR" src="assets/door-right.webp" alt="" />
           </div>
           <div id="doorPulse" aria-hidden="true"></div>
-          <button id="doorBtn" type="button" aria-label="ドアを開けて店内に入る"></button>
+          <button id="doorBtn" type="button" aria-label="ドアを開けて店内に入る" data-i18n-aria="doorAria"></button>
         </div>
         <div class="bar">
-          <a class="nav-btn exit-link" href="../">← お店を出る</a>
-          <div class="bar-hint">ドアをタップして入る</div>
+          <a class="nav-btn exit-link" href="../" data-i18n="exitShop">← お店を出る</a>
+          <div class="bar-hint" data-i18n="tapDoor">ドアをタップして入る</div>
         </div>
       </section>
 
       <!-- Panorama -->
-      <section id="view-pano" class="view" aria-label="店内">
+      <section id="view-pano" class="view" aria-label="店内" data-i18n-aria="panoSectionAria">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。">
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。"
+             data-i18n-aria="panoAria">
           <div id="panoTrack">
-            <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" />
+            <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" data-i18n-alt="panoAlt" />
           </div>
         </div>
-        <div id="listPanel" hidden role="dialog" aria-label="ポスターのご案内">
+        <div id="listPanel" hidden role="dialog" aria-label="ポスターのご案内" data-i18n-aria="listPanelAria">
           <p class="lp-title" id="listTitle"></p>
           <p class="lp-note" id="listNote"></p>
           <div id="listEntries"></div>
-          <button class="p-close" id="listClose" type="button">とじる</button>
+          <button class="p-close" id="listClose" type="button" data-i18n="close">とじる</button>
         </div>
         <div class="bar">
-          <button id="toEntranceBtn" class="nav-btn" type="button">← 入口にもどる</button>
-          <div id="dragHint">ドラッグで見回せます</div>
+          <button id="toEntranceBtn" class="nav-btn" type="button" data-i18n="backToEntrance">← 入口にもどる</button>
+          <div id="dragHint" data-i18n="dragHint">ドラッグで見回せます</div>
         </div>
       </section>
 
       <!-- Scene (bookshelf / game shelf / counter close-up) -->
-      <section id="view-scene" class="view" aria-label="売り場">
+      <section id="view-scene" class="view" aria-label="売り場" data-i18n-aria="sceneAria">
         <div id="sceneStage">
           <img id="sceneImg" src="assets/books.jpg" alt="" />
           <div id="slotLayer"></div>
         </div>
-        <div id="productPanel" hidden role="dialog" aria-label="商品のご案内">
+        <div id="productPanel" hidden role="dialog" aria-label="商品のご案内" data-i18n-aria="productPanelAria">
           <p class="p-title" id="panelTitle"></p>
           <div class="p-links" id="panelLinks"></div>
-          <button class="p-close" id="panelClose" type="button">とじる</button>
+          <button class="p-close" id="panelClose" type="button" data-i18n="close">とじる</button>
         </div>
         <div class="bar">
-          <button id="toPanoBtn" class="nav-btn" type="button">← 店内にもどる</button>
+          <button id="toPanoBtn" class="nav-btn" type="button" data-i18n="backToShop">← 店内にもどる</button>
           <div id="pager" hidden>
-            <button id="pagePrev" class="pager-btn" type="button">← まえの棚</button>
+            <button id="pagePrev" class="pager-btn" type="button" data-i18n="prevShelf">← まえの棚</button>
             <span id="pageLabel"></span>
-            <button id="pageNext" class="pager-btn" type="button">つぎの棚 →</button>
+            <button id="pageNext" class="pager-btn" type="button" data-i18n="nextShelf">つぎの棚 →</button>
           </div>
           <div class="scene-note" id="sceneNote"></div>
         </div>
       </section>
 
       <!-- Fuji room: the Astra painting full-width, cards below -->
-      <section id="view-fuji" class="view" aria-label="富士山の間">
+      <section id="view-fuji" class="view" aria-label="富士山の間" data-i18n-aria="fujiAria">
         <div class="fuji-scroll">
-          <img class="fuji-art" src="assets/fuji-winter.webp" alt="朝の光に染まる冠雪の富士山と湖の絵" />
+          <img class="fuji-art" src="assets/fuji-winter.webp" alt="朝の光に染まる冠雪の富士山と湖の絵" data-i18n-alt="fujiArtAlt" />
           <div class="fuji-cards">
-            <p class="fuji-note">広告・PRを含みます</p>
+            <p class="fuji-note" data-i18n="fujiNote">広告・PRを含みます</p>
             <article class="fuji-card">
-              <div class="fuji-card-head"><img src="assets/game-fujicho.webp" alt="" /><h2>ミズーの富士山帳</h2></div>
-              <p>自分で撮った富士山に日付と朱判子。見えた日が暦と図鑑にたまっていく、御朱印みたいな写真帳です。</p>
+              <div class="fuji-card-head"><img src="assets/game-fujicho.webp" alt="" /><h2 data-i18n="fujiCard1Title">ミズーの富士山帳</h2></div>
+              <p data-i18n="fujiCard1Body">自分で撮った富士山に日付と朱判子。見えた日が暦と図鑑にたまっていく、御朱印みたいな写真帳です。</p>
               <div class="fuji-btns">
                 <a class="fuji-btn" href="https://apps.apple.com/app/id6850121008" target="_blank" rel="noopener">App Store</a>
                 <a class="fuji-btn" href="https://play.google.com/store/apps/details?id=jp.madays.fujicho" target="_blank" rel="noopener">Google Play</a>
               </div>
             </article>
             <article class="fuji-card">
-              <div class="fuji-card-head"><h2>今日の富士山</h2></div>
-              <p>毎朝、その日の本物の富士山をライブカメラの写真でお届けしています。</p>
+              <div class="fuji-card-head"><h2 data-i18n="fujiCard2Title">今日の富士山</h2></div>
+              <p data-i18n="fujiCard2Body">毎朝、その日の本物の富士山をライブカメラの写真でお届けしています。</p>
               <div class="fuji-btns">
-                <a class="fuji-btn" href="https://www.instagram.com/madays_jp/" target="_blank" rel="noopener">Instagramで見る</a>
-                <a class="fuji-btn" href="https://www.threads.net/@madays_jp" target="_blank" rel="noopener">Threadsで見る</a>
+                <a class="fuji-btn" href="https://www.instagram.com/madays_jp/" target="_blank" rel="noopener" data-i18n="viewInstagram">Instagramで見る</a>
+                <a class="fuji-btn" href="https://www.threads.net/@madays_jp" target="_blank" rel="noopener" data-i18n="viewThreads">Threadsで見る</a>
               </div>
             </article>
             <article class="fuji-card">
-              <div class="fuji-card-head"><h2>富士山への旅 <span class="fuji-pr">PR</span></h2></div>
-              <p>富士山を見に行く日のために。河口湖・富士吉田・御殿場など、富士山に近いエリアの宿や体験を探せます。</p>
+              <div class="fuji-card-head"><h2><span data-i18n="fujiCard3Title">富士山への旅</span> <span class="fuji-pr">PR</span></h2></div>
+              <p data-i18n="fujiCard3Body">富士山を見に行く日のために。河口湖・富士吉田・御殿場など、富士山に近いエリアの宿や体験を探せます。</p>
               <div class="fuji-btns">
-                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7JHOMQ+4X1W+5YJRM" target="_blank" rel="nofollow sponsored noopener">Agodaで宿を探してみる</a>
-                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+8F1NOY+4X1W+TRVYQ" target="_blank" rel="nofollow sponsored noopener">Agodaで体験を探してみる</a>
-                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_max%3D10%26f_teikei%3Dandroidkey%26l-id%3Dsmart_top_search_keywordSearch%26f_query%3D%2589%25CD%258C%25FB%258C%25CE&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">河口湖の宿を探す（楽天トラベル）</a>
-                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_teikei%3Dandroidkey%26f_max%3D10%26f_category%3D0%26f_sort%3D0%26f_flg%3D%26f_cd_application%3D%26f_cd_chain%3D%26f_all_chain%3D0%26f_invoice_qualified%3D0%26f_query%3D%258C%25E4%2593a%258F%25EA%26x%3D35%26y%3D16%26f_area%3D&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">御殿場の宿を探す（楽天トラベル）</a>
-                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/5b901543.d16e86d4.5b901544.95013b56/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fpackage%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">国内ツアーを探す（楽天トラベル）</a>
-                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/5b9024fc.3d7c7caa.5b9024fd.167839ac/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fbus%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">高速バスを探す（楽天トラベル）</a>
-                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fair%2Fdomestic.html&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">飛行機を探す（楽天トラベル）</a>
-                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fthemepark%2Ffujiq%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener">富士急ハイランドの宿（楽天トラベル）</a>
-                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PS+461982+2EFO+5Z6WY" target="_blank" rel="nofollow sponsored noopener">富士登山の道具レンタル</a>
-                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PS+5CB16A+374G+5ZMCI" target="_blank" rel="nofollow sponsored noopener">アウトドア用品のナチュラム</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7JHOMQ+4X1W+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnAgodaStay">Agodaで宿を探してみる</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+8F1NOY+4X1W+TRVYQ" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnAgodaExp">Agodaで体験を探してみる</a>
+                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_max%3D10%26f_teikei%3Dandroidkey%26l-id%3Dsmart_top_search_keywordSearch%26f_query%3D%2589%25CD%258C%25FB%258C%25CE&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnKawaguchiko">河口湖の宿を探す（楽天トラベル）</a>
+                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_teikei%3Dandroidkey%26f_max%3D10%26f_category%3D0%26f_sort%3D0%26f_flg%3D%26f_cd_application%3D%26f_cd_chain%3D%26f_all_chain%3D0%26f_invoice_qualified%3D0%26f_query%3D%258C%25E4%2593a%258F%25EA%26x%3D35%26y%3D16%26f_area%3D&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnGotemba">御殿場の宿を探す（楽天トラベル）</a>
+                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/5b901543.d16e86d4.5b901544.95013b56/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fpackage%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnTour">国内ツアーを探す（楽天トラベル）</a>
+                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fthemepark%2Ffujiq%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnFujiq">富士急ハイランドの宿（楽天トラベル）</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PS+461982+2EFO+5Z6WY" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnGear">富士登山の道具レンタル</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PS+5CB16A+374G+5ZMCI" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnNaturam">アウトドア用品のナチュラム</a>
+              </div>
+            </article>
+            <article class="fuji-card">
+              <div class="fuji-card-head"><h2><span data-i18n="fujiCard4Title">交通・チケット</span> <span class="fuji-pr">PR</span></h2></div>
+              <p data-i18n="fujiCard4Body">富士山までの移動と、現地の楽しみに。</p>
+              <div class="fuji-btns">
+                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/5b9024fc.3d7c7caa.5b9024fd.167839ac/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fbus%2F&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnBus">高速バスを探す（楽天トラベル）</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PT+2HWH4I+AD2+3H2YHE" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnBusA8">高速バスを探す（エアトリ）</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PT+2P1ODU+4R8G+C03K2" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnShinkansen">新幹線のチケット（NAVITIME）</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PT+2Q8JLE+Z9G+NZ4J6" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnJrStay">新幹線＋宿のセット（日本旅行）</a>
+                <a class="fuji-btn" href="https://hb.afl.rakuten.co.jp/hgc/59c79f43.ad5b18fa.59c79f44.79ee149a/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fair%2Fdomestic.html&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnFlight">飛行機を探す（楽天トラベル）</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PS+F5YIIA+AD2+69HAA" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnFlightA8">飛行機を探す（エアトリ）</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PT+3OROOI+52F8+5YRHE" target="_blank" rel="nofollow sponsored noopener" data-i18n="fujiBtnFujiqTicket">富士急ハイランドのチケット（KKday）</a>
               </div>
             </article>
           </div>
         </div>
         <div class="bar">
-          <button id="fujiBackBtn" class="nav-btn" type="button">← 店内にもどる</button>
-          <div class="scene-note">富士山の間</div>
+          <button id="fujiBackBtn" class="nav-btn" type="button" data-i18n="backToShop">← 店内にもどる</button>
+          <div class="scene-note" data-i18n="fujiRoomName">富士山の間</div>
         </div>
       </section>
     </div>
@@ -614,6 +654,130 @@
       (function () {
         "use strict";
         var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ================= Language ================= */
+        var I18N = {
+          ja: {
+            docTitle: "MADAYS バーチャルショップ",
+            metaDesc: "ドアを開けて店内を見回せる、MADAYSのバーチャルショップ。本棚とゲーム棚から、そのまま購入先やストアへ進めます。",
+            entranceAria: "お店の入口",
+            entranceAlt: "MADAYSのお店の入口。自動ドアが閉まっている",
+            doorAria: "ドアを開けて店内に入る",
+            exitShop: "← お店を出る",
+            tapDoor: "ドアをタップして入る",
+            panoSectionAria: "店内",
+            panoAria: "店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。",
+            panoAlt: "店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ",
+            listPanelAria: "ポスターのご案内",
+            backToEntrance: "← 入口にもどる",
+            dragHint: "ドラッグで見回せます",
+            close: "とじる",
+            sceneAria: "売り場",
+            productPanelAria: "商品のご案内",
+            backToShop: "← 店内にもどる",
+            prevShelf: "← まえの棚",
+            nextShelf: "つぎの棚 →",
+            tapToOpen: "タップで開く",
+            slotAriaSuffix: "のご案内を開く",
+            fujiAria: "富士山の間",
+            fujiArtAlt: "朝の光に染まる冠雪の富士山と湖の絵",
+            fujiNote: "広告・PRを含みます",
+            fujiCard1Title: "ミズーの富士山帳",
+            fujiCard1Body: "自分で撮った富士山に日付と朱判子。見えた日が暦と図鑑にたまっていく、御朱印みたいな写真帳です。",
+            fujiCard2Title: "今日の富士山",
+            fujiCard2Body: "毎朝、その日の本物の富士山をライブカメラの写真でお届けしています。",
+            viewInstagram: "Instagramで見る",
+            viewThreads: "Threadsで見る",
+            fujiCard3Title: "富士山への旅",
+            fujiCard3Body: "富士山を見に行く日のために。河口湖・富士吉田・御殿場など、富士山に近いエリアの宿や体験を探せます。",
+            fujiBtnAgodaStay: "Agodaで宿を探してみる",
+            fujiBtnAgodaExp: "Agodaで体験を探してみる",
+            fujiBtnKawaguchiko: "河口湖の宿を探す（楽天トラベル）",
+            fujiBtnGotemba: "御殿場の宿を探す（楽天トラベル）",
+            fujiBtnTour: "国内ツアーを探す（楽天トラベル）",
+            fujiBtnBus: "高速バスを探す（楽天トラベル）",
+            fujiBtnFlight: "飛行機を探す（楽天トラベル）",
+            fujiBtnFujiq: "富士急ハイランドの宿（楽天トラベル）",
+            fujiBtnGear: "富士登山の道具レンタル",
+            fujiBtnNaturam: "アウトドア用品のナチュラム",
+            fujiCard4Title: "交通・チケット",
+            fujiCard4Body: "富士山までの移動と、現地の楽しみに。",
+            fujiBtnBusA8: "高速バスを探す（エアトリ）",
+            fujiBtnShinkansen: "新幹線のチケット（NAVITIME）",
+            fujiBtnJrStay: "新幹線＋宿のセット（日本旅行）",
+            fujiBtnFlightA8: "飛行機を探す（エアトリ）",
+            fujiBtnFujiqTicket: "富士急ハイランドのチケット（KKday）",
+            fujiRoomName: "富士山の間"
+          },
+          en: {
+            docTitle: "MADAYS Virtual Shop",
+            metaDesc: "A virtual MADAYS shop you can look around in. Open the door, browse the bookshelf and game shelf, and head straight to the store pages.",
+            entranceAria: "Shop entrance",
+            entranceAlt: "The entrance of the MADAYS shop, with the automatic doors closed",
+            doorAria: "Open the door and enter the shop",
+            exitShop: "← Leave the shop",
+            tapDoor: "Tap the door to come in",
+            panoSectionAria: "Inside the shop",
+            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf, everyday apps shelf or information counter to move closer. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room.",
+            panoAlt: "Panorama of the shop interior: bookshelf, game shelf and information counter",
+            listPanelAria: "Poster details",
+            backToEntrance: "← Back to entrance",
+            dragHint: "Drag to look around",
+            close: "Close",
+            sceneAria: "Shelf area",
+            productPanelAria: "Product details",
+            backToShop: "← Back to shop",
+            prevShelf: "← Prev shelf",
+            nextShelf: "Next shelf →",
+            tapToOpen: "Tap to open",
+            slotAriaSuffix: " – view details",
+            fujiAria: "Mt. Fuji Room",
+            fujiArtAlt: "A painting of snow-capped Mt. Fuji and a lake in the morning light",
+            fujiNote: "Contains ads and PR",
+            fujiCard1Title: "Mizu's Mt. Fuji Journal",
+            fujiCard1Body: "Add the date and a red seal to your own Mt. Fuji photos. The days you saw the mountain collect in a calendar and a picture book, like a shrine stamp book.",
+            fujiCard2Title: "Mt. Fuji Today",
+            fujiCard2Body: "Every morning we share the real Mt. Fuji of the day, in live-camera photos.",
+            viewInstagram: "View on Instagram",
+            viewThreads: "View on Threads",
+            fujiCard3Title: "A Trip to Mt. Fuji",
+            fujiCard3Body: "For the day you go to see Mt. Fuji. Find stays and experiences in areas close to the mountain, such as Kawaguchiko, Fujiyoshida and Gotemba.",
+            fujiBtnAgodaStay: "Find stays on Agoda",
+            fujiBtnAgodaExp: "Find experiences on Agoda",
+            fujiBtnKawaguchiko: "Find stays in Kawaguchiko (Rakuten Travel)",
+            fujiBtnGotemba: "Find stays in Gotemba (Rakuten Travel)",
+            fujiBtnTour: "Find domestic tours (Rakuten Travel)",
+            fujiBtnBus: "Find highway buses (Rakuten Travel)",
+            fujiBtnFlight: "Find flights (Rakuten Travel)",
+            fujiBtnFujiq: "Fuji-Q Highland stays (Rakuten Travel)",
+            fujiBtnGear: "Rent Mt. Fuji climbing gear",
+            fujiBtnNaturam: "Naturam outdoor gear",
+            fujiCard4Title: "Getting There & Tickets",
+            fujiCard4Body: "For the trip to Mt. Fuji, and fun when you get there.",
+            fujiBtnBusA8: "Find highway buses (AirTrip)",
+            fujiBtnShinkansen: "Shinkansen tickets (NAVITIME Travel)",
+            fujiBtnJrStay: "Shinkansen + stay packages (Nippon Travel)",
+            fujiBtnFlightA8: "Find flights (AirTrip)",
+            fujiBtnFujiqTicket: "Fuji-Q Highland tickets (KKday)",
+            fujiRoomName: "Mt. Fuji Room"
+          }
+        };
+        var lang = (function () {
+          var saved = null;
+          try { saved = localStorage.getItem("madays-shop-lang"); } catch (e) {}
+          if (saved === "ja" || saved === "en") return saved;
+          var nav = (navigator.language || "ja").toLowerCase();
+          return nav.indexOf("en") === 0 ? "en" : "ja";
+        })();
+        function t(key) { return I18N[lang][key] != null ? I18N[lang][key] : (I18N.ja[key] || key); }
+        function titleOf(p) { return lang === "en" && p.titleEn ? p.titleEn : p.title; }
+        function labelOf(l) { return lang === "en" && l.labelEn ? l.labelEn : l.label; }
+        function headOf(g) { return lang === "en" && g.headEn ? g.headEn : g.head; }
+        function noteOf(o) { return lang === "en" && o.noteEn ? o.noteEn : (o.note || ""); }
+        function zoneLabel(z) { return lang === "en" && z.labelEn ? z.labelEn : z.label; }
+        function zoneAlt(z) { return lang === "en" && z.altEn ? z.altEn : z.alt; }
+        function captionOf(p) { return lang === "en" && p.captionEn ? p.captionEn : p.caption; }
+        function artTitleOf(p) { return lang === "en" && p.artTitleEn ? p.artTitleEn : p.artTitle; }
 
         var views = {
           entrance: document.getElementById("view-entrance"),
@@ -663,7 +827,14 @@
         // Zone definitions from panorama-v1/targets.json (image px, 3072x1024).
         // Shelf stock, from madays-shop-stock-20261227/manifest.md.
         // Order is row-major: row 1 (top) columns 1-5, then row 2.
-        function bookLinks(url, label) { return [{ label: label, url: url }]; }
+        var LINK_LABELS = {
+          amazon: ["Amazonで見る", "View on Amazon"],
+          note: ["noteで読む", "Read on note"]
+        };
+        function bookLinks(url, kind) {
+          var L = LINK_LABELS[kind];
+          return [{ label: L[0], labelEn: L[1], url: url }];
+        }
         function gameLinks(ios, play) {
           var out = [];
           if (ios) out.push({ label: "App Store", url: ios });
@@ -671,128 +842,128 @@
           return out;
         }
         var BOOKS = [
-          { title: "ミズーのぬりえ", img: "book-nurie.jpg",
-            links: bookLinks("https://www.amazon.co.jp/dp/B0HX2KL72G", "Amazonで見る") },
-          { title: "パパのたんじょうび", img: "book-papa-tanjobi.jpg",
-            links: bookLinks("https://www.amazon.co.jp/dp/B0HWRCSXK8", "Amazonで見る") },
-          { title: "ママのかぜ", img: "book-mama-kaze.jpg",
-            links: bookLinks("https://www.amazon.co.jp/dp/B0HWRGS4NC", "Amazonで見る") },
-          { title: "5つめのプリン", img: "book-fifth-pudding.jpg",
-            links: bookLinks("https://www.amazon.co.jp/dp/B0HTKDZ789", "Amazonで見る") },
-          { title: "ミズーと鏡もちの丸", img: "novel-story50-kagamimochi.jpg",
-            links: bookLinks("https://note.com/madays/n/ne59a04ae7698", "noteで読む") },
-          { title: "ミズーと年越しそばの湯気", img: "novel-story49-toshikoshi-soba.jpg",
-            links: bookLinks("https://note.com/madays/n/nce4adbd6904b", "noteで読む") },
-          { title: "ミズーとパパのくつみがき", img: "novel-story48-kutsumigaki.jpg",
-            links: bookLinks("https://note.com/madays/n/n96192a1043cc", "noteで読む") },
-          { title: "ミズーとカレンダーのあと三日", img: "novel-story47-calendar.jpg",
-            links: bookLinks("https://note.com/madays/n/n1ba89fad126d", "noteで読む") },
-          { title: "ミズーと雪の足あと", img: "novel-story44-yuki-ashiato.jpg",
-            links: bookLinks("https://note.com/madays/n/nacbf898c5f37", "noteで読む") },
-          { title: "ミズーとクリスマスの星クッキー", img: "novel-story43-christmas-cookie.jpg",
-            links: bookLinks("https://note.com/madays/n/nbeb013090b9b", "noteで読む") },
-          { title: "ミズーと冷蔵庫の絵", img: "novel-story36-reizoko.jpg",
-            links: bookLinks("https://note.com/madays/n/n8b94ac00d5e7", "noteで読む") },
-          { title: "ミズーとこたつのみかん係", img: "novel-story35-kotatsu-mikan.jpg",
-            links: bookLinks("https://note.com/madays/n/n5b3e896c90cb", "noteで読む") }
+          { title: "ミズーのぬりえ", titleEn: "Mizu's Coloring Book", img: "book-nurie.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HX2KL72G", "amazon") },
+          { title: "パパのたんじょうび", titleEn: "Papa's Birthday", img: "book-papa-tanjobi.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HWRCSXK8", "amazon") },
+          { title: "ママのかぜ", titleEn: "Mama Has a Cold", img: "book-mama-kaze.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HWRGS4NC", "amazon") },
+          { title: "5つめのプリン", titleEn: "The Fifth Pudding", img: "book-fifth-pudding.jpg",
+            links: bookLinks("https://www.amazon.co.jp/dp/B0HTKDZ789", "amazon") },
+          { title: "ミズーと鏡もちの丸", titleEn: "Mizu and the Round Kagami Mochi", img: "novel-story50-kagamimochi.jpg",
+            links: bookLinks("https://note.com/madays/n/ne59a04ae7698", "note") },
+          { title: "ミズーと年越しそばの湯気", titleEn: "Mizu and the New Year's Eve Soba Steam", img: "novel-story49-toshikoshi-soba.jpg",
+            links: bookLinks("https://note.com/madays/n/nce4adbd6904b", "note") },
+          { title: "ミズーとパパのくつみがき", titleEn: "Mizu and Papa's Shoe Polishing", img: "novel-story48-kutsumigaki.jpg",
+            links: bookLinks("https://note.com/madays/n/n96192a1043cc", "note") },
+          { title: "ミズーとカレンダーのあと三日", titleEn: "Mizu and the Three Days Left on the Calendar", img: "novel-story47-calendar.jpg",
+            links: bookLinks("https://note.com/madays/n/n1ba89fad126d", "note") },
+          { title: "ミズーと雪の足あと", titleEn: "Mizu and the Footprints in the Snow", img: "novel-story44-yuki-ashiato.jpg",
+            links: bookLinks("https://note.com/madays/n/nacbf898c5f37", "note") },
+          { title: "ミズーとクリスマスの星クッキー", titleEn: "Mizu and the Christmas Star Cookies", img: "novel-story43-christmas-cookie.jpg",
+            links: bookLinks("https://note.com/madays/n/nbeb013090b9b", "note") },
+          { title: "ミズーと冷蔵庫の絵", titleEn: "Mizu and the Drawing on the Fridge", img: "novel-story36-reizoko.jpg",
+            links: bookLinks("https://note.com/madays/n/n8b94ac00d5e7", "note") },
+          { title: "ミズーとこたつのみかん係", titleEn: "Mizu and the Kotatsu Mandarin Duty", img: "novel-story35-kotatsu-mikan.jpg",
+            links: bookLinks("https://note.com/madays/n/n5b3e896c90cb", "note") }
         ];
         var GAMES = [
-          { title: "ミズー一家のパターゴルフ", img: "game-putter-golf.webp",
+          { title: "ミズー一家のパターゴルフ", titleEn: "Mizu Family Putter Golf", img: "game-putter-golf.webp",
             links: gameLinks("https://apps.apple.com/app/mizu-pocket-greens/id6835406940", "https://play.google.com/store/apps/details?id=jp.madays.puttergolf") },
-          { title: "ミズー一家のいろソート", img: "game-color-sort.webp",
+          { title: "ミズー一家のいろソート", titleEn: "Mizu Family Color Sort", img: "game-color-sort.webp",
             links: gameLinks("https://apps.apple.com/app/id6838686262", "https://play.google.com/store/apps/details?id=jp.madays.colorsort") },
-          { title: "ミズー一家のブロック組み立て", img: "game-block-builder.webp",
+          { title: "ミズー一家のブロック組み立て", titleEn: "Mizu Family Block Builder", img: "game-block-builder.webp",
             links: gameLinks("https://apps.apple.com/app/id6835848426", "https://play.google.com/store/apps/details?id=jp.madays.blockbuilder") },
-          { title: "ミズーママのツボ講座", img: "game-tsubo-koza.webp",
+          { title: "ミズーママのツボ講座", titleEn: "Mizu Mama's Acupressure Lessons", img: "game-tsubo-koza.webp",
             links: gameLinks("https://apps.apple.com/app/id6842978250", "https://play.google.com/store/apps/details?id=jp.madays.tsubokoza") },
-          { title: "ミズー一家のつみつみタワー", img: "game-tsumitsumi-tower.webp",
+          { title: "ミズー一家のつみつみタワー", titleEn: "Mizu Family Stacking Tower", img: "game-tsumitsumi-tower.webp",
             links: gameLinks("https://apps.apple.com/app/id6845422971", "https://play.google.com/store/apps/details?id=jp.madays.tsumitsumi") },
-          { title: "にょろっとパズル", img: "game-nyorotto.webp",
+          { title: "にょろっとパズル", titleEn: "Nyorotto Puzzle", img: "game-nyorotto.webp",
             links: gameLinks("https://apps.apple.com/app/id6841191057", "https://play.google.com/store/apps/details?id=jp.madays.nyorotto") },
-          { title: "ミズーのことし何％？", img: "game-year-progress.webp",
+          { title: "ミズーのことし何％？", titleEn: "Mizu's What Percent of the Year?", img: "game-year-progress.webp",
             links: gameLinks("https://apps.apple.com/app/id6845505309", "https://play.google.com/store/apps/details?id=jp.madays.yearprogress") },
-          { title: "ミズーの富士山帳", img: "game-fujicho.webp",
+          { title: "ミズーの富士山帳", titleEn: "Mizu's Mt. Fuji Journal", img: "game-fujicho.webp",
             links: gameLinks("https://apps.apple.com/app/id6850121008", "https://play.google.com/store/apps/details?id=jp.madays.fujicho") },
-          { title: "ミズー牧場 ぶた脱出！", img: "game-pig-escape.webp",
+          { title: "ミズー牧場 ぶた脱出！", titleEn: "Mizu Farm: Pig Escape!", img: "game-pig-escape.webp",
             links: gameLinks("https://apps.apple.com/app/id6837985606", "https://play.google.com/store/apps/details?id=jp.madays.pigescape") },
-          { title: "ミズー一家の階段ジャンケン", img: "game-kaidan-janken.webp",
+          { title: "ミズー一家の階段ジャンケン", titleEn: "Mizu Family Staircase Rock-Paper-Scissors", img: "game-kaidan-janken.webp",
             links: gameLinks("https://apps.apple.com/app/id6838965504", "https://play.google.com/store/apps/details?id=jp.madays.kaidanjanken") },
-          { title: "ミズーのえあわせパズル", img: "game-eawase.webp",
+          { title: "ミズーのえあわせパズル", titleEn: "Mizu's Picture Matching Puzzle", img: "game-eawase.webp",
             links: gameLinks("https://apps.apple.com/app/id6834699191", "https://play.google.com/store/apps/details?id=io.madays.mizu.puzzle") },
-          { title: "ミズーと光のグリッド", img: "game-grid.webp",
+          { title: "ミズーと光のグリッド", titleEn: "Mizu and the Light Grid", img: "game-grid.webp",
             links: gameLinks("https://apps.apple.com/app/id6833907088", "https://play.google.com/store/apps/details?id=io.madays.mizu.lightgrid") },
-          { title: "ミズー一家の神経衰弱", img: "game-memory.webp",
+          { title: "ミズー一家の神経衰弱", titleEn: "Mizu Family Memory Match", img: "game-memory.webp",
             links: gameLinks("https://apps.apple.com/app/id6836664341", "https://play.google.com/store/apps/details?id=jp.madays.memorymatch") },
-          { title: "ミズーの地球儀", img: "game-globe.webp",
+          { title: "ミズーの地球儀", titleEn: "Mizu's Globe", img: "game-globe.webp",
             links: gameLinks("https://apps.apple.com/app/id6837947073", "https://play.google.com/store/apps/details?id=jp.madays.mizuglobe") },
-          { title: "ミズーの どんなおやつができるかな！？", img: "game-oyatsu.webp",
+          { title: "ミズーの どんなおやつができるかな！？", titleEn: "Mizu's What Snack Will It Be!?", img: "game-oyatsu.webp",
             links: gameLinks("https://apps.apple.com/app/id6839595308", "https://play.google.com/store/apps/details?id=jp.madays.oyatsu") },
-          { title: "ミズーと氷のほしみち", img: "game-hoshimichi.webp",
+          { title: "ミズーと氷のほしみち", titleEn: "Mizu and the Icy Star Path", img: "game-hoshimichi.webp",
             links: gameLinks("https://apps.apple.com/app/id6840328117", "https://play.google.com/store/apps/details?id=jp.madays.hoshimichi") },
-          { title: "ミズーのほしぞらマッチ", img: "game-hoshizora.webp",
+          { title: "ミズーのほしぞらマッチ", titleEn: "Mizu's Starry Sky Match", img: "game-hoshizora.webp",
             links: gameLinks("https://apps.apple.com/app/id6840798981", "https://play.google.com/store/apps/details?id=jp.madays.pokopoko") },
-          { title: "ミズーのスカウター", img: "game-scouter.webp",
+          { title: "ミズーのスカウター", titleEn: "Mizu's Scouter", img: "game-scouter.webp",
             links: gameLinks("https://apps.apple.com/app/id6842417380", "") },
-          { title: "ミズーパパの荷物を詰めてトラックを止めろ！！", img: "game-truck.webp",
+          { title: "ミズーパパの荷物を詰めてトラックを止めろ！！", titleEn: "Mizu Papa: Pack Up and Stop the Truck!!", img: "game-truck.webp",
             links: gameLinks("https://apps.apple.com/app/id6841725539", "https://play.google.com/store/apps/details?id=jp.madays.truckbrake") },
-          { title: "ミズーのドリブル！溢れたおもちゃを蹴散らせ！！", img: "game-dribble.webp",
+          { title: "ミズーのドリブル！溢れたおもちゃを蹴散らせ！！", titleEn: "Mizu's Dribble! Kick Away the Spilled Toys!!", img: "game-dribble.webp",
             links: gameLinks("https://apps.apple.com/app/id6843526692", "https://play.google.com/store/apps/details?id=jp.madays.dribble") },
-          { title: "ミズーのスカイダイビング", img: "game-skydiving.webp",
+          { title: "ミズーのスカイダイビング", titleEn: "Mizu's Skydiving", img: "game-skydiving.webp",
             links: gameLinks("https://apps.apple.com/app/id6843894584", "") },
-          { title: "ミズーの夢物語 〜じょうろで湖作っちゃお〜", img: "game-dreamlake.webp",
+          { title: "ミズーの夢物語 〜じょうろで湖作っちゃお〜", titleEn: "Mizu's Dream Story: Make a Lake with a Watering Can", img: "game-dreamlake.webp",
             links: gameLinks("https://apps.apple.com/app/id6844445844", "https://play.google.com/store/apps/details?id=jp.madays.dreamlake") },
-          { title: "ミズーの飛行船 〜雲の海をわたる旅〜", img: "game-airship.webp",
+          { title: "ミズーの飛行船 〜雲の海をわたる旅〜", titleEn: "Mizu's Airship: A Journey Across the Sea of Clouds", img: "game-airship.webp",
             links: gameLinks("https://apps.apple.com/app/id6843913153", "") },
-          { title: "そらいろ鉄道", img: "game-sorairo.webp",
+          { title: "そらいろ鉄道", titleEn: "Sky-Blue Railway", img: "game-sorairo.webp",
             links: gameLinks("https://apps.apple.com/app/id6846947889", "") },
-          { title: "ミズーのだるまさんがころんだ", img: "game-daruma.webp",
+          { title: "ミズーのだるまさんがころんだ", titleEn: "Mizu's Daruma-san Fell Down", img: "game-daruma.webp",
             links: gameLinks("https://apps.apple.com/app/id6846586444", "") },
-          { title: "ミズーと星色ステップ", img: "game-starrysteps.webp",
+          { title: "ミズーと星色ステップ", titleEn: "Mizu and the Star-Colored Steps", img: "game-starrysteps.webp",
             links: gameLinks("https://apps.apple.com/app/id6848431410", "https://play.google.com/store/apps/details?id=jp.madays.starrysteps") },
-          { title: "ミズーの夢物語 ボートで世界一周しちゃえ〜", img: "game-boat.webp",
+          { title: "ミズーの夢物語 ボートで世界一周しちゃえ〜", titleEn: "Mizu's Dream Story: Around the World by Boat", img: "game-boat.webp",
             links: gameLinks("https://apps.apple.com/app/id6848399604", "") },
-          { title: "ミズーのプロフィールスカウター", img: "game-profile.webp",
+          { title: "ミズーのプロフィールスカウター", titleEn: "Mizu's Profile Scouter", img: "game-profile.webp",
             links: gameLinks("https://apps.apple.com/app/id6843007021", "") },
-          { title: "ミズーの献立", img: "game-kondate.webp",
+          { title: "ミズーの献立", titleEn: "Mizu's Meal Planner", img: "game-kondate.webp",
             links: gameLinks("https://apps.apple.com/app/id6848648905", "https://play.google.com/store/apps/details?id=jp.madays.kondate") },
-          { title: "ミズーのゴミ出しカレンダー", img: "game-gomi.webp",
+          { title: "ミズーのゴミ出しカレンダー", titleEn: "Mizu's Trash Day Calendar", img: "game-gomi.webp",
             links: gameLinks("https://apps.apple.com/app/id6848533355", "https://play.google.com/store/apps/details?id=jp.madays.gomicalendar") },
-          { title: "ミズーのおうち点検", img: "game-ouchi.webp",
+          { title: "ミズーのおうち点検", titleEn: "Mizu's Home Checkup", img: "game-ouchi.webp",
             links: gameLinks("", "https://play.google.com/store/apps/details?id=jp.madays.ouchitenken") }
         ];
         // Posters pinned on the panorama walls. Content mirrors the
         // homepage sections (生活アプリ / 暮らしのお役立ち on mizu-series.html).
         var LIFE_APPS = [
-          { title: "ミズーの献立", img: "game-kondate.webp",
+          { title: "ミズーの献立", titleEn: "Mizu's Meal Planner", img: "game-kondate.webp",
             links: gameLinks("https://apps.apple.com/app/id6848648905", "https://play.google.com/store/apps/details?id=jp.madays.kondate") },
-          { title: "ミズーのゴミ出しカレンダー", img: "game-gomi.webp",
+          { title: "ミズーのゴミ出しカレンダー", titleEn: "Mizu's Trash Day Calendar", img: "game-gomi.webp",
             links: gameLinks("https://apps.apple.com/app/id6848533355", "https://play.google.com/store/apps/details?id=jp.madays.gomicalendar") },
-          { title: "ミズーのおうち点検", img: "game-ouchi.webp",
+          { title: "ミズーのおうち点検", titleEn: "Mizu's Home Checkup", img: "game-ouchi.webp",
             links: gameLinks("", "https://play.google.com/store/apps/details?id=jp.madays.ouchitenken") },
-          { title: "ミズーのことし何％？", img: "game-year-progress.webp",
+          { title: "ミズーのことし何％？", titleEn: "Mizu's What Percent of the Year?", img: "game-year-progress.webp",
             links: gameLinks("https://apps.apple.com/app/id6845505309", "https://play.google.com/store/apps/details?id=jp.madays.yearprogress") },
-          { title: "ミズーの富士山帳", img: "game-fujicho.webp",
+          { title: "ミズーの富士山帳", titleEn: "Mizu's Mt. Fuji Journal", img: "game-fujicho.webp",
             links: gameLinks("https://apps.apple.com/app/id6850121008", "https://play.google.com/store/apps/details?id=jp.madays.fujicho") }
         ];
         var OYAKURACHI_GROUPS = [
-          { head: "食材宅配・ミールキット", links: [
-            { label: "Oisixのおためしセットを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4EDBOY+3RK+2TBJQA" }
+          { head: "食材宅配・ミールキット", headEn: "Groceries & Meal Kits", links: [
+            { label: "Oisixのおためしセットを見てみる", labelEn: "Try the Oisix Trial Set", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4EDBOY+3RK+2TBJQA" }
           ] },
-          { head: "不用品回収・買取", links: [
-            { label: "ぽいみつで不用品回収の無料一括見積りをしてみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5JG8FM+5Y1K+5YJRM" }
+          { head: "不用品回収・買取", headEn: "Junk Removal & Buyback", links: [
+            { label: "ぽいみつで不用品回収の無料一括見積りをしてみる", labelEn: "Get Free Junk-Removal Quotes with Poimitsu", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5JG8FM+5Y1K+5YJRM" }
           ] },
-          { head: "パパのコーヒーとお茶", links: [
-            { label: "珈琲きゃろっとを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4JQ84Y+2CG0+5YJRM" },
-            { label: "Kurasuのコーヒーを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+53YYPE+5T88+5YJRM" },
-            { label: "Blue Bottle Coffeeを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+75SPPU+5UFU+5YJRM" },
-            { label: "INICコーヒーを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+6TAM0I+3NWC+5YJRM" },
-            { label: "山本山のお茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7T0MB6+5K8M+5YJRM" }
+          { head: "パパのコーヒーとお茶", headEn: "Papa's Coffee & Tea", links: [
+            { label: "珈琲きゃろっとを見てみる", labelEn: "Check Out Coffee Carrot", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4JQ84Y+2CG0+5YJRM" },
+            { label: "Kurasuのコーヒーを見てみる", labelEn: "Check Out Kurasu Coffee", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+53YYPE+5T88+5YJRM" },
+            { label: "Blue Bottle Coffeeを見てみる", labelEn: "Check Out Blue Bottle Coffee", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+75SPPU+5UFU+5YJRM" },
+            { label: "INICコーヒーを見てみる", labelEn: "Check Out INIC Coffee", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+6TAM0I+3NWC+5YJRM" },
+            { label: "山本山のお茶を見てみる", labelEn: "Check Out Yamamotoyama Tea", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7T0MB6+5K8M+5YJRM" }
           ] },
-          { head: "ママの紅茶", links: [
-            { label: "KUSMI TEAの紅茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5E3BZM+3XE0+5YJRM" },
-            { label: "雅紅茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5H2I0I+5VKE+5YJRM" },
-            { label: "霧ト晴レのフレーバーティーを見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+73EZAQ+5Z46+5YJRM" },
-            { label: "祇園辻利の宇治茶を見てみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7E4S6Q+5E0Q+5YJRM" }
+          { head: "ママの紅茶", headEn: "Mama's Tea", links: [
+            { label: "KUSMI TEAの紅茶を見てみる", labelEn: "Check Out KUSMI TEA", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5E3BZM+3XE0+5YJRM" },
+            { label: "雅紅茶を見てみる", labelEn: "Check Out Miyabi Black Tea", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5H2I0I+5VKE+5YJRM" },
+            { label: "霧ト晴レのフレーバーティーを見てみる", labelEn: "Check Out Kiri to Hare Flavored Tea", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+73EZAQ+5Z46+5YJRM" },
+            { label: "祇園辻利の宇治茶を見てみる", labelEn: "Check Out Gion Tsujiri Uji Tea", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7E4S6Q+5E0Q+5YJRM" }
           ] },
           { head: "For visitors from overseas", links: [
             { label: "NordVPN – stay secure on travel Wi-Fi", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7H3Y7M+3YFI+66OZ6" },
@@ -806,14 +977,14 @@
         // wall by the window and the right wall past the counter.
         var POSTERS = [
           {
-            id: "oyakudachi", title: "暮らしのお役立ち", kind: "links",
-            img: "poster-oyakudachi.jpg", artTitle: ["暮らしの", "お役立ち"],
+            id: "oyakudachi", title: "暮らしのお役立ち", titleEn: "Helpful Living Tips", kind: "links",
+            img: "poster-oyakudachi.jpg", artTitle: ["暮らしの", "お役立ち"], artTitleEn: ["Daily Life", "Tips"],
             cx: 2595, cy: 320, w: 250, rect: [2470, 153, 250, 335],
-            groups: OYAKURACHI_GROUPS, note: "広告・PRを含みます"
+            groups: OYAKURACHI_GROUPS, note: "広告・PRを含みます", noteEn: "Contains ads and PR"
           },
           {
-            id: "fuji", title: "富士山の間", room: true,
-            img: "fuji-frame.jpg", framed: true, caption: "富士山",
+            id: "fuji", title: "富士山の間", titleEn: "Mt. Fuji Room", room: true,
+            img: "fuji-frame.jpg", framed: true, caption: "富士山", captionEn: "Mt. Fuji",
             cx: 2135, cy: 235, w: 250, rect: [2010, 140, 250, 190]
           }
         ];
@@ -831,31 +1002,31 @@
 
         var ZONES = [
           {
-            id: "books", label: "本棚", scene: "assets/books.jpg",
-            alt: "本棚の売り場",
+            id: "books", label: "本棚", labelEn: "Bookshelf", scene: "assets/books.jpg",
+            alt: "本棚の売り場", altEn: "Bookshelf section",
             note: "", basket: false, products: BOOKS, slots: COVER_SLOTS, slotW: 95, slotH: 152,
             focus: [807, 568],
             rects: [[438, 330, 738, 476], [718, 282, 180, 48]]
           },
           {
-            id: "games", label: "ゲーム棚", scene: "assets/games.jpg",
-            alt: "ゲーム棚の売り場",
+            id: "games", label: "ゲーム棚", labelEn: "Game Shelf", scene: "assets/games.jpg",
+            alt: "ゲーム棚の売り場", altEn: "Game shelf section",
             note: "", basket: false, products: GAMES, slots: ICON_SLOTS, slotW: 140, slotH: 140,
             focus: [1591, 568],
             rects: [[1226, 330, 730, 476], [1500, 282, 184, 48]]
           },
           {
-            id: "life", label: "生活アプリ棚", scene: "assets/life.jpg",
-            alt: "生活アプリの棚",
+            id: "life", label: "生活アプリ棚", labelEn: "Everyday Apps Shelf", scene: "assets/life.jpg",
+            alt: "生活アプリの棚", altEn: "Everyday apps shelf",
             note: "", basket: false, products: LIFE_APPS,
             slots: [[335, 433], [517, 433], [697, 433], [877, 433], [1059, 433]], slotW: 140, slotH: 140,
             focus: [2930, 700],
             rects: [[2790, 600, 282, 206]]
           },
           {
-            id: "counter", label: "案内カウンター", scene: "assets/counter.jpg",
-            alt: "案内カウンター",
-            note: "お買い物は各ストアでご案内します", basket: true,
+            id: "counter", label: "案内カウンター", labelEn: "Info Counter", scene: "assets/counter.jpg",
+            alt: "案内カウンター", altEn: "Information counter",
+            note: "お買い物は各ストアでご案内します", noteEn: "Purchases are handled by each store — we will point you the way.", basket: true,
             focus: [2580, 723],
             rects: [[1996, 600, 790, 246], [2004, 470, 168, 130], [2538, 504, 146, 96], [2684, 558, 58, 42]]
           }
@@ -904,12 +1075,13 @@
           m.style.left = (z.focus[0] / 3072 * 100) + "%";
           m.style.top = (z.focus[1] / 1024 * 100) + "%";
           m.innerHTML = '<span class="dot"></span><span class="tag"></span>';
-          m.querySelector(".tag").textContent = z.label;
+          z._tag = m.querySelector(".tag");
+          z._tag.textContent = zoneLabel(z);
           track.appendChild(m);
         });
 
         // Build the two wall posters (DOM overlays on the panorama).
-        POSTERS.forEach(function (p) {
+        function buildPoster(p) {
           var el = document.createElement("div");
           el.className = "poster";
           el.style.left = (p.cx / 3072 * 100) + "%";
@@ -922,7 +1094,7 @@
             if (p.artTitle) {
               var at = document.createElement("div");
               at.className = "poster-art-title";
-              at.innerHTML = p.artTitle.map(function (t) {
+              at.innerHTML = artTitleOf(p).map(function (t) {
                 var s = document.createElement("span");
                 s.textContent = t;
                 return s.outerHTML;
@@ -932,7 +1104,7 @@
             if (p.caption) {
               var cap = document.createElement("div");
               cap.className = "poster-caption";
-              cap.textContent = p.caption;
+              cap.textContent = captionOf(p);
               el.appendChild(cap);
             }
             if (p.kind === "links") {
@@ -941,12 +1113,13 @@
               pr2.textContent = "PR";
               el.appendChild(pr2);
             }
+            p._el = el;
             track.appendChild(el);
             return;
           }
           var head = document.createElement("div");
           head.className = "poster-head";
-          head.textContent = p.title;
+          head.textContent = titleOf(p);
           el.appendChild(head);
           if (p.icons) {
             var row = document.createElement("div");
@@ -967,7 +1140,7 @@
           }
           var sub = document.createElement("div");
           sub.className = "poster-sub";
-          sub.textContent = "タップで開く";
+          sub.textContent = t("tapToOpen");
           el.appendChild(sub);
           if (p.kind === "links") {
             var pr = document.createElement("div");
@@ -976,26 +1149,30 @@
             el.appendChild(pr);
           }
           track.appendChild(el);
-        });
+          p._el = el;
+        }
+        POSTERS.forEach(buildPoster);
 
         /* ---------- List panel (posters) ---------- */
         var listPanel = document.getElementById("listPanel");
         var listTitle = document.getElementById("listTitle");
         var listNote = document.getElementById("listNote");
         var listEntries = document.getElementById("listEntries");
+        var currentPoster = null;
         function makeLinkBtn(l) {
           var a = document.createElement("a");
           a.className = "lp-btn";
           a.href = l.url;
           a.target = "_blank";
           a.rel = "noopener";
-          a.textContent = l.label;
+          a.textContent = labelOf(l);
           return a;
         }
         function openPoster(p) {
-          listTitle.textContent = p.title;
-          listNote.textContent = p.note || "";
-          listNote.style.display = p.note ? "" : "none";
+          currentPoster = p;
+          listTitle.textContent = titleOf(p);
+          listNote.textContent = noteOf(p);
+          listNote.style.display = noteOf(p) ? "" : "none";
           listEntries.innerHTML = "";
           if (p.apps) {
             p.apps.forEach(function (app) {
@@ -1007,7 +1184,7 @@
               row.appendChild(im);
               var name = document.createElement("div");
               name.className = "lp-name";
-              name.textContent = app.title;
+              name.textContent = titleOf(app);
               row.appendChild(name);
               var btns = document.createElement("div");
               btns.className = "lp-btns";
@@ -1020,7 +1197,7 @@
             p.groups.forEach(function (g) {
               var h = document.createElement("div");
               h.className = "lp-group";
-              h.textContent = g.head;
+              h.textContent = headOf(g);
               listEntries.appendChild(h);
               var box = document.createElement("div");
               box.className = "lp-links";
@@ -1030,7 +1207,7 @@
           }
           listPanel.hidden = false;
         }
-        function closeListPanel() { listPanel.hidden = true; }
+        function closeListPanel() { listPanel.hidden = true; currentPoster = null; }
         document.getElementById("listClose").addEventListener("click", closeListPanel);
 
         var Pano = {
@@ -1244,8 +1421,10 @@
         var panel = document.getElementById("productPanel");
         var panelTitle = document.getElementById("panelTitle");
         var panelLinks = document.getElementById("panelLinks");
+        var currentProduct = null;
         function openPanel(product) {
-          panelTitle.textContent = product.title;
+          currentProduct = product;
+          panelTitle.textContent = titleOf(product);
           panelLinks.innerHTML = "";
           product.links.forEach(function (l) {
             var a = document.createElement("a");
@@ -1253,12 +1432,12 @@
             a.href = l.url;
             a.target = "_blank";
             a.rel = "noopener";
-            a.textContent = l.label;
+            a.textContent = labelOf(l);
             panelLinks.appendChild(a);
           });
           panel.hidden = false;
         }
-        function closePanel() { panel.hidden = true; }
+        function closePanel() { panel.hidden = true; currentProduct = null; }
         document.getElementById("panelClose").addEventListener("click", closePanel);
 
         // Shelf pagination: 10 slots per page, pages turn with the pager.
@@ -1322,7 +1501,7 @@
             btn.style.top = (r[1] / 1024 * 100) + "%";
             btn.style.width = (zone.slotW / 1536 * 100) + "%";
             btn.style.height = (zone.slotH / 1024 * 100) + "%";
-            btn.setAttribute("aria-label", p.title + "のご案内を開く");
+            btn.setAttribute("aria-label", titleOf(p) + t("slotAriaSuffix"));
             var im = document.createElement("img");
             im.src = "assets/" + p.img;
             im.alt = "";
@@ -1332,6 +1511,21 @@
           });
         }
 
+        function renderSceneNote() {
+          var zone = sceneState.zone;
+          sceneNote.innerHTML = "";
+          if (!zone) { sceneNote.style.display = "none"; return; }
+          var note = noteOf(zone);
+          sceneNote.style.display = note ? "" : "none";
+          if (zone.basket) {
+            var b = document.createElement("img");
+            b.src = "assets/basket.webp";
+            b.alt = "";
+            sceneNote.appendChild(b);
+          }
+          if (note) sceneNote.appendChild(document.createTextNode(note));
+        }
+
         function openScene(zone) {
           closePanel();
           closeListPanel();
@@ -1339,18 +1533,10 @@
           sceneState.page = 0;
           sceneFraming = zone.products ? "shelf" : "cover";
           sceneImg.src = zone.scene;
-          sceneImg.alt = zone.alt;
+          sceneImg.alt = zoneAlt(zone);
           buildSlots(zone);
           updatePager();
-          sceneNote.innerHTML = "";
-          sceneNote.style.display = zone.note ? "" : "none";
-          if (zone.basket) {
-            var b = document.createElement("img");
-            b.src = "assets/basket.webp";
-            b.alt = "";
-            sceneNote.appendChild(b);
-          }
-          if (zone.note) sceneNote.appendChild(document.createTextNode(zone.note));
+          renderSceneNote();
           views.scene.classList.remove("entered");
           show("scene");
           layoutScene();
@@ -1379,6 +1565,48 @@
 
         /* ================= Common ================= */
         function layoutAll() { layoutEntrance(); layoutScene(); Pano.layout(); }
+
+        /* ---------- Language switch ---------- */
+        var langJaBtn = document.getElementById("langJa");
+        var langEnBtn = document.getElementById("langEn");
+        function applyStatic() {
+          document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var v = I18N[lang][el.getAttribute("data-i18n")];
+            if (v != null) el.textContent = v;
+          });
+          document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+            var v = I18N[lang][el.getAttribute("data-i18n-aria")];
+            if (v != null) el.setAttribute("aria-label", v);
+          });
+          document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+            var v = I18N[lang][el.getAttribute("data-i18n-alt")];
+            if (v != null) el.alt = v;
+          });
+          document.title = t("docTitle");
+          var md = document.querySelector('meta[name="description"]');
+          if (md) md.setAttribute("content", t("metaDesc"));
+          document.documentElement.lang = lang === "en" ? "en" : "ja";
+          langJaBtn.classList.toggle("on", lang === "ja");
+          langEnBtn.classList.toggle("on", lang === "en");
+        }
+        function setLang(l) {
+          lang = l === "en" ? "en" : "ja";
+          try { localStorage.setItem("madays-shop-lang", lang); } catch (e) {}
+          applyStatic();
+          ZONES.forEach(function (z) { if (z._tag) z._tag.textContent = zoneLabel(z); });
+          POSTERS.forEach(function (p) { if (p._el) { p._el.remove(); buildPoster(p); } });
+          if (currentPoster && !listPanel.hidden) openPoster(currentPoster);
+          if (sceneState.zone) {
+            sceneImg.alt = zoneAlt(sceneState.zone);
+            buildSlots(sceneState.zone);
+            renderSceneNote();
+          }
+          if (currentProduct && !panel.hidden) openPanel(currentProduct);
+        }
+        langJaBtn.addEventListener("click", function () { setLang("ja"); });
+        langEnBtn.addEventListener("click", function () { setLang("en"); });
+        applyStatic();
+
         window.addEventListener("resize", layoutAll);
         window.addEventListener("orientationchange", layoutAll);
         layoutAll();
