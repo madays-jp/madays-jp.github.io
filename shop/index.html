@@ -288,6 +288,33 @@
         pointer-events: none;
       }
       .poster { font-size: 2.4vh; }
+      /* Real-art poster (Astra painting, frame included in the art):
+         the title sits in the painting's blank title area. */
+      .poster.has-art {
+        background-size: cover;
+        background-position: center;
+        border: none;
+        padding: 0;
+        aspect-ratio: 3 / 4;
+        box-shadow: 0 10px 30px rgba(30, 18, 4, 0.5);
+      }
+      .poster .poster-art-title {
+        position: absolute;
+        left: 9.3%; top: 7.2%;
+        width: 81.3%; height: 17.5%;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        color: #7a4a21;
+        font-weight: 800;
+        font-size: 3.2vh;
+        line-height: 1.25;
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 0 rgba(255, 252, 240, 0.8);
+      }
+      .poster.has-art .poster-pr {
+        position: absolute; top: 8px; right: 8px; margin: 0; z-index: 2;
+        background: rgba(255, 250, 240, 0.92);
+      }
       .poster .poster-head {
         background: var(--teal);
         color: #fff;
@@ -646,15 +673,9 @@
         // wall by the window and the right wall past the counter.
         var POSTERS = [
           {
-            id: "life", title: "生活アプリ", kind: "apps",
-            cx: 200, cy: 415, w: 250, rect: [75, 250, 250, 330],
-            icons: ["game-kondate.webp", "game-gomi.webp", "game-ouchi.webp", "game-year-progress.webp"],
-            apps: LIFE_APPS, note: "毎日の暮らしに使う、ミズー一家のアプリです。"
-          },
-          {
             id: "oyakudachi", title: "暮らしのお役立ち", kind: "links",
+            img: "poster-oyakudachi.jpg", artTitle: ["暮らしの", "お役立ち"],
             cx: 2872, cy: 415, w: 250, rect: [2747, 250, 250, 330],
-            lines: ["パパのコーヒーとお茶", "ママの紅茶", "食材宅配・不用品回収", "海外旅行の備え"],
             groups: OYAKURACHI_GROUPS, note: "広告・PRを含みます"
           }
         ];
@@ -684,6 +705,14 @@
             note: "", basket: false, products: GAMES, slots: ICON_SLOTS, slotW: 140, slotH: 140,
             focus: [1591, 568],
             rects: [[1226, 330, 730, 476], [1500, 282, 184, 48]]
+          },
+          {
+            id: "life", label: "生活アプリ棚", scene: "assets/life.jpg",
+            alt: "生活アプリの棚",
+            note: "", basket: false, products: LIFE_APPS,
+            slots: [[335, 433], [517, 433], [697, 433], [877, 433], [1059, 433]], slotW: 140, slotH: 140,
+            focus: [2950, 568],
+            rects: [[2820, 330, 252, 476]]
           },
           {
             id: "counter", label: "案内カウンター", scene: "assets/counter.jpg",
@@ -716,6 +745,26 @@
           el.style.left = (p.cx / 3072 * 100) + "%";
           el.style.top = (p.cy / 1024 * 100) + "%";
           el.style.width = (p.w / 3072 * 100) + "%";
+          if (p.img) {
+            el.classList.add("has-art");
+            el.style.backgroundImage = "url(assets/" + p.img + ")";
+            var at = document.createElement("div");
+            at.className = "poster-art-title";
+            at.innerHTML = p.artTitle.map(function (t) {
+              var s = document.createElement("span");
+              s.textContent = t;
+              return s.outerHTML;
+            }).join("");
+            el.appendChild(at);
+            if (p.kind === "links") {
+              var pr2 = document.createElement("div");
+              pr2.className = "poster-pr";
+              pr2.textContent = "PR";
+              el.appendChild(pr2);
+            }
+            track.appendChild(el);
+            return;
+          }
           var head = document.createElement("div");
           head.className = "poster-head";
           head.textContent = p.title;
@@ -947,7 +996,7 @@
         panoView.addEventListener("keydown", function (e) {
           if (e.key === "ArrowLeft") { stopInertia(); Pano.pan = clamp(Pano.pan - 140, 0, Pano.maxPan); Pano.apply(); }
           else if (e.key === "ArrowRight") { stopInertia(); Pano.pan = clamp(Pano.pan + 140, 0, Pano.maxPan); Pano.apply(); }
-          else if (e.key >= "1" && e.key <= "3") { openScene(ZONES[Number(e.key) - 1]); }
+          else if (e.key >= "1" && e.key <= "4") { openScene(ZONES[Number(e.key) - 1]); }
         });
 
         function handleTap(clientX, clientY) {
