@@ -237,6 +237,53 @@
       }
       .slot-item:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; z-index: 2; }
 
+      /* ---------- Fuji room ---------- */
+      /* The Astra painting is shown full-width with nothing laid over
+         it; the introduction cards sit below it in a scrolling column. */
+      #view-fuji { background: #f3ecdc; }
+      #view-fuji .fuji-scroll {
+        position: absolute; inset: 0; overflow-y: auto;
+        padding-bottom: 84px;
+      }
+      #view-fuji .fuji-art { display: block; width: 100%; height: auto; }
+      #view-fuji .fuji-cards {
+        max-width: 560px; margin: 0 auto; padding: 14px 16px 8px;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      #view-fuji .fuji-note {
+        margin: 0; text-align: center; font-size: 12px; opacity: 0.75;
+      }
+      #view-fuji .fuji-card {
+        background: #fffdf6; border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(30, 18, 4, 0.16);
+        padding: 14px 16px;
+      }
+      #view-fuji .fuji-card-head {
+        display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+      }
+      #view-fuji .fuji-card-head img {
+        width: 42px; height: 42px; border-radius: 10px; display: block;
+      }
+      #view-fuji .fuji-card-head h2 {
+        margin: 0; font-size: 17px; font-weight: 800; color: #2c2118;
+      }
+      #view-fuji .fuji-pr {
+        display: inline-block; border: 2px solid #2c2118; border-radius: 4px;
+        font-size: 11px; font-weight: 800; padding: 0 0.4em; line-height: 1.5;
+        vertical-align: 2px;
+      }
+      #view-fuji .fuji-card p {
+        margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: #2c2118;
+      }
+      #view-fuji .fuji-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+      #view-fuji .fuji-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--teal); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 14px; border-radius: 999px;
+        padding: 9px 16px;
+      }
+      #view-fuji .fuji-btn:active { background: var(--teal-deep); }
+
       /* ---------- Product panel ---------- */
       #productPanel {
         position: absolute; left: 50%; transform: translateX(-50%);
@@ -477,7 +524,7 @@
       <!-- Panorama -->
       <section id="view-pano" class="view" aria-label="店内">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。">
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" />
           </div>
@@ -515,6 +562,44 @@
           <div class="scene-note" id="sceneNote"></div>
         </div>
       </section>
+
+      <!-- Fuji room: the Astra painting full-width, cards below -->
+      <section id="view-fuji" class="view" aria-label="富士山の間">
+        <div class="fuji-scroll">
+          <img class="fuji-art" src="assets/fuji-winter.webp" alt="朝の光に染まる冠雪の富士山と湖の絵" />
+          <div class="fuji-cards">
+            <p class="fuji-note">広告・PRを含みます</p>
+            <article class="fuji-card">
+              <div class="fuji-card-head"><img src="assets/game-fujicho.webp" alt="" /><h2>ミズーの富士山帳</h2></div>
+              <p>自分で撮った富士山に日付と朱判子。見えた日が暦と図鑑にたまっていく、御朱印みたいな写真帳です。</p>
+              <div class="fuji-btns">
+                <a class="fuji-btn" href="https://apps.apple.com/app/id6850121008" target="_blank" rel="noopener">App Store</a>
+                <a class="fuji-btn" href="https://play.google.com/store/apps/details?id=jp.madays.fujicho" target="_blank" rel="noopener">Google Play</a>
+              </div>
+            </article>
+            <article class="fuji-card">
+              <div class="fuji-card-head"><h2>今日の富士山</h2></div>
+              <p>毎朝、その日の本物の富士山をライブカメラの写真でお届けしています。</p>
+              <div class="fuji-btns">
+                <a class="fuji-btn" href="https://www.instagram.com/madays_jp/" target="_blank" rel="noopener">Instagramで見る</a>
+                <a class="fuji-btn" href="https://www.threads.net/@madays_jp" target="_blank" rel="noopener">Threadsで見る</a>
+              </div>
+            </article>
+            <article class="fuji-card">
+              <div class="fuji-card-head"><h2>富士山への旅 <span class="fuji-pr">PR</span></h2></div>
+              <p>富士山を見に行く日のために。河口湖・富士吉田・御殿場など、富士山に近いエリアの宿や体験を探せます。</p>
+              <div class="fuji-btns">
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7JHOMQ+4X1W+5YJRM" target="_blank" rel="nofollow sponsored noopener">Agodaで宿を探してみる</a>
+                <a class="fuji-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+8F1NOY+4X1W+TRVYQ" target="_blank" rel="nofollow sponsored noopener">Agodaで体験を探してみる</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="bar">
+          <button id="fujiBackBtn" class="nav-btn" type="button">← 店内にもどる</button>
+          <div class="scene-note">富士山の間</div>
+        </div>
+      </section>
     </div>
 
     <script>
@@ -525,7 +610,8 @@
         var views = {
           entrance: document.getElementById("view-entrance"),
           pano: document.getElementById("view-pano"),
-          scene: document.getElementById("view-scene")
+          scene: document.getElementById("view-scene"),
+          fuji: document.getElementById("view-fuji")
         };
         function show(name) {
           for (var k in views) views[k].classList.toggle("active", k === name);
@@ -706,16 +792,6 @@
         ];
         // Poster rectangles are in panorama image px (3072x1024): the left
         // wall by the window and the right wall past the counter.
-        var FUJI_GROUPS = [
-          { head: "毎日の富士山レポート", links: [
-            { label: "Instagramで見る", url: "https://www.instagram.com/madays_jp/" },
-            { label: "Threadsで見る", url: "https://www.threads.net/@madays_jp" }
-          ] },
-          { head: "富士山のたび", links: [
-            { label: "Agodaで宿を探してみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7JHOMQ+4X1W+5YJRM" },
-            { label: "Agodaで体験を探してみる", url: "https://px.a8.net/svt/ejp?a8mat=4BJ0PH+8F1NOY+4X1W+TRVYQ" }
-          ] }
-        ];
         var POSTERS = [
           {
             id: "oyakudachi", title: "暮らしのお役立ち", kind: "links",
@@ -724,10 +800,9 @@
             groups: OYAKURACHI_GROUPS, note: "広告・PRを含みます"
           },
           {
-            id: "fuji", title: "富士山コーナー", kind: "mixed",
+            id: "fuji", title: "富士山の間", room: true,
             img: "fuji-frame.jpg", framed: true, caption: "富士山",
-            cx: 2135, cy: 235, w: 250, rect: [2010, 140, 250, 190],
-            apps: [LIFE_APPS[4]], groups: FUJI_GROUPS, note: "広告・PRを含みます"
+            cx: 2135, cy: 235, w: 250, rect: [2010, 140, 250, 190]
           }
         ];
         // Slot rectangles from targets.json shelves.slots (image px,
@@ -1102,7 +1177,8 @@
           for (var pi = 0; pi < POSTERS.length; pi++) {
             var prc = POSTERS[pi].rect;
             if (ix >= prc[0] && ix < prc[0] + prc[2] && iy >= prc[1] && iy < prc[1] + prc[3]) {
-              openPoster(POSTERS[pi]);
+              if (POSTERS[pi].room) openFujiRoom();
+              else openPoster(POSTERS[pi]);
               return;
             }
           }
@@ -1277,6 +1353,18 @@
           Pano.layout();
         });
 
+        /* ================= Fuji room ================= */
+        function openFujiRoom() {
+          closeListPanel();
+          show("fuji");
+          var sc = document.querySelector("#view-fuji .fuji-scroll");
+          if (sc) sc.scrollTop = 0;
+        }
+        document.getElementById("fujiBackBtn").addEventListener("click", function () {
+          show("pano");
+          Pano.layout();
+        });
+
         /* ================= Common ================= */
         function layoutAll() { layoutEntrance(); layoutScene(); Pano.layout(); }
         window.addEventListener("resize", layoutAll);
@@ -1285,7 +1373,7 @@
 
         // Warm up the heavier images while the visitor is at the door.
         window.addEventListener("load", function () {
-          ["assets/panorama.webp", "assets/books.jpg", "assets/games.jpg", "assets/counter.jpg"]
+          ["assets/panorama.webp", "assets/books.jpg", "assets/games.jpg", "assets/counter.jpg", "assets/fuji-winter.webp"]
             .concat(BOOKS.map(function (p) { return "assets/" + p.img; }))
             .concat(GAMES.map(function (p) { return "assets/" + p.img; }))
             .forEach(function (src) { var im = new Image(); im.src = src; });
