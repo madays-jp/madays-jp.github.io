@@ -136,6 +136,11 @@
       #panoView:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
       #panoTrack { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
       #panoTrack > img { display: block; height: 100%; pointer-events: none; }
+      .shelf-item { position: absolute; pointer-events: none; }
+      .shelf-item img {
+        display: block; width: 100%; height: 100%;
+        filter: drop-shadow(3px 5px 4px rgba(74, 48, 16, 0.35));
+      }
       .marker {
         position: absolute;
         transform: translate(-50%, -50%);
@@ -742,6 +747,38 @@
         var panoView = document.getElementById("panoView");
         var track = document.getElementById("panoTrack");
         var dragHint = document.getElementById("dragHint");
+
+        // Shelf stock on the panorama: page 1 of the books and games
+        // shelves, drawn over the painted shelves so they do not look
+        // empty from the panorama. Coordinates are panorama image px
+        // (3072x1024); items stand on the middle and bottom boards.
+        // The line-up is BOOKS[0..9] / GAMES[0..9], the same order as
+        // page 1 of each close-up scene.
+        var PANO_STOCK = [
+          { products: BOOKS, centers: [552, 677, 801, 926, 1050],
+            rows: [{ bottom: 558, w: 79, h: 126 }, { bottom: 758, w: 106, h: 170 }] },
+          { products: GAMES, centers: [1342, 1471, 1600, 1729, 1858],
+            rows: [{ bottom: 558, w: 116, h: 116 }, { bottom: 758, w: 158, h: 158 }] }
+        ];
+        PANO_STOCK.forEach(function (shelf) {
+          shelf.rows.forEach(function (row, r) {
+            for (var c = 0; c < 5; c++) {
+              var p = shelf.products[r * 5 + c];
+              if (!p) continue;
+              var el = document.createElement("div");
+              el.className = "shelf-item";
+              el.style.left = ((shelf.centers[c] - row.w / 2) / 3072 * 100) + "%";
+              el.style.top = ((row.bottom - row.h) / 1024 * 100) + "%";
+              el.style.width = (row.w / 3072 * 100) + "%";
+              el.style.height = (row.h / 1024 * 100) + "%";
+              var im = document.createElement("img");
+              im.src = "assets/" + p.img;
+              im.alt = "";
+              el.appendChild(im);
+              track.appendChild(el);
+            }
+          });
+        });
 
         // Build hint markers at each zone's focus point.
         ZONES.forEach(function (z) {
