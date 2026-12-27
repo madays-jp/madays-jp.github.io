@@ -92,6 +92,37 @@
   }
   .store-btn:active{opacity:.8}
   .store-btn.play{background:#1e7d46;color:#fff;margin-top:8px}
+  .pr-tag{
+    display:inline-block;
+    font-size:.68rem;font-weight:700;line-height:1.5;
+    color:var(--accent);
+    border:1.5px solid var(--accent);
+    border-radius:6px;
+    padding:0 5px;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .rel{
+    margin-top:10px;
+    font-size:.82rem;
+    color:var(--sub);
+  }
+  .rel a{color:var(--accent);font-weight:700}
+  .card.tip{padding:14px 18px;align-items:center}
+  .card.tip h2{font-size:1rem}
+  .card.tip p{margin-bottom:10px}
+  .tip-btn{
+    display:inline-block;
+    background:transparent;
+    color:var(--accent);
+    border:2px solid var(--accent);
+    text-decoration:none;
+    font-weight:700;
+    font-size:.88rem;
+    padding:6px 14px;
+    border-radius:999px;
+  }
+  .tip-btn:active{opacity:.8}
   footer{
     text-align:center;
     margin-top:36px;
@@ -1152,11 +1183,19 @@
 
   <header style="margin:36px 0 18px" id="life"><h1 style="font-size:1.5rem">生活アプリ</h1><p class="lead">毎日の暮らしに使う、ミズー一家のアプリです。App StoreとGoogle Playで公開中です。</p></header>
   <main class="grid">
-    <article class="card"><img src="icons/6848648905.png" alt="「ミズーの献立」のアプリアイコン"><div class="card-body"><h2>ミズーの献立</h2><p>開いた瞬間に、今日の夕ごはんが決まります。食材からも選べます。</p><a class="store-btn" href="https://apps.apple.com/app/id6848648905" target="_blank" rel="noopener">App Storeで見る</a><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.kondate" target="_blank" rel="noopener">Google Playで見る</a></div></article>
+    <article class="card"><img src="icons/6848648905.png" alt="「ミズーの献立」のアプリアイコン"><div class="card-body"><h2>ミズーの献立</h2><p>開いた瞬間に、今日の夕ごはんが決まります。食材からも選べます。</p><a class="store-btn" href="https://apps.apple.com/app/id6848648905" target="_blank" rel="noopener">App Storeで見る</a><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.kondate" target="_blank" rel="noopener">Google Playで見る</a><p class="rel"><span class="pr-tag">PR</span> 献立に迷う日は、材料とレシピが届く食材宅配のお試しも。<a href="#">見てみる</a></p></div></article>
     <article class="card"><img src="icons/6848533355.png" alt="「ミズーのゴミ出しカレンダー」のアプリアイコン"><div class="card-body"><h2>ミズーのゴミ出しカレンダー</h2><p>明日の朝に出すものが、ひと目で分かります。お住まいの地域の収集日に合わせてお知らせします。</p><a class="store-btn" href="https://apps.apple.com/app/id6848533355" target="_blank" rel="noopener">App Storeで見る</a><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.gomicalendar" target="_blank" rel="noopener">Google Playで見る</a></div></article>
-    <article class="card"><img src="icons/6848955242.png" alt="「ミズーのおうち点検」のアプリアイコン"><div class="card-body"><h2>ミズーのおうち点検</h2><p>おうちの点検や交換の時期を、忘れないようにお知らせします。</p><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.ouchitenken" target="_blank" rel="noopener">Google Playで見る</a></div></article>
+    <article class="card"><img src="icons/6848955242.png" alt="「ミズーのおうち点検」のアプリアイコン"><div class="card-body"><h2>ミズーのおうち点検</h2><p>おうちの点検や交換の時期を、忘れないようにお知らせします。</p><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.ouchitenken" target="_blank" rel="noopener">Google Playで見る</a><p class="rel"><span class="pr-tag">PR</span> 点検で気づいた水回りやエアコンの汚れは、プロのクリーニングに頼む手も。<a href="#">見てみる</a></p></div></article>
     <article class="card"><img src="icons/year-progress.png" alt="「ミズーのことし何％？」のアプリアイコン"><div class="card-body"><h2>ミズーのことし何％？</h2><p>今年が何％進んだかを、毎日ひと目で。</p><a class="store-btn" href="https://apps.apple.com/app/id6845505309" target="_blank" rel="noopener">App Storeで見る</a><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.yearprogress" target="_blank" rel="noopener">Google Playで見る</a></div></article>
       <article class="card"><img src="icons/6850121008.png" alt="「ミズーの富士山帳」のアプリアイコン"><div class="card-body"><h2>ミズーの富士山帳</h2><p>自分で撮った富士山に朱判子。見えた日が暦と図鑑にたまる、御朱印みたいな写真帳です。</p><a class="store-btn" href="https://apps.apple.com/app/id6850121008" target="_blank" rel="noopener">App Storeで見る</a><a class="store-btn play" href="https://play.google.com/store/apps/details?id=jp.madays.fujicho" target="_blank" rel="noopener">Google Playで見る</a></div></article>
+  </main>
+
+  <header style="margin:36px 0 18px" id="kurashi"><h1 style="font-size:1.5rem">暮らしのお役立ち</h1><p class="lead">毎日の暮らしで使える、便利なサービスを紹介します。<span class="pr-tag">広告・PRを含みます</span></p></header>
+  <main class="grid">
+    <article class="card tip"><div class="card-body"><h2>食材宅配・ミールキット <span class="pr-tag">PR</span></h2><p>献立が決まらない日は、材料とレシピがセットで届くミールキットも便利です。まずはお試しセットから始められます。</p><a class="tip-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4EDBOY+3RK+2TBJQA" rel="nofollow sponsored">Oisixのおためしセットを見てみる</a></div></article>
+    <article class="card tip"><div class="card-body"><h2>不用品回収・買取 <span class="pr-tag">PR</span></h2><p>片付けで出た不用品は、捨てる前に回収や買取の無料見積りもできます。家まで来てくれるサービスもあります。</p><a class="tip-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5JG8FM+5Y1K+5YJRM" rel="nofollow sponsored">ぽいみつで不用品回収の無料一括見積りをしてみる</a></div></article>
+    <article class="card tip"><div class="card-body"><h2>パパのコーヒー <span class="pr-tag">PR</span></h2><p>コーヒー好きのパパの楽しみは、おいしい豆との出会い。焙煎したての豆が届く定期便や、こだわりのコーヒー通販を集めました。</p><a class="tip-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4JQ84Y+2CG0+5YJRM" rel="nofollow sponsored">珈琲きゃろっとを見てみる</a><a class="tip-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+53YYPE+5T88+5YJRM" rel="nofollow sponsored">Kurasuのコーヒーを見てみる</a></div></article>
+    <article class="card tip"><div class="card-body"><h2>ママの紅茶 <span class="pr-tag">PR</span></h2><p>紅茶が大好きなママのティータイムに。茶葉やティーバッグの詰め合わせは、贈り物にも喜ばれます。</p><a class="tip-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5E3BZM+3XE0+5YJRM" rel="nofollow sponsored">KUSMI TEAの紅茶を見てみる</a><a class="tip-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5H2I0I+5VKE+5YJRM" rel="nofollow sponsored">雅紅茶を見てみる</a></div></article>
   </main>
 
   <footer>
