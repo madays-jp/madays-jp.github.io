@@ -654,6 +654,66 @@
       .rc-note { font-size: 12.5px; line-height: 1.6; text-align: center; margin: 10px 0 0; }
       .rc-thanks { font-size: 15px; font-weight: 800; text-align: center; margin: 8px 0 2px; }
 
+      /* ---------- Drinks corner on the counter ---------- */
+      #view-checkout .co-banner-wrap { position: relative; }
+      #drinksBtn {
+        position: absolute; right: 12px; bottom: 10px;
+        display: inline-flex; align-items: center; gap: 8px;
+        appearance: none; cursor: pointer; font: inherit;
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border: 2px solid #fff; border-radius: 999px;
+        padding: 5px 14px 5px 8px; min-height: 44px;
+        animation: drinksBob 3.2s ease-in-out infinite;
+      }
+      #drinksBtn:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+      #drinksBtn .drinks-label { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+      #drinksBtn .steam { animation: steamRise 2.4s ease-in-out infinite; }
+      #drinksBtn .steam.s2 { animation-delay: 1.2s; }
+      @keyframes drinksBob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes steamRise {
+        0% { opacity: 0.15; transform: translateY(1.5px); }
+        50% { opacity: 0.95; }
+        100% { opacity: 0.15; transform: translateY(-1.5px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #drinksBtn, #drinksBtn .steam { animation: none; }
+      }
+      #drinksPanel {
+        background: #fffdf6; color: #2c2118;
+        border-radius: 14px; box-shadow: 0 3px 12px rgba(30, 18, 4, 0.16);
+        padding: 14px 16px;
+      }
+      #drinksPanel[hidden] { display: none; }
+      #drinksPanel .drinks-head {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+      }
+      #drinksPanel .drinks-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+      #drinksPanel .drinks-pr {
+        display: inline-block; border: 2px solid #2c2118; border-radius: 4px;
+        font-size: 11px; font-weight: 800; padding: 0 0.4em; line-height: 1.5;
+      }
+      #drinksPanel .drinks-note { margin: 0 0 6px; font-size: 12px; opacity: 0.75; }
+      #drinksPanel .drinks-lead { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; }
+      #drinksPanel .drinks-group { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
+      #drinksPanel .drinks-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      #drinksPanel .drinks-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--teal); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 13.5px; border-radius: 999px;
+        padding: 8px 14px; min-height: 38px;
+      }
+      #drinksPanel .drinks-btn:active { background: var(--teal-deep); }
+      #drinksPanel .drinks-close {
+        appearance: none; border: 0; cursor: pointer; background: transparent;
+        color: #2c2118; font: inherit; font-size: 13.5px; font-weight: 700;
+        text-decoration: underline; text-underline-offset: 3px;
+        padding: 6px 4px; min-height: 36px; display: block; margin: 2px auto 0;
+      }
+
       /* ---------- Shelf pager ---------- */
       #pager {
         margin-left: auto;
@@ -841,7 +901,27 @@
       <!-- Checkout counter: the cart's items, each with its real store links -->
       <section id="view-checkout" class="view" aria-label="レジ" data-i18n-aria="checkoutAria">
         <div class="co-scroll">
-          <img class="co-banner" src="assets/counter.jpg" alt="" />
+          <div class="co-banner-wrap">
+            <img class="co-banner" src="assets/counter.jpg" alt="" />
+            <button id="drinksBtn" type="button" aria-expanded="false" aria-controls="drinksPanel" aria-label="のみものコーナーを開く" data-i18n-aria="drinksBtnAria">
+              <svg viewBox="0 0 100 54" width="66" height="36" aria-hidden="true" focusable="false">
+                <path class="steam" d="M21 3 q3.5 4 0 8" fill="none" stroke="#8a97a3" stroke-width="2.6" stroke-linecap="round" />
+                <path class="steam s2" d="M75 3 q3.5 4 0 8" fill="none" stroke="#8a97a3" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M15.5 28 L5 35.5 l2.6 5 L16.5 35 z" fill="#6e4520" />
+                <path d="M17 22 h20 l-2.6 25 a3.5 3.5 0 0 1 -3.4 3 h-8 a3.5 3.5 0 0 1 -3.4 -3 z" fill="#8a5a2b" />
+                <path d="M18.4 32 h17.2 l-0.9 9 h-15.4 z" fill="#4a2c14" />
+                <rect x="19" y="17.5" width="16" height="4.5" rx="2.2" fill="#5b3a1e" />
+                <circle cx="27" cy="15.3" r="2.6" fill="#5b3a1e" />
+                <path d="M37.5 25 q9 5 6.5 15" fill="none" stroke="#5b3a1e" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M60.5 31 L50 25.5 l1.6 6.5 L60 38 z" fill="#256a61" />
+                <ellipse cx="75" cy="36.5" rx="16" ry="12.5" fill="#2e7d74" />
+                <path d="M91 30 q8.5 5 3.5 14" fill="none" stroke="#256a61" stroke-width="3.5" stroke-linecap="round" />
+                <ellipse cx="75" cy="25" rx="8" ry="3" fill="#256a61" />
+                <circle cx="75" cy="21.5" r="2.6" fill="#256a61" />
+              </svg>
+              <span class="drinks-label" data-i18n="drinksBtnLabel">のみもの</span>
+            </button>
+          </div>
           <div class="co-inner">
             <div class="clerk">
               <img class="clerk-face" src="assets/clerk-mama.webp" alt="" />
@@ -849,6 +929,31 @@
             </div>
             <h2 class="co-title" data-i18n="checkoutTitle">レジ（案内カウンター）</h2>
             <p class="co-lead" data-i18n="checkoutLead">カートに入れた商品です。お買い物は、それぞれの購入先でお願いします。</p>
+            <div id="drinksPanel" hidden>
+              <div class="drinks-head">
+                <h3 data-i18n="drinksTitle">のみものコーナー</h3>
+                <span class="drinks-pr">PR</span>
+              </div>
+              <p class="drinks-note" data-i18n="drinksNote">広告・PRを含みます</p>
+              <p class="drinks-lead" data-i18n="drinksLead">カウンターに、パパのコーヒーとママの紅茶を置きました。気になるものがあったらどうぞ。</p>
+              <p class="drinks-group" data-i18n="drinksCoffeeTitle">パパのコーヒー</p>
+              <div class="drinks-btns">
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+6M5ER6+5DQQ+25ES2Q" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksFoodable">パナソニックのコーヒーメーカー＋豆1年分プランを見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+53YYPE+5T88+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksKurasu">Kurasuのコーヒーを見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+4JQ84Y+2CG0+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksCarrot">珈琲きゃろっとを見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+6TAM0I+3NWC+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksInic">INICコーヒーを見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+75SPPU+5UFU+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksBlueBottle">Blue Bottle Coffeeを見てみる</a>
+              </div>
+              <p class="drinks-group" data-i18n="drinksTeaTitle">ママの紅茶</p>
+              <div class="drinks-btns">
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5E3BZM+3XE0+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksKusmi">KUSMI TEAの紅茶を見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+5H2I0I+5VKE+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksMiyabi">雅紅茶を見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7T0MB6+5K8M+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksYamamotoyama">山本山のお茶を見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+73EZAQ+5Z46+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksKirito">霧ト晴レのフレーバーティーを見てみる</a>
+                <a class="drinks-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ0PH+7E4S6Q+5E0Q+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="drinksTsujiri">祇園辻利の宇治茶を見てみる</a>
+              </div>
+              <button class="drinks-close" id="drinksClose" type="button" data-i18n="close">とじる</button>
+            </div>
             <div id="cartList"></div>
             <div id="cartEmptyBox" hidden>
               <p class="co-empty" data-i18n="cartEmpty">カートは空です。気になる商品をカートに入れてみてください。</p>
@@ -952,6 +1057,23 @@
             clerkWelcome: "いらっしゃいませ！",
             clerkEmpty: "気になるものがあったら、カートに入れてみてくださいね",
             clerkThanks: "ありがとうございました！また来てくださいね",
+            drinksBtnLabel: "のみもの",
+            drinksBtnAria: "のみものコーナーを開く",
+            drinksTitle: "のみものコーナー",
+            drinksNote: "広告・PRを含みます",
+            drinksLead: "カウンターに、パパのコーヒーとママの紅茶を置きました。気になるものがあったらどうぞ。",
+            drinksCoffeeTitle: "パパのコーヒー",
+            drinksTeaTitle: "ママの紅茶",
+            drinksFoodable: "パナソニックのコーヒーメーカー＋豆1年分プランを見てみる",
+            drinksKurasu: "Kurasuのコーヒーを見てみる",
+            drinksCarrot: "珈琲きゃろっとを見てみる",
+            drinksInic: "INICコーヒーを見てみる",
+            drinksBlueBottle: "Blue Bottle Coffeeを見てみる",
+            drinksKusmi: "KUSMI TEAの紅茶を見てみる",
+            drinksMiyabi: "雅紅茶を見てみる",
+            drinksYamamotoyama: "山本山のお茶を見てみる",
+            drinksKirito: "霧ト晴レのフレーバーティーを見てみる",
+            drinksTsujiri: "祇園辻利の宇治茶を見てみる",
             soundAria: "音のオン・オフ"
           },
           en: {
@@ -1028,6 +1150,23 @@
             clerkWelcome: "Welcome in!",
             clerkEmpty: "If anything catches your eye, pop it in your cart!",
             clerkThanks: "Thank you so much! Please come again!",
+            drinksBtnLabel: "Drinks",
+            drinksBtnAria: "Open the drinks corner",
+            drinksTitle: "Drinks Corner",
+            drinksNote: "Contains ads and PR",
+            drinksLead: "We've set out Papa's coffee and Mama's tea on the counter. Help yourself to anything you like.",
+            drinksCoffeeTitle: "Papa's Coffee",
+            drinksTeaTitle: "Mama's Tea",
+            drinksFoodable: "Panasonic coffee maker + beans plan (foodable)",
+            drinksKurasu: "Kurasu coffee",
+            drinksCarrot: "Coffee Carrot",
+            drinksInic: "INIC Coffee",
+            drinksBlueBottle: "Blue Bottle Coffee",
+            drinksKusmi: "KUSMI TEA",
+            drinksMiyabi: "Miyabi Tea",
+            drinksYamamotoyama: "Yamamotoyama tea",
+            drinksKirito: "Kirito Harare flavored tea",
+            drinksTsujiri: "Gion Tsujiri Uji tea",
             soundAria: "Toggle sound"
           }
         };
@@ -2076,12 +2215,26 @@
         function openCheckout() {
           closePanel();
           closeListPanel();
+          setDrinks(false); // the drinks panel starts closed on each visit
           clerkState = "welcome"; // fresh greeting each visit to the counter
           renderCart();
           show("checkout");
           var sc = document.querySelector("#view-checkout .co-scroll");
           if (sc) sc.scrollTop = 0;
         }
+        /* Drinks corner: pots on the counter open a small PR panel. */
+        var drinksBtn = document.getElementById("drinksBtn");
+        var drinksPanel = document.getElementById("drinksPanel");
+        function setDrinks(open) {
+          if (!drinksBtn || !drinksPanel) return;
+          drinksPanel.hidden = !open;
+          drinksBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        if (drinksBtn) drinksBtn.addEventListener("click", function () {
+          setDrinks(drinksPanel.hidden);
+        });
+        var drinksClose = document.getElementById("drinksClose");
+        if (drinksClose) drinksClose.addEventListener("click", function () { setDrinks(false); });
         document.getElementById("cartBtnPano").addEventListener("click", openCheckout);
         document.getElementById("cartBtnScene").addEventListener("click", openCheckout);
         document.getElementById("checkoutBackBtn").addEventListener("click", function () {
