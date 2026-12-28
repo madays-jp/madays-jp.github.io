@@ -293,6 +293,20 @@
         padding-bottom: 84px;
       }
       #view-fuji .fuji-art { display: block; width: 100%; height: auto; }
+      #view-fuji .fuji-screen video {
+        display: block; width: 100%; height: auto; border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(30, 18, 4, 0.16); background: #dfe9ec;
+      }
+      #view-fuji .fuji-vbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      #view-fuji .fuji-vbtn {
+        background: #fffdf6; color: #2c2118; border: 2px solid var(--teal);
+        font-weight: 700; font-size: 13px; border-radius: 999px; padding: 7px 14px;
+        cursor: pointer; font-family: inherit;
+      }
+      #view-fuji .fuji-vbtn.active { background: var(--teal); color: #fff; }
+      #view-fuji .fuji-screen-note {
+        margin: 8px 0 0; font-size: 12px; opacity: 0.75; text-align: center;
+      }
       #view-fuji .fuji-cards {
         max-width: 560px; margin: 0 auto; padding: 14px 16px 8px;
         display: flex; flex-direction: column; gap: 12px;
@@ -760,6 +774,16 @@
         <div class="fuji-scroll">
           <img class="fuji-art" src="assets/fuji-winter.webp" alt="朝の光に染まる冠雪の富士山と湖の絵" data-i18n-alt="fujiArtAlt" />
           <div class="fuji-cards">
+            <div class="fuji-screen">
+              <video id="fujiVideo" preload="none" muted loop playsinline
+                     data-src="assets/fuji-kawaguchiko.mp4" data-poster="assets/fuji-video-poster.jpg"
+                     aria-label="河口湖から望む富士山のCG映像"></video>
+              <div class="fuji-vbtns">
+                <button type="button" class="fuji-vbtn active" data-video="assets/fuji-kawaguchiko.mp4" data-i18n="fujiVideoMorning">河口湖の朝</button>
+                <button type="button" class="fuji-vbtn" data-video="assets/fuji-four-seasons.mp4" data-i18n="fujiVideoSeasons">富士山の四季</button>
+              </div>
+              <p class="fuji-screen-note" data-i18n="fujiVideoNote">河口湖から望む富士山のCG映像です</p>
+            </div>
             <p class="fuji-note" data-i18n="fujiNote">広告・PRを含みます</p>
             <article class="fuji-card">
               <div class="fuji-card-head"><img src="assets/game-fujicho.webp" alt="" /><h2 data-i18n="fujiCard1Title">ミズーの富士山帳</h2></div>
@@ -877,6 +901,9 @@
             fujiAria: "富士山の間",
             fujiArtAlt: "朝の光に染まる冠雪の富士山と湖の絵",
             fujiNote: "広告・PRを含みます",
+            fujiVideoMorning: "河口湖の朝",
+            fujiVideoSeasons: "富士山の四季",
+            fujiVideoNote: "河口湖から望む富士山のCG映像です",
             fujiCard1Title: "ミズーの富士山帳",
             fujiCard1Body: "自分で撮った富士山に日付と朱判子。見えた日が暦と図鑑にたまっていく、御朱印みたいな写真帳です。",
             fujiCard2Title: "今日の富士山",
@@ -949,6 +976,9 @@
             fujiAria: "Mt. Fuji Room",
             fujiArtAlt: "A painting of snow-capped Mt. Fuji and a lake in the morning light",
             fujiNote: "Contains ads and PR",
+            fujiVideoMorning: "Morning at Lake Kawaguchi",
+            fujiVideoSeasons: "Mt. Fuji in Four Seasons",
+            fujiVideoNote: "CG films of Mt. Fuji seen from Lake Kawaguchi",
             fujiCard1Title: "Mizu's Mt. Fuji Journal",
             fujiCard1Body: "Add the date and a red seal to your own Mt. Fuji photos. The days you saw the mountain collect in a calendar and a picture book, like a shrine stamp book.",
             fujiCard2Title: "Mt. Fuji Today",
@@ -1023,6 +1053,7 @@
         };
         function show(name) {
           for (var k in views) views[k].classList.toggle("active", k === name);
+          if (name !== "fuji") pauseFujiVideo();
         }
 
         /* ================= Entrance ================= */
@@ -1800,12 +1831,51 @@
         });
 
         /* ================= Fuji room ================= */
+        // The CG films are heavy, so nothing is fetched until the
+        // Fuji room is opened; leaving the room pauses playback.
+        var fujiVideoStarted = false;
+        function fujiVideoEl() { return document.getElementById("fujiVideo"); }
+        function startFujiVideo() {
+          var v = fujiVideoEl();
+          if (!v) return;
+          if (!fujiVideoStarted) {
+            // Poster is set here too, so that not even the poster
+            // image is fetched before the room is first opened.
+            v.poster = v.getAttribute("data-poster");
+            v.src = v.getAttribute("data-src");
+            fujiVideoStarted = true;
+          }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        function pauseFujiVideo() {
+          var v = fujiVideoEl();
+          if (v && fujiVideoStarted) v.pause();
+        }
         function openFujiRoom() {
           closeListPanel();
           show("fuji");
           var sc = document.querySelector("#view-fuji .fuji-scroll");
           if (sc) sc.scrollTop = 0;
+          startFujiVideo();
         }
+        (function () {
+          var btns = document.querySelectorAll(".fuji-vbtn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener("click", function () {
+              var v = fujiVideoEl();
+              if (!v) return;
+              for (var j = 0; j < btns.length; j++) btns[j].classList.toggle("active", btns[j] === this);
+              var src = this.getAttribute("data-video");
+              if (v.getAttribute("src") !== src) {
+                v.src = src;
+                fujiVideoStarted = true;
+              }
+              var p = v.play();
+              if (p && p.catch) p.catch(function () {});
+            });
+          }
+        })();
         document.getElementById("fujiBackBtn").addEventListener("click", function () {
           show("pano");
           Pano.layout();
