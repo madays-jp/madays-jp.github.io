@@ -192,6 +192,41 @@
         font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
         white-space: nowrap;
       }
+      /* ---------- Clerk Mama on the panorama counter ---------- */
+      /* Mama stands behind the information counter (panorama image
+         px centre ~2415, counter top ~600), between the drinks pots
+         and the register: her face rises above the counter top and
+         the two chips hang on the counter front below it, the same
+         overlay way as the pots and their tag. Taps are coordinate
+         based (see handleTap), so this overlay is pointer-events:
+         none and never blocks dragging. */
+      #panoMama { position: absolute; inset: 0; pointer-events: none; }
+      #panoMama .pano-mama-face {
+        position: absolute; left: 76.66%; top: 48.35%; width: 3.9%;
+        display: block; border-radius: 50%; object-fit: cover;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(74, 48, 16, 0.35);
+      }
+      #panoMama .pano-mama-role {
+        position: absolute; left: 78.61%; top: 61.4%;
+        transform: translate(-50%, 0);
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+      #panoMama .pano-mama-tag {
+        position: absolute; left: 78.61%; top: 66.4%;
+        transform: translate(-50%, 0);
+        background: var(--teal); color: #fff;
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
       .marker {
         position: absolute;
         transform: translate(-50%, -50%);
@@ -952,7 +987,7 @@
       <!-- Panorama -->
       <section id="view-pano" class="view" aria-label="店内" data-i18n-aria="panoSectionAria">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。左の窓ぎわのフックをタップすると、レジでからだケアコーナーのトレーニング側が開きます。"
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。案内カウンターの店員ママをタップすると、レジでからだケアコーナーが開きます。左の窓ぎわのフックをタップしても、からだケアコーナーが開きます。"
              data-i18n-aria="panoAria">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" data-i18n-alt="panoAlt" />
@@ -968,6 +1003,11 @@
                 <circle cx="27" cy="21" r="3" fill="#8a6844" />
               </svg>
               <span class="glove-tag" data-i18n="gloveTag">にいにのボクシング</span>
+            </div>
+            <div id="panoMama" aria-hidden="true">
+              <img class="pano-mama-face" src="assets/clerk-mama.webp" alt="" draggable="false" />
+              <span class="pano-mama-role" data-i18n="bodyClerkRole">店員ママ</span>
+              <span class="pano-mama-tag" data-i18n="bodyBtnLabel">からだケア</span>
             </div>
           </div>
         </div>
@@ -1342,7 +1382,7 @@
             exitShop: "← Leave the shop",
             tapDoor: "Tap the door to come in",
             panoSectionAria: "Inside the shop",
-            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf or everyday apps shelf to move closer. Tap the information counter to open the checkout. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room. Tap the hook by the left window to open the training side of the body care corner at the checkout.",
+            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf or everyday apps shelf to move closer. Tap the information counter to open the checkout. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room. Tap Mama the clerk at the information counter to open the body care corner at the checkout. The hook by the left window opens the body care corner too.",
             panoAlt: "Panorama of the shop interior: bookshelf, game shelf and information counter",
             listPanelAria: "Poster details",
             backToEntrance: "← Back to entrance",
@@ -2068,6 +2108,15 @@
               return;
             }
           }
+          // Mama the clerk standing at the counter (her face and the
+          // chips on the counter front): open the counter with the
+          // body care panel open at its top. This rect sits between
+          // the pots and the register and overlaps neither the poster
+          // rects above nor the pots rect to its left.
+          if (ix >= 2350 && ix < 2485 && iy >= 490 && iy < 715) {
+            openBodyAtCounter();
+            return;
+          }
           // The drinks pots standing on the counter (and their tag):
           // open the counter with the drinks panel already open. This
           // rect overlaps the counter zone, so it is checked first.
@@ -2076,9 +2125,10 @@
             return;
           }
           // The glove hook by the left window (and its tag): open the
-          // counter with the body care panel open on its training side.
+          // counter with the body care panel open at its top, care
+          // side first (the boxing side is a short scroll down).
           if (ix >= 280 && ix < 430 && iy >= 260 && iy < 490) {
-            openBodyTrainingAtCounter();
+            openBodyAtCounter();
             return;
           }
           for (var i = 0; i < ZONES.length; i++) {
@@ -2565,15 +2615,17 @@
           bodyPanel.hidden = !open;
           bodyBtn.setAttribute("aria-expanded", open ? "true" : "false");
         }
-        // From the panorama glove hook: same checkout counter, with
-        // the body care panel open and its training side in view.
-        function openBodyTrainingAtCounter() {
+        // From the panorama (Mama at the counter, or the glove hook):
+        // same checkout counter, with the body care panel open at its
+        // top, so Mama's care side — Tsubo Koza included — is what
+        // greets the visitor. The boxing side is a short scroll down
+        // inside the panel, never the landing view.
+        function openBodyAtCounter() {
           openCheckout();
           setBody(true);
           var sc = document.querySelector("#view-checkout .co-scroll");
-          var col = document.getElementById("bodyTrainingCol");
-          if (sc && col) {
-            sc.scrollTop += col.getBoundingClientRect().top
+          if (sc && bodyPanel) {
+            sc.scrollTop += bodyPanel.getBoundingClientRect().top
               - sc.getBoundingClientRect().top - 10;
           }
         }
