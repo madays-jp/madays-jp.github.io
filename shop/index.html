@@ -168,6 +168,30 @@
         font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
         white-space: nowrap;
       }
+      /* ---------- Glove hook by the left window ---------- */
+      /* An empty wall hook beside the left window (panorama image px
+         ~360,330 of 3072x1024): the place where Nii-ni's boxing gloves
+         will hang once Astra's art arrives. Only the hook and its tag
+         are drawn here (no glove art yet). Like the pots overlay, taps
+         are coordinate based (see handleTap), so this overlay is
+         pointer-events: none and never blocks dragging. */
+      #panoGlove { position: absolute; inset: 0; pointer-events: none; }
+      #panoGlove .glove-hook {
+        position: absolute; left: 11.72%; top: 32.23%;
+        transform: translate(-50%, -50%);
+        width: 30px; height: 40px;
+        filter: drop-shadow(2px 3px 3px rgba(74, 48, 16, 0.4));
+      }
+      #panoGlove .glove-tag {
+        position: absolute; left: 11.72%; top: 39.5%;
+        transform: translate(-50%, 0);
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
       .marker {
         position: absolute;
         transform: translate(-50%, -50%);
@@ -746,6 +770,86 @@
         padding: 6px 4px; min-height: 36px; display: block; margin: 2px auto 0;
       }
 
+      /* ---------- Body care corner: Mama at the counter ---------- */
+      /* Tapping the clerk (Mama) opens the body care panel, the same
+         way the pots open the drinks panel. The panel has two sides:
+         Mama's body care in the middle, Nii-ni's boxing (training) on
+         the left; on narrow screens they stack, care first. */
+      #bodyBtn {
+        appearance: none; border: 0; background: transparent; cursor: pointer;
+        font: inherit; padding: 0; flex: none;
+        display: flex; flex-direction: column; align-items: center; gap: 5px;
+      }
+      #bodyBtn .clerk-tag {
+        background: var(--teal); color: #fff;
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px;
+        padding: 3px 11px;
+        font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em;
+        white-space: nowrap;
+        animation: drinksBob 3.2s ease-in-out infinite;
+      }
+      #bodyBtn:active .clerk-face { transform: scale(0.94); }
+      #bodyBtn:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; border-radius: 14px; }
+      @media (prefers-reduced-motion: reduce) {
+        #bodyBtn .clerk-tag { animation: none; }
+      }
+      #bodyPanel {
+        background: #fffdf6; color: #2c2118;
+        border-radius: 14px; box-shadow: 0 3px 12px rgba(30, 18, 4, 0.16);
+        padding: 14px 16px;
+      }
+      #bodyPanel[hidden] { display: none; }
+      #bodyPanel .body-head {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+      }
+      #bodyPanel .body-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+      #bodyPanel .body-pr {
+        display: inline-block; border: 2px solid #2c2118; border-radius: 4px;
+        font-size: 11px; font-weight: 800; padding: 0 0.4em; line-height: 1.5;
+      }
+      #bodyPanel .body-note { margin: 0 0 6px; font-size: 12px; opacity: 0.75; }
+      #bodyPanel .body-lead { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; }
+      #bodyPanel .body-cols { display: flex; gap: 16px; align-items: flex-start; }
+      #bodyPanel .body-main { order: 2; flex: 1 1 auto; min-width: 0; }
+      #bodyPanel .body-side {
+        order: 1; flex: 0 0 36%; min-width: 0;
+        border-right: 2px dashed rgba(44, 33, 24, 0.25); padding-right: 14px;
+      }
+      @media (max-width: 620px) {
+        #bodyPanel .body-cols { flex-direction: column; }
+        #bodyPanel .body-main { order: 1; width: 100%; }
+        #bodyPanel .body-side {
+          order: 2; width: 100%;
+          border-right: 0; padding-right: 0;
+          border-top: 2px dashed rgba(44, 33, 24, 0.25); padding-top: 10px;
+        }
+      }
+      #bodyPanel .body-group { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
+      #bodyPanel .body-side-note { margin: 0 0 8px; font-size: 12px; line-height: 1.55; opacity: 0.75; }
+      #bodyPanel .body-app { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+      #bodyPanel .body-app img {
+        width: 52px; height: 52px; border-radius: 12px; display: block; flex: none;
+      }
+      #bodyPanel .body-app-main { flex: 1; min-width: 0; }
+      #bodyPanel .body-app-name { margin: 0 0 2px; font-size: 14.5px; font-weight: 800; }
+      #bodyPanel .body-app-desc { margin: 0 0 7px; font-size: 12.5px; line-height: 1.55; opacity: 0.85; }
+      #bodyPanel .body-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      #bodyPanel .body-btns-col { flex-direction: column; align-items: stretch; }
+      #bodyPanel .body-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--teal); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 13.5px; border-radius: 999px;
+        padding: 8px 14px; min-height: 38px;
+      }
+      #bodyPanel .body-btn:active { background: var(--teal-deep); }
+      #bodyPanel .body-close {
+        appearance: none; border: 0; cursor: pointer; background: transparent;
+        color: #2c2118; font: inherit; font-size: 13.5px; font-weight: 700;
+        text-decoration: underline; text-underline-offset: 3px;
+        padding: 6px 4px; min-height: 36px; display: block; margin: 2px auto 0;
+      }
+
       /* ---------- Shelf pager ---------- */
       #pager {
         margin-left: auto;
@@ -813,7 +917,7 @@
       <!-- Panorama -->
       <section id="view-pano" class="view" aria-label="店内" data-i18n-aria="panoSectionAria">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。"
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。左の窓ぎわのフックをタップすると、レジでからだケアコーナーのトレーニング側が開きます。"
              data-i18n-aria="panoAria">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" data-i18n-alt="panoAlt" />
@@ -821,6 +925,14 @@
               <img class="pano-pots-patch" src="assets/pano-wall-patch.png" alt="" draggable="false" />
               <img class="pano-pots-img" src="assets/drinks-counter-pots-v2.png" alt="" draggable="false" />
               <span class="pano-pots-tag" data-i18n="drinksBtnLabel">コーヒー・紅茶</span>
+            </div>
+            <div id="panoGlove" aria-hidden="true">
+              <svg class="glove-hook" viewBox="0 0 30 40" aria-hidden="true" focusable="false">
+                <circle cx="14" cy="6" r="4.5" fill="#8a6844" stroke="#6e5233" stroke-width="2" />
+                <path d="M14 11 V24 C14 33 27 33 27 22" fill="none" stroke="#8a6844" stroke-width="5" stroke-linecap="round" />
+                <circle cx="27" cy="21" r="3" fill="#8a6844" />
+              </svg>
+              <span class="glove-tag" data-i18n="gloveTag">にいにのボクシング</span>
             </div>
           </div>
         </div>
@@ -952,8 +1064,52 @@
           </div>
           <div class="co-inner">
             <div class="clerk">
-              <img class="clerk-face" src="assets/clerk-mama.webp" alt="" />
+              <button id="bodyBtn" type="button" aria-expanded="false" aria-controls="bodyPanel" aria-label="からだケアコーナーを開く" data-i18n-aria="bodyBtnAria">
+                <img class="clerk-face" src="assets/clerk-mama.webp" alt="" />
+                <span class="clerk-tag" data-i18n="bodyBtnLabel">からだケア</span>
+              </button>
               <div class="clerk-bubble"><span id="clerkLine">いらっしゃいませ！</span></div>
+            </div>
+            <div id="bodyPanel" hidden>
+              <div class="body-head">
+                <h3 data-i18n="bodyTitle">からだケアコーナー</h3>
+                <span class="body-pr">PR</span>
+              </div>
+              <p class="body-note" data-i18n="drinksNote">広告・PRを含みます</p>
+              <p class="body-lead" data-i18n="bodyLead">店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。</p>
+              <div class="body-cols">
+                <div class="body-main">
+                  <p class="body-group" data-i18n="bodyCareTitle">ママのからだケア</p>
+                  <div class="body-app">
+                    <img src="assets/game-tsubo-koza.webp" alt="" loading="lazy" />
+                    <div class="body-app-main">
+                      <p class="body-app-name" data-i18n="bodyTsuboName">ミズーママのツボ講座</p>
+                      <p class="body-app-desc" data-i18n="bodyTsuboBody">気になる不調から、ツボの場所を探せるアプリです。</p>
+                      <div class="body-btns">
+                        <a class="body-btn" href="https://apps.apple.com/app/id6842978250" target="_blank" rel="noopener">App Store</a>
+                        <a class="body-btn" href="https://play.google.com/store/apps/details?id=jp.madays.tsubokoza" target="_blank" rel="noopener">Google Play</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="body-btns">
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BN56NM+4QVE+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyNiplux">NIPLUXのマッサージ・美容家電を見てみる</a>
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BBTY5U+Y92+BKRN6A" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyHandPad">リラックスハンドパッド（手のマッサージ）を見てみる</a>
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BE7OKY+4N8K+NTRMQ" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyTherapist">ハンドセラピスト講座を見てみる</a>
+                  </div>
+                </div>
+                <aside class="body-side" id="bodyTrainingCol">
+                  <p class="body-group" data-i18n="bodyTrainingTitle">にいにのボクシング</p>
+                  <p class="body-side-note" data-i18n="bodyTrainingNote">窓ぎわのフックにグローブを掛ける準備中です。トレーニング用品はこちら。</p>
+                  <div class="body-btns body-btns-col">
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+D8ASQA+4NL2+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyUltora">ULTORAのプロテインを見てみる</a>
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+D9HNXU+4RJK+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyNaturecan">Naturecanのプロテインを見てみる</a>
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+DB9YR6+4CPY+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyMuscleDeli">Muscle Deliの高タンパク食を見てみる</a>
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+DCGTYQ+4ABU+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyXebio">ゼビオでスポーツ用品を見てみる</a>
+                    <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BD0TDE+5XUC+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyGorilla">GORILLA SQUADの筋トレギアを見てみる</a>
+                  </div>
+                </aside>
+              </div>
+              <button class="body-close" id="bodyClose" type="button" data-i18n="close">とじる</button>
             </div>
             <h2 class="co-title" data-i18n="checkoutTitle">レジ（案内カウンター）</h2>
             <p class="co-lead" data-i18n="checkoutLead">カートに入れた商品です。お買い物は、それぞれの購入先でお願いします。</p>
@@ -1106,6 +1262,24 @@
             drinksYamamotoyama: "山本山のお茶を見てみる",
             drinksKirito: "霧ト晴レのフレーバーティーを見てみる",
             drinksTsujiri: "祇園辻利の宇治茶を見てみる",
+            gloveTag: "にいにのボクシング",
+            bodyBtnLabel: "からだケア",
+            bodyBtnAria: "からだケアコーナーを開く",
+            bodyTitle: "からだケアコーナー",
+            bodyLead: "店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。",
+            bodyCareTitle: "ママのからだケア",
+            bodyTsuboName: "ミズーママのツボ講座",
+            bodyTsuboBody: "気になる不調から、ツボの場所を探せるアプリです。",
+            bodyNiplux: "NIPLUXのマッサージ・美容家電を見てみる",
+            bodyHandPad: "リラックスハンドパッド（手のマッサージ）を見てみる",
+            bodyTherapist: "ハンドセラピスト講座を見てみる",
+            bodyTrainingTitle: "にいにのボクシング",
+            bodyTrainingNote: "窓ぎわのフックにグローブを掛ける準備中です。トレーニング用品はこちら。",
+            bodyUltora: "ULTORAのプロテインを見てみる",
+            bodyNaturecan: "Naturecanのプロテインを見てみる",
+            bodyMuscleDeli: "Muscle Deliの高タンパク食を見てみる",
+            bodyXebio: "ゼビオでスポーツ用品を見てみる",
+            bodyGorilla: "GORILLA SQUADの筋トレギアを見てみる",
             soundAria: "音のオン・オフ"
           },
           en: {
@@ -1117,7 +1291,7 @@
             exitShop: "← Leave the shop",
             tapDoor: "Tap the door to come in",
             panoSectionAria: "Inside the shop",
-            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf or everyday apps shelf to move closer. Tap the information counter to open the checkout. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room.",
+            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf or everyday apps shelf to move closer. Tap the information counter to open the checkout. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room. Tap the hook by the left window to open the training side of the body care corner at the checkout.",
             panoAlt: "Panorama of the shop interior: bookshelf, game shelf and information counter",
             listPanelAria: "Poster details",
             backToEntrance: "← Back to entrance",
@@ -1201,6 +1375,24 @@
             drinksYamamotoyama: "Yamamotoyama tea",
             drinksKirito: "Kirito Harare flavored tea",
             drinksTsujiri: "Gion Tsujiri Uji tea",
+            gloveTag: "Nii-ni's Boxing",
+            bodyBtnLabel: "Body Care",
+            bodyBtnAria: "Open the body care corner",
+            bodyTitle: "Body Care Corner",
+            bodyLead: "Body-care picks gathered by Mama, our clerk — starting with her acupressure app.",
+            bodyCareTitle: "Mama's Body Care",
+            bodyTsuboName: "Mizu Mama's Acupressure Lessons",
+            bodyTsuboBody: "An app that helps you find acupressure points by the symptom you feel.",
+            bodyNiplux: "NIPLUX massage & beauty appliances",
+            bodyHandPad: "Relax Hand Pad hand massager",
+            bodyTherapist: "Hand Therapist & Reflexology course",
+            bodyTrainingTitle: "Nii-ni's Boxing",
+            bodyTrainingNote: "The gloves will hang on the hook by the window soon. Training gear is here meanwhile.",
+            bodyUltora: "ULTORA protein",
+            bodyNaturecan: "Naturecan protein & fitness",
+            bodyMuscleDeli: "Muscle Deli high-protein meals",
+            bodyXebio: "XEBIO sports gear",
+            bodyGorilla: "GORILLA SQUAD training gear",
             soundAria: "Toggle sound"
           }
         };
@@ -1831,6 +2023,12 @@
             openDrinksAtCounter();
             return;
           }
+          // The glove hook by the left window (and its tag): open the
+          // counter with the body care panel open on its training side.
+          if (ix >= 280 && ix < 430 && iy >= 260 && iy < 490) {
+            openBodyTrainingAtCounter();
+            return;
+          }
           for (var i = 0; i < ZONES.length; i++) {
             var rects = ZONES[i].rects;
             for (var j = 0; j < rects.length; j++) {
@@ -2258,6 +2456,7 @@
           closeListPanel();
           loadDrinksBtnImg(); // counter art loads only when the counter is shown
           setDrinks(false); // the drinks panel starts closed on each visit
+          setBody(false); // the body care panel starts closed too
           clerkState = "welcome"; // fresh greeting each visit to the counter
           renderCart();
           show("checkout");
@@ -2305,6 +2504,32 @@
         });
         var drinksClose = document.getElementById("drinksClose");
         if (drinksClose) drinksClose.addEventListener("click", function () { setDrinks(false); });
+        /* Body care corner: tapping the clerk (Mama) opens a PR panel
+           with her body care picks and Nii-ni's boxing (training) side. */
+        var bodyBtn = document.getElementById("bodyBtn");
+        var bodyPanel = document.getElementById("bodyPanel");
+        function setBody(open) {
+          if (!bodyBtn || !bodyPanel) return;
+          bodyPanel.hidden = !open;
+          bodyBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        // From the panorama glove hook: same checkout counter, with
+        // the body care panel open and its training side in view.
+        function openBodyTrainingAtCounter() {
+          openCheckout();
+          setBody(true);
+          var sc = document.querySelector("#view-checkout .co-scroll");
+          var col = document.getElementById("bodyTrainingCol");
+          if (sc && col) {
+            sc.scrollTop += col.getBoundingClientRect().top
+              - sc.getBoundingClientRect().top - 10;
+          }
+        }
+        if (bodyBtn) bodyBtn.addEventListener("click", function () {
+          setBody(bodyPanel.hidden);
+        });
+        var bodyClose = document.getElementById("bodyClose");
+        if (bodyClose) bodyClose.addEventListener("click", function () { setBody(false); });
         document.getElementById("cartBtnPano").addEventListener("click", openCheckout);
         document.getElementById("cartBtnScene").addEventListener("click", openCheckout);
         document.getElementById("checkoutBackBtn").addEventListener("click", function () {
