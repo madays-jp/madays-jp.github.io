@@ -806,10 +806,11 @@
       }
 
       /* ---------- Body care corner: Mama at the counter ---------- */
-      /* Tapping the clerk (Mama) opens the body care panel, the same
-         way the pots open the drinks panel. The panel has two sides:
-         Mama's body care in the middle, Nii-ni's boxing (training) on
-         the left; on narrow screens they stack, care first. */
+      /* Tapping the clerk (Mama) opens her body care panel, the same
+         way the pots open the drinks panel. The glove hook by the
+         window opens a separate panel, Nii-ni's boxing (training).
+         The two panels share one frame but never show together:
+         each tap shows only its own side. */
       /* Mama the clerk stands at the left end of the counter banner
          (the drinks pots sit at the right end). Her portrait straddles
          the banner's bottom edge so she reads as standing at the
@@ -853,6 +854,7 @@
         padding: 14px 16px;
       }
       #bodyPanel[hidden] { display: none; }
+      #bodyPanel .body-side[hidden] { display: none; }
       #bodyPanel .body-head {
         display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
       }
@@ -861,41 +863,27 @@
         display: inline-block; border: 2px solid #2c2118; border-radius: 4px;
         font-size: 11px; font-weight: 800; padding: 0 0.4em; line-height: 1.5;
       }
+      #bodyPanel .body-head img {
+        width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
+        border: 2px solid #2c2118; display: block; flex: none;
+      }
+      #bodyPanel .body-head svg { display: block; flex: none; }
       #bodyPanel .body-note { margin: 0 0 6px; font-size: 12px; opacity: 0.75; }
       #bodyPanel .body-lead { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; }
-      /* Two separate cards with coloured header bands, so the care
-         side and the boxing side never read as one list: care is teal
-         with Mama's face, boxing is warm orange with a hook mark.
-         Desktop: boxing on the left. Narrow screens: stacked, care
-         first, boxing below in its own card. */
-      #bodyPanel .body-cols { display: flex; gap: 14px; align-items: flex-start; }
+      /* Each side lives in its own bordered card under its own
+         panel head: care is teal with Mama's face, boxing is warm
+         orange with a hook mark. Only one side is shown at a time,
+         so the two never read as one list. */
       #bodyPanel .body-card {
         border-radius: 12px; overflow: hidden; background: #fff;
         box-shadow: 0 1px 5px rgba(30, 18, 4, 0.12);
         min-width: 0;
       }
-      #bodyPanel .body-card-care { order: 2; flex: 1 1 auto; border: 2px solid var(--teal); }
-      #bodyPanel .body-card-box { order: 1; flex: 0 0 36%; border: 2px solid #c05a1e; }
-      #bodyPanel .body-card-head {
-        display: flex; align-items: center; gap: 8px;
-        padding: 8px 12px; color: #fff;
-      }
-      #bodyPanel .body-card-care .body-card-head { background: var(--teal); }
-      #bodyPanel .body-card-box .body-card-head { background: #c05a1e; }
-      #bodyPanel .body-card-head p { margin: 0; font-size: 15px; font-weight: 800; }
-      #bodyPanel .body-card-head img {
-        width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
-        border: 2px solid #fff; display: block; flex: none;
-      }
-      #bodyPanel .body-card-head svg { display: block; flex: none; }
+      #bodyPanel .body-card-care { border: 2px solid var(--teal); }
+      #bodyPanel .body-card-box { border: 2px solid #c05a1e; }
       #bodyPanel .body-card-inner { padding: 12px 12px 2px; }
       #bodyPanel .body-card-box .body-btn { background: #c05a1e; }
       #bodyPanel .body-card-box .body-btn:active { background: #9c4715; }
-      @media (max-width: 620px) {
-        #bodyPanel .body-cols { flex-direction: column; }
-        #bodyPanel .body-card-care { order: 1; width: 100%; }
-        #bodyPanel .body-card-box { order: 2; width: 100%; }
-      }
       #bodyPanel .body-side-note { margin: 0 0 8px; font-size: 12px; line-height: 1.55; opacity: 0.75; }
       #bodyPanel .body-app { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
       #bodyPanel .body-app img {
@@ -1147,18 +1135,15 @@
               <div class="clerk-bubble"><span id="clerkLine">いらっしゃいませ！</span></div>
             </div>
             <div id="bodyPanel" hidden>
-              <div class="body-head">
-                <h3 data-i18n="bodyTitle">からだケアコーナー</h3>
-                <span class="body-pr">PR</span>
-              </div>
-              <p class="body-note" data-i18n="drinksNote">広告・PRを含みます</p>
-              <p class="body-lead" data-i18n="bodyLead">店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。</p>
-              <div class="body-cols">
+              <div class="body-side" id="bodyCare">
+                <div class="body-head">
+                  <img src="assets/clerk-mama.webp" alt="" />
+                  <h3 data-i18n="bodyCareTitle">ママのからだケア</h3>
+                  <span class="body-pr">PR</span>
+                </div>
+                <p class="body-note" data-i18n="drinksNote">広告・PRを含みます</p>
+                <p class="body-lead" data-i18n="bodyLead">店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。</p>
                 <section class="body-card body-card-care">
-                  <div class="body-card-head">
-                    <img src="assets/clerk-mama.webp" alt="" />
-                    <p data-i18n="bodyCareTitle">ママのからだケア</p>
-                  </div>
                   <div class="body-card-inner">
                   <div class="body-app">
                     <img src="assets/game-tsubo-koza.webp" alt="" loading="lazy" />
@@ -1178,15 +1163,21 @@
                   </div>
                   </div>
                 </section>
+                <button class="body-close" id="bodyCareClose" type="button" data-i18n="close">とじる</button>
+              </div>
+              <div class="body-side" id="bodyBox" hidden>
+                <div class="body-head">
+                  <svg viewBox="0 0 30 40" width="17" height="23" aria-hidden="true" focusable="false">
+                    <circle cx="14" cy="6" r="4.5" fill="none" stroke="#2c2118" stroke-width="2.5" />
+                    <path d="M14 11 V24 C14 33 27 33 27 22" fill="none" stroke="#c05a1e" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="27" cy="21" r="3" fill="#c05a1e" />
+                  </svg>
+                  <h3 data-i18n="bodyTrainingTitle">にいにのボクシング</h3>
+                  <span class="body-pr">PR</span>
+                </div>
+                <p class="body-note" data-i18n="drinksNote">広告・PRを含みます</p>
+                <p class="body-lead" data-i18n="bodyBoxLead">にいにのボクシングと、トレーニングのものです。</p>
                 <aside class="body-card body-card-box" id="bodyTrainingCol">
-                  <div class="body-card-head">
-                    <svg viewBox="0 0 30 40" width="17" height="23" aria-hidden="true" focusable="false">
-                      <circle cx="14" cy="6" r="4.5" fill="none" stroke="#fff" stroke-width="2.5" />
-                      <path d="M14 11 V24 C14 33 27 33 27 22" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
-                      <circle cx="27" cy="21" r="3" fill="#fff" />
-                    </svg>
-                    <p data-i18n="bodyTrainingTitle">にいにのボクシング</p>
-                  </div>
                   <div class="body-card-inner">
                   <p class="body-side-note" data-i18n="bodyTrainingNote">窓ぎわのフックにグローブを掛ける準備中です。トレーニング用品はこちら。</p>
                   <div class="body-btns body-btns-col">
@@ -1198,8 +1189,8 @@
                   </div>
                   </div>
                 </aside>
+                <button class="body-close" id="bodyBoxClose" type="button" data-i18n="close">とじる</button>
               </div>
-              <button class="body-close" id="bodyClose" type="button" data-i18n="close">とじる</button>
             </div>
             <h2 class="co-title" data-i18n="checkoutTitle">レジ（案内カウンター）</h2>
             <p class="co-lead" data-i18n="checkoutLead">カートに入れた商品です。お買い物は、それぞれの購入先でお願いします。</p>
@@ -1358,6 +1349,7 @@
             bodyBtnAria: "からだケアコーナーを開く",
             bodyTitle: "からだケアコーナー",
             bodyLead: "店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。",
+            bodyBoxLead: "にいにのボクシングと、トレーニングのものです。",
             bodyCareTitle: "ママのからだケア",
             bodyTsuboName: "ミズーママのツボ講座",
             bodyTsuboBody: "気になる不調から、ツボの場所を探せるアプリです。",
@@ -1382,7 +1374,7 @@
             exitShop: "← Leave the shop",
             tapDoor: "Tap the door to come in",
             panoSectionAria: "Inside the shop",
-            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf or everyday apps shelf to move closer. Tap the information counter to open the checkout. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room. Tap Mama the clerk at the information counter to open the body care corner at the checkout. The hook by the left window opens the body care corner too.",
+            panoAria: "Look-around view of the shop. Drag left or right to look around. Tap the bookshelf, game shelf or everyday apps shelf to move closer. Tap the information counter to open the checkout. Tap a wall poster to open the living tips. Tap the framed Mt. Fuji picture to enter the Mt. Fuji Room. Tap Mama the clerk at the information counter to open her body care panel at the checkout. The hook by the left window opens Nii-ni's boxing panel instead.",
             panoAlt: "Panorama of the shop interior: bookshelf, game shelf and information counter",
             listPanelAria: "Poster details",
             backToEntrance: "← Back to entrance",
@@ -1472,6 +1464,7 @@
             bodyBtnAria: "Open the body care corner",
             bodyTitle: "Body Care Corner",
             bodyLead: "Body-care picks gathered by Mama, our clerk — starting with her acupressure app.",
+            bodyBoxLead: "Nii-ni's boxing and training picks.",
             bodyCareTitle: "Mama's Body Care",
             bodyTsuboName: "Mizu Mama's Acupressure Lessons",
             bodyTsuboBody: "An app that helps you find acupressure points by the symptom you feel.",
@@ -2109,12 +2102,13 @@
             }
           }
           // Mama the clerk standing at the counter (her face and the
-          // chips on the counter front): open the counter with the
-          // body care panel open at its top. This rect sits between
-          // the pots and the register and overlaps neither the poster
-          // rects above nor the pots rect to its left.
+          // chips on the counter front): open the counter with her
+          // body care panel — care items only, no boxing. This rect
+          // sits between the pots and the register and overlaps
+          // neither the poster rects above nor the pots rect to its
+          // left.
           if (ix >= 2350 && ix < 2485 && iy >= 490 && iy < 715) {
-            openBodyAtCounter();
+            openBodyAtCounter("care");
             return;
           }
           // The drinks pots standing on the counter (and their tag):
@@ -2125,10 +2119,10 @@
             return;
           }
           // The glove hook by the left window (and its tag): open the
-          // counter with the body care panel open at its top, care
-          // side first (the boxing side is a short scroll down).
+          // counter with Nii-ni's boxing panel — training items only,
+          // no body care. Checked before the zone rects below.
           if (ix >= 280 && ix < 430 && iy >= 260 && iy < 490) {
-            openBodyAtCounter();
+            openBodyAtCounter("box");
             return;
           }
           for (var i = 0; i < ZONES.length; i++) {
@@ -2606,34 +2600,65 @@
         });
         var drinksClose = document.getElementById("drinksClose");
         if (drinksClose) drinksClose.addEventListener("click", function () { setDrinks(false); });
-        /* Body care corner: tapping the clerk (Mama) opens a PR panel
-           with her body care picks and Nii-ni's boxing (training) side. */
+        /* Two separate PR panels share one frame at the counter:
+           Mama's body care (opened by tapping Mama) and Nii-ni's
+           boxing (opened by tapping the glove hook). Only one side
+           is ever shown; the other side stays hidden entirely. */
         var bodyBtn = document.getElementById("bodyBtn");
         var bodyPanel = document.getElementById("bodyPanel");
-        function setBody(open) {
+        var bodyCare = document.getElementById("bodyCare");
+        var bodyBox = document.getElementById("bodyBox");
+        var bodyMode = "care"; // which side the frame currently shows
+        function setBody(open, mode) {
           if (!bodyBtn || !bodyPanel) return;
+          if (open && mode) bodyMode = mode;
+          if (bodyCare) bodyCare.hidden = bodyMode !== "care";
+          if (bodyBox) bodyBox.hidden = bodyMode !== "box";
           bodyPanel.hidden = !open;
           bodyBtn.setAttribute("aria-expanded", open ? "true" : "false");
         }
-        // From the panorama (Mama at the counter, or the glove hook):
-        // same checkout counter, with the body care panel open at its
-        // top, so Mama's care side — Tsubo Koza included — is what
-        // greets the visitor. The boxing side is a short scroll down
-        // inside the panel, never the landing view.
-        function openBodyAtCounter() {
+        // From the panorama: Mama at the counter opens her care
+        // side, the glove hook by the window opens the boxing side.
+        // Either way the checkout counter opens with the panel at
+        // its top, showing only the side that was tapped.
+        function openBodyAtCounter(mode) {
           openCheckout();
-          setBody(true);
+          setBody(true, mode);
+          armBodyGhostGuard();
           var sc = document.querySelector("#view-checkout .co-scroll");
           if (sc && bodyPanel) {
             sc.scrollTop += bodyPanel.getBoundingClientRect().top
               - sc.getBoundingClientRect().top - 10;
           }
         }
+        // A panorama tap is handled on pointerup, and the browser
+        // then fires a click at the same screen point — by which
+        // time the checkout has replaced the panorama, so that click
+        // can land on the freshly opened panel (its close button, or
+        // one of its links) and undo the tap. Swallow the first
+        // click inside the checkout within a short window after a
+        // panorama-driven open.
+        var bodyGhostGuardUntil = 0;
+        function armBodyGhostGuard() { bodyGhostGuardUntil = Date.now() + 600; }
+        document.addEventListener("click", function (e) {
+          if (Date.now() < bodyGhostGuardUntil
+              && e.target && e.target.closest
+              && e.target.closest("#view-checkout")) {
+            e.stopPropagation();
+            e.preventDefault();
+            bodyGhostGuardUntil = 0;
+          }
+        }, true);
         if (bodyBtn) bodyBtn.addEventListener("click", function () {
-          setBody(bodyPanel.hidden);
+          // The counter button is Mama's: it toggles her care side,
+          // switching over if the boxing side happens to be open.
+          if (bodyPanel.hidden || bodyMode !== "care") setBody(true, "care");
+          else setBody(false);
         });
-        var bodyClose = document.getElementById("bodyClose");
-        if (bodyClose) bodyClose.addEventListener("click", function () { setBody(false); });
+        var bodyCareClose = document.getElementById("bodyCareClose");
+        if (bodyCareClose) bodyCareClose.addEventListener("click", function () { setBody(false); });
+        var bodyBoxClose = document.getElementById("bodyBoxClose");
+        if (bodyBoxClose) bodyBoxClose.addEventListener("click", function () { setBody(false); });
         document.getElementById("cartBtnPano").addEventListener("click", openCheckout);
         document.getElementById("cartBtnScene").addEventListener("click", openCheckout);
         document.getElementById("checkoutBackBtn").addEventListener("click", function () {
