@@ -775,10 +775,26 @@
          way the pots open the drinks panel. The panel has two sides:
          Mama's body care in the middle, Nii-ni's boxing (training) on
          the left; on narrow screens they stack, care first. */
+      /* Mama the clerk stands at the left end of the counter banner
+         (the drinks pots sit at the right end). Her portrait straddles
+         the banner's bottom edge so she reads as standing at the
+         counter, not as a small avatar. Tapping her opens the panel. */
       #bodyBtn {
+        position: absolute; left: 12px; bottom: -62px; z-index: 3;
         appearance: none; border: 0; background: transparent; cursor: pointer;
-        font: inherit; padding: 0; flex: none;
-        display: flex; flex-direction: column; align-items: center; gap: 5px;
+        font: inherit; padding: 0;
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        animation: drinksBob 3.2s ease-in-out infinite;
+      }
+      #bodyBtn .clerk-face {
+        width: 84px; height: 84px; border-radius: 50%; object-fit: cover;
+        border: 3px solid #fff; box-shadow: var(--chip-shadow);
+      }
+      #bodyBtn .clerk-role {
+        background: var(--chip-bg); color: var(--chip-fg);
+        box-shadow: var(--chip-shadow);
+        border-radius: 999px; padding: 1px 9px;
+        font-size: 11.5px; font-weight: 700; white-space: nowrap;
       }
       #bodyBtn .clerk-tag {
         background: var(--teal); color: #fff;
@@ -787,13 +803,15 @@
         padding: 3px 11px;
         font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em;
         white-space: nowrap;
-        animation: drinksBob 3.2s ease-in-out infinite;
       }
       #bodyBtn:active .clerk-face { transform: scale(0.94); }
       #bodyBtn:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; border-radius: 14px; }
       @media (prefers-reduced-motion: reduce) {
-        #bodyBtn .clerk-tag { animation: none; }
+        #bodyBtn { animation: none; }
       }
+      /* Clear the part of Mama that hangs below the banner. */
+      #view-checkout .clerk { margin-top: 58px; }
+      #view-checkout .clerk-bubble::before { display: none; }
       #bodyPanel {
         background: #fffdf6; color: #2c2118;
         border-radius: 14px; box-shadow: 0 3px 12px rgba(30, 18, 4, 0.16);
@@ -810,22 +828,39 @@
       }
       #bodyPanel .body-note { margin: 0 0 6px; font-size: 12px; opacity: 0.75; }
       #bodyPanel .body-lead { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; }
-      #bodyPanel .body-cols { display: flex; gap: 16px; align-items: flex-start; }
-      #bodyPanel .body-main { order: 2; flex: 1 1 auto; min-width: 0; }
-      #bodyPanel .body-side {
-        order: 1; flex: 0 0 36%; min-width: 0;
-        border-right: 2px dashed rgba(44, 33, 24, 0.25); padding-right: 14px;
+      /* Two separate cards with coloured header bands, so the care
+         side and the boxing side never read as one list: care is teal
+         with Mama's face, boxing is warm orange with a hook mark.
+         Desktop: boxing on the left. Narrow screens: stacked, care
+         first, boxing below in its own card. */
+      #bodyPanel .body-cols { display: flex; gap: 14px; align-items: flex-start; }
+      #bodyPanel .body-card {
+        border-radius: 12px; overflow: hidden; background: #fff;
+        box-shadow: 0 1px 5px rgba(30, 18, 4, 0.12);
+        min-width: 0;
       }
+      #bodyPanel .body-card-care { order: 2; flex: 1 1 auto; border: 2px solid var(--teal); }
+      #bodyPanel .body-card-box { order: 1; flex: 0 0 36%; border: 2px solid #c05a1e; }
+      #bodyPanel .body-card-head {
+        display: flex; align-items: center; gap: 8px;
+        padding: 8px 12px; color: #fff;
+      }
+      #bodyPanel .body-card-care .body-card-head { background: var(--teal); }
+      #bodyPanel .body-card-box .body-card-head { background: #c05a1e; }
+      #bodyPanel .body-card-head p { margin: 0; font-size: 15px; font-weight: 800; }
+      #bodyPanel .body-card-head img {
+        width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
+        border: 2px solid #fff; display: block; flex: none;
+      }
+      #bodyPanel .body-card-head svg { display: block; flex: none; }
+      #bodyPanel .body-card-inner { padding: 12px 12px 2px; }
+      #bodyPanel .body-card-box .body-btn { background: #c05a1e; }
+      #bodyPanel .body-card-box .body-btn:active { background: #9c4715; }
       @media (max-width: 620px) {
         #bodyPanel .body-cols { flex-direction: column; }
-        #bodyPanel .body-main { order: 1; width: 100%; }
-        #bodyPanel .body-side {
-          order: 2; width: 100%;
-          border-right: 0; padding-right: 0;
-          border-top: 2px dashed rgba(44, 33, 24, 0.25); padding-top: 10px;
-        }
+        #bodyPanel .body-card-care { order: 1; width: 100%; }
+        #bodyPanel .body-card-box { order: 2; width: 100%; }
       }
-      #bodyPanel .body-group { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
       #bodyPanel .body-side-note { margin: 0 0 8px; font-size: 12px; line-height: 1.55; opacity: 0.75; }
       #bodyPanel .body-app { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
       #bodyPanel .body-app img {
@@ -1061,13 +1096,14 @@
               <img id="drinksBtnImg" data-src="assets/drinks-counter-pots-v2.png" width="118" height="64" alt="" />
               <span class="drinks-label" data-i18n="drinksBtnLabel">コーヒー・紅茶</span>
             </button>
+            <button id="bodyBtn" type="button" aria-expanded="false" aria-controls="bodyPanel" aria-label="からだケアコーナーを開く" data-i18n-aria="bodyBtnAria">
+              <img class="clerk-face" src="assets/clerk-mama.webp" alt="" />
+              <span class="clerk-role" data-i18n="bodyClerkRole">店員ママ</span>
+              <span class="clerk-tag" data-i18n="bodyBtnLabel">からだケア</span>
+            </button>
           </div>
           <div class="co-inner">
             <div class="clerk">
-              <button id="bodyBtn" type="button" aria-expanded="false" aria-controls="bodyPanel" aria-label="からだケアコーナーを開く" data-i18n-aria="bodyBtnAria">
-                <img class="clerk-face" src="assets/clerk-mama.webp" alt="" />
-                <span class="clerk-tag" data-i18n="bodyBtnLabel">からだケア</span>
-              </button>
               <div class="clerk-bubble"><span id="clerkLine">いらっしゃいませ！</span></div>
             </div>
             <div id="bodyPanel" hidden>
@@ -1078,8 +1114,12 @@
               <p class="body-note" data-i18n="drinksNote">広告・PRを含みます</p>
               <p class="body-lead" data-i18n="bodyLead">店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。</p>
               <div class="body-cols">
-                <div class="body-main">
-                  <p class="body-group" data-i18n="bodyCareTitle">ママのからだケア</p>
+                <section class="body-card body-card-care">
+                  <div class="body-card-head">
+                    <img src="assets/clerk-mama.webp" alt="" />
+                    <p data-i18n="bodyCareTitle">ママのからだケア</p>
+                  </div>
+                  <div class="body-card-inner">
                   <div class="body-app">
                     <img src="assets/game-tsubo-koza.webp" alt="" loading="lazy" />
                     <div class="body-app-main">
@@ -1096,9 +1136,18 @@
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BBTY5U+Y92+BKRN6A" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyHandPad">リラックスハンドパッド（手のマッサージ）を見てみる</a>
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BE7OKY+4N8K+NTRMQ" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyTherapist">ハンドセラピスト講座を見てみる</a>
                   </div>
-                </div>
-                <aside class="body-side" id="bodyTrainingCol">
-                  <p class="body-group" data-i18n="bodyTrainingTitle">にいにのボクシング</p>
+                  </div>
+                </section>
+                <aside class="body-card body-card-box" id="bodyTrainingCol">
+                  <div class="body-card-head">
+                    <svg viewBox="0 0 30 40" width="17" height="23" aria-hidden="true" focusable="false">
+                      <circle cx="14" cy="6" r="4.5" fill="none" stroke="#fff" stroke-width="2.5" />
+                      <path d="M14 11 V24 C14 33 27 33 27 22" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+                      <circle cx="27" cy="21" r="3" fill="#fff" />
+                    </svg>
+                    <p data-i18n="bodyTrainingTitle">にいにのボクシング</p>
+                  </div>
+                  <div class="body-card-inner">
                   <p class="body-side-note" data-i18n="bodyTrainingNote">窓ぎわのフックにグローブを掛ける準備中です。トレーニング用品はこちら。</p>
                   <div class="body-btns body-btns-col">
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+D8ASQA+4NL2+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyUltora">ULTORAのプロテインを見てみる</a>
@@ -1106,6 +1155,7 @@
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+DB9YR6+4CPY+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyMuscleDeli">Muscle Deliの高タンパク食を見てみる</a>
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+DCGTYQ+4ABU+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyXebio">ゼビオでスポーツ用品を見てみる</a>
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BD0TDE+5XUC+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyGorilla">GORILLA SQUADの筋トレギアを見てみる</a>
+                  </div>
                   </div>
                 </aside>
               </div>
@@ -1264,6 +1314,7 @@
             drinksTsujiri: "祇園辻利の宇治茶を見てみる",
             gloveTag: "にいにのボクシング",
             bodyBtnLabel: "からだケア",
+            bodyClerkRole: "店員ママ",
             bodyBtnAria: "からだケアコーナーを開く",
             bodyTitle: "からだケアコーナー",
             bodyLead: "店員のママが集めた、からだのケアのものです。ツボ講座のアプリと一緒にどうぞ。",
@@ -1377,6 +1428,7 @@
             drinksTsujiri: "Gion Tsujiri Uji tea",
             gloveTag: "Nii-ni's Boxing",
             bodyBtnLabel: "Body Care",
+            bodyClerkRole: "Mama, our clerk",
             bodyBtnAria: "Open the body care corner",
             bodyTitle: "Body Care Corner",
             bodyLead: "Body-care picks gathered by Mama, our clerk — starting with her acupressure app.",
