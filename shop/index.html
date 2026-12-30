@@ -2106,10 +2106,13 @@
           // illustration and the chips on the counter front): open
           // the counter with her body care panel — care items only,
           // no boxing. The rect follows her visible body: head and
-          // shoulders down to the pots' top line, then the torso
-          // right of the teapot (the teapot strip stays with the
-          // drinks rect below), then the chips on the counter front.
+          // shoulders, then her shoulder strip left of the teapot
+          // down to where the teapot's opaque pixels actually start
+          // (panorama y 529, measured on the v3 art), then the torso
+          // right of the teapot, then the chips on the counter front.
+          // The teapot area itself stays with the drinks rect below.
           if ((ix >= 2289 && ix < 2485 && iy >= 294 && iy < 460) ||
+              (ix >= 2289 && ix < 2345 && iy >= 460 && iy < 529) ||
               (ix >= 2345 && ix < 2485 && iy >= 460 && iy < 600) ||
               (ix >= 2350 && ix < 2485 && iy >= 600 && iy < 715)) {
             openBodyAtCounter("care");
