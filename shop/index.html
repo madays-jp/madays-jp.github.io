@@ -939,6 +939,7 @@
         .view, #entranceStage, #doorClip img { transition-duration: 0.15s; }
       }
     </style>
+    <link rel="stylesheet" href="assets/counter-surface-v4.css" />
   </head>
   <body>
     <div id="app">
@@ -984,9 +985,9 @@
               <span class="pano-mama-role" data-i18n="bodyClerkRole">店員ママ</span>
               <span class="pano-mama-tag" data-i18n="bodyBtnLabel">からだケア</span>
             </div>
-            <div id="panoPots" aria-hidden="true">
-              <img class="pano-pots-patch" src="assets/pano-wall-patch.png" alt="" draggable="false" />
-              <img class="pano-pots-img" src="assets/drinks-counter-pots-v2.png" alt="" draggable="false" />
+            <div id="panoPots" data-pot-surface="v4" aria-hidden="true">
+              <img class="pano-pots-patch" src="assets/pano-wall-patch-v4.png" alt="" draggable="false" />
+              <img class="pano-pots-img" src="assets/drinks-counter-pots-v3.png" alt="" draggable="false" />
               <span class="pano-pots-tag" data-i18n="drinksBtnLabel">コーヒー・紅茶</span>
             </div>
             <div id="panoGlove" aria-hidden="true">
@@ -1121,7 +1122,7 @@
           <div class="co-banner-wrap">
             <img class="co-banner" src="assets/counter.jpg" alt="" />
             <button id="drinksBtn" type="button" aria-expanded="false" aria-controls="drinksPanel" aria-label="コーヒー・紅茶コーナーを開く" data-i18n-aria="drinksBtnAria">
-              <img id="drinksBtnImg" data-src="assets/drinks-counter-pots-v2.png" width="118" height="64" alt="" />
+              <img id="drinksBtnImg" data-src="assets/drinks-counter-pots-v3.png" width="118" height="64" alt="" />
               <span class="drinks-label" data-i18n="drinksBtnLabel">コーヒー・紅茶</span>
             </button>
             <button id="bodyBtn" type="button" aria-expanded="false" aria-controls="bodyPanel" aria-label="からだケアコーナーを開く" data-i18n-aria="bodyBtnAria">
