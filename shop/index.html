@@ -182,14 +182,14 @@
       #panoGlove .glove-pair {
         position: absolute;
         left: calc(11.72% + 11px); top: calc(32.23% - 1px);
-        height: calc(7.27% - 3px); width: auto;
+        height: calc(10.5% - 3px); width: auto;
         transform: translateX(-50.6%);
         pointer-events: none;
         filter: drop-shadow(0.4px 0.65px 0.5px rgba(68,34,16,.36))
                 drop-shadow(0.32vh 0.4vh 0.26vh rgba(93,51,19,.25));
       }
       #panoGlove .glove-tag {
-        position: absolute; left: 11.72%; top: 39.5%;
+        position: absolute; left: 11.72%; top: 42.73%;
         transform: translate(-50%, 0);
         background: var(--chip-bg); color: var(--chip-fg);
         box-shadow: var(--chip-shadow);
@@ -2147,6 +2147,24 @@
             var tiy0 = (tr.top - r.top) / H * 1024;
             var tiy1 = (tr.bottom - r.top) / H * 1024;
             if (ix >= tix0 && ix < tix1 && iy >= tiy0 && iy < tiy1) {
+              openBodyAtCounter("box");
+              return;
+            }
+          }
+          // The gloves grew to about 1.45x, so the fixed box below
+          // no longer covers the whole pair on every screen (the
+          // pair's right and bottom edges pass it at some sizes):
+          // judge taps by the pair's real rendered rect too, the
+          // same way as the tag above. Taps outside the pair keep
+          // falling through to the box and the zone rects below.
+          var glovePairEl = document.querySelector("#panoGlove .glove-pair");
+          if (glovePairEl) {
+            var gr = glovePairEl.getBoundingClientRect();
+            var gix0 = (gr.left - r.left - Pano.padX + Pano.pan) / (3 * H) * 3072;
+            var gix1 = (gr.right - r.left - Pano.padX + Pano.pan) / (3 * H) * 3072;
+            var giy0 = (gr.top - r.top) / H * 1024;
+            var giy1 = (gr.bottom - r.top) / H * 1024;
+            if (ix >= gix0 && ix < gix1 && iy >= giy0 && iy < giy1) {
               openBodyAtCounter("box");
               return;
             }
