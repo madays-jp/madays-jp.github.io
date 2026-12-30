@@ -169,18 +169,24 @@
         white-space: nowrap;
       }
       /* ---------- Glove hook by the left window ---------- */
-      /* An empty wall hook beside the left window (panorama image px
-         ~360,330 of 3072x1024): the place where Nii-ni's boxing gloves
-         will hang once Astra's art arrives. Only the hook and its tag
-         are drawn here (no glove art yet). Like the pots overlay, taps
-         are coordinate based (see handleTap), so this overlay is
-         pointer-events: none and never blocks dragging. */
+      /* Hook, gloves and tag share the original handleTap box. */
       #panoGlove { position: absolute; inset: 0; pointer-events: none; }
       #panoGlove .glove-hook {
         position: absolute; left: 11.72%; top: 32.23%;
         transform: translate(-50%, -50%);
         width: 30px; height: 40px;
         filter: drop-shadow(2px 3px 3px rgba(74, 48, 16, 0.4));
+      }
+      /* Fixed hook tip (27,21) in the existing 30 by 40 SVG.
+         The cord sits on its rounded end. Leave 4px above the tag. */
+      #panoGlove .glove-pair {
+        position: absolute;
+        left: calc(11.72% + 11px); top: calc(32.23% - 1px);
+        height: calc(7.27% - 3px); width: auto;
+        transform: translateX(-50.6%);
+        pointer-events: none;
+        filter: drop-shadow(0.4px 0.65px 0.5px rgba(68,34,16,.36))
+                drop-shadow(0.32vh 0.4vh 0.26vh rgba(93,51,19,.25));
       }
       #panoGlove .glove-tag {
         position: absolute; left: 11.72%; top: 39.5%;
@@ -976,7 +982,7 @@
       <!-- Panorama -->
       <section id="view-pano" class="view" aria-label="店内" data-i18n-aria="panoSectionAria">
         <div id="panoView" tabindex="0" role="application"
-             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。案内カウンターの店員ママをタップすると、レジでからだケアコーナーが開きます。左の窓ぎわのフックをタップしても、からだケアコーナーが開きます。"
+             aria-label="店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚、案内カウンターをタップすると近づけます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。案内カウンターの店員ママをタップすると、レジでからだケアコーナーが開きます。左の窓ぎわのフックに掛かったグローブをタップすると、にいにのボクシングが開きます。"
              data-i18n-aria="panoAria">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" data-i18n-alt="panoAlt" />
@@ -996,6 +1002,7 @@
                 <path d="M14 11 V24 C14 33 27 33 27 22" fill="none" stroke="#8a6844" stroke-width="5" stroke-linecap="round" />
                 <circle cx="27" cy="21" r="3" fill="#8a6844" />
               </svg>
+              <img class="glove-pair" src="assets/niini-boxing-gloves.webp" alt="" draggable="false" />
               <span class="glove-tag" data-i18n="gloveTag">にいにのボクシング</span>
             </div>
           </div>
@@ -1180,7 +1187,7 @@
                 <p class="body-lead" data-i18n="bodyBoxLead">にいにのボクシングと、トレーニングのものです。</p>
                 <aside class="body-card body-card-box" id="bodyTrainingCol">
                   <div class="body-card-inner">
-                  <p class="body-side-note" data-i18n="bodyTrainingNote">窓ぎわのフックにグローブを掛ける準備中です。トレーニング用品はこちら。</p>
+                  <p class="body-side-note" data-i18n="bodyTrainingNote">窓ぎわの赤いグローブが目印です。トレーニング用品はこちら。</p>
                   <div class="body-btns body-btns-col">
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+D8ASQA+4NL2+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyUltora">ULTORAのプロテインを見てみる</a>
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+D9HNXU+4RJK+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyNaturecan">Naturecanのプロテインを見てみる</a>
@@ -1260,7 +1267,7 @@
             exitShop: "← お店を出る",
             tapDoor: "ドアをタップして入る",
             panoSectionAria: "店内",
-            panoAria: "店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚をタップすると近づけます。案内カウンターをタップするとレジが開きます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。",
+            panoAria: "店内の見回しビュー。左右にドラッグすると見回せます。本棚、ゲーム棚、生活アプリ棚をタップすると近づけます。案内カウンターをタップするとレジが開きます。壁のポスターをタップすると、暮らしのお役立ちが開きます。壁の富士山の額をタップすると、富士山の間に入れます。案内カウンターの店員ママをタップすると、レジでからだケアコーナーが開きます。左の窓ぎわのフックに掛かったグローブをタップすると、にいにのボクシングが開きます。",
             panoAlt: "店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ",
             listPanelAria: "ポスターのご案内",
             backToEntrance: "← 入口にもどる",
@@ -1358,7 +1365,7 @@
             bodyHandPad: "リラックスハンドパッド（手のマッサージ）を見てみる",
             bodyTherapist: "ハンドセラピスト講座を見てみる",
             bodyTrainingTitle: "にいにのボクシング",
-            bodyTrainingNote: "窓ぎわのフックにグローブを掛ける準備中です。トレーニング用品はこちら。",
+            bodyTrainingNote: "窓ぎわの赤いグローブが目印です。トレーニング用品はこちら。",
             bodyUltora: "ULTORAのプロテインを見てみる",
             bodyNaturecan: "Naturecanのプロテインを見てみる",
             bodyMuscleDeli: "Muscle Deliの高タンパク食を見てみる",
@@ -1473,7 +1480,7 @@
             bodyHandPad: "Relax Hand Pad hand massager",
             bodyTherapist: "Hand Therapist & Reflexology course",
             bodyTrainingTitle: "Nii-ni's Boxing",
-            bodyTrainingNote: "The gloves will hang on the hook by the window soon. Training gear is here meanwhile.",
+            bodyTrainingNote: "Look for the red gloves by the window. Explore the training gear here.",
             bodyUltora: "ULTORA protein",
             bodyNaturecan: "Naturecan protein & fitness",
             bodyMuscleDeli: "Muscle Deli high-protein meals",
