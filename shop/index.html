@@ -193,19 +193,19 @@
         white-space: nowrap;
       }
       /* ---------- Clerk Mama on the panorama counter ---------- */
-      /* Mama stands behind the information counter (panorama image
-         px centre ~2415, counter top ~600), between the drinks pots
-         and the register: her face rises above the counter top and
-         the two chips hang on the counter front below it, the same
-         overlay way as the pots and their tag. Taps are coordinate
-         based (see handleTap), so this overlay is pointer-events:
-         none and never blocks dragging. */
+      /* Mama the clerk stands behind the information counter as a
+         full character illustration (panorama image px x 2261,
+         y 285, w 252, h 315; her waist ends at the counter top
+         ~600), between the drinks pots and the register. The two
+         chips hang on the counter front below her. The pots overlay
+         is drawn after her, so the pots stay in front of her hair.
+         Taps are coordinate based (see handleTap), so this overlay
+         is pointer-events: none and never blocks dragging. */
       #panoMama { position: absolute; inset: 0; pointer-events: none; }
-      #panoMama .pano-mama-face {
-        position: absolute; left: 76.66%; top: 48.35%; width: 3.9%;
-        display: block; border-radius: 50%; object-fit: cover;
-        border: 3px solid #fff;
-        box-shadow: 0 2px 8px rgba(74, 48, 16, 0.35);
+      #panoMama .pano-mama-character {
+        position: absolute; left: 73.6%; top: 27.83%; width: 8.2%;
+        display: block;
+        filter: drop-shadow(2px 3px 3px rgba(74, 48, 16, 0.3));
       }
       #panoMama .pano-mama-role {
         position: absolute; left: 78.61%; top: 61.4%;
@@ -979,6 +979,11 @@
              data-i18n-aria="panoAria">
           <div id="panoTrack">
             <img src="assets/panorama.webp" alt="店内のパノラマ。左から本棚、ゲーム棚、案内カウンターが並ぶ" draggable="false" data-i18n-alt="panoAlt" />
+            <div id="panoMama" aria-hidden="true">
+              <img class="pano-mama-character" src="assets/clerk-mama-character.webp" alt="" draggable="false" />
+              <span class="pano-mama-role" data-i18n="bodyClerkRole">店員ママ</span>
+              <span class="pano-mama-tag" data-i18n="bodyBtnLabel">からだケア</span>
+            </div>
             <div id="panoPots" aria-hidden="true">
               <img class="pano-pots-patch" src="assets/pano-wall-patch.png" alt="" draggable="false" />
               <img class="pano-pots-img" src="assets/drinks-counter-pots-v2.png" alt="" draggable="false" />
@@ -991,11 +996,6 @@
                 <circle cx="27" cy="21" r="3" fill="#8a6844" />
               </svg>
               <span class="glove-tag" data-i18n="gloveTag">にいにのボクシング</span>
-            </div>
-            <div id="panoMama" aria-hidden="true">
-              <img class="pano-mama-face" src="assets/clerk-mama.webp" alt="" draggable="false" />
-              <span class="pano-mama-role" data-i18n="bodyClerkRole">店員ママ</span>
-              <span class="pano-mama-tag" data-i18n="bodyBtnLabel">からだケア</span>
             </div>
           </div>
         </div>
@@ -2101,13 +2101,16 @@
               return;
             }
           }
-          // Mama the clerk standing at the counter (her face and the
-          // chips on the counter front): open the counter with her
-          // body care panel — care items only, no boxing. This rect
-          // sits between the pots and the register and overlaps
-          // neither the poster rects above nor the pots rect to its
-          // left.
-          if (ix >= 2350 && ix < 2485 && iy >= 490 && iy < 715) {
+          // Mama the clerk standing at the counter (her character
+          // illustration and the chips on the counter front): open
+          // the counter with her body care panel — care items only,
+          // no boxing. The rect follows her visible body: head and
+          // shoulders down to the pots' top line, then the torso
+          // right of the teapot (the teapot strip stays with the
+          // drinks rect below), then the chips on the counter front.
+          if ((ix >= 2289 && ix < 2485 && iy >= 294 && iy < 460) ||
+              (ix >= 2345 && ix < 2485 && iy >= 460 && iy < 600) ||
+              (ix >= 2350 && ix < 2485 && iy >= 600 && iy < 715)) {
             openBodyAtCounter("care");
             return;
           }
