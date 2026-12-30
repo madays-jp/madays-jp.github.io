@@ -170,7 +170,7 @@
       }
       /* ---------- Glove hook by the left window ---------- */
       /* Hook, gloves and tag share the original handleTap box. */
-      #panoGlove { position: absolute; inset: 0; pointer-events: none; }
+      #panoGlove { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
       #panoGlove .glove-hook {
         position: absolute; left: 11.72%; top: 32.23%;
         transform: translate(-50%, -50%);
@@ -2131,6 +2131,25 @@
           if (ix >= 1962 && ix < 2362 && iy >= 415 && iy < 690) {
             openDrinksAtCounter();
             return;
+          }
+          // The boxing tag is drawn at a fixed CSS size, so in
+          // panorama px it is wider than the glove box below on
+          // small screens: judge taps by the tag's real rendered
+          // rect (converted with the same u/v formulas) so the
+          // whole visible tag opens boxing. Taps just outside the
+          // tag keep falling through to the glove box and the zone
+          // rects below (the neighbouring bookshelf stays bookshelf).
+          var gloveTagEl = document.querySelector("#panoGlove .glove-tag");
+          if (gloveTagEl) {
+            var tr = gloveTagEl.getBoundingClientRect();
+            var tix0 = (tr.left - r.left - Pano.padX + Pano.pan) / (3 * H) * 3072;
+            var tix1 = (tr.right - r.left - Pano.padX + Pano.pan) / (3 * H) * 3072;
+            var tiy0 = (tr.top - r.top) / H * 1024;
+            var tiy1 = (tr.bottom - r.top) / H * 1024;
+            if (ix >= tix0 && ix < tix1 && iy >= tiy0 && iy < tiy1) {
+              openBodyAtCounter("box");
+              return;
+            }
           }
           // The glove hook by the left window (and its tag): open the
           // counter with Nii-ni's boxing panel — training items only,
