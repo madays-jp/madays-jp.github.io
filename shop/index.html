@@ -897,6 +897,24 @@
       #bodyPanel .body-card-inner { padding: 12px 12px 2px; }
       #bodyPanel .body-card-box .body-btn { background: #c05a1e; }
       #bodyPanel .body-card-box .body-btn:active { background: #9c4715; }
+      /* The playable game sits in its own red card above the
+         training-goods card, labelled as a game (not a product),
+         so the two never read as one list. */
+      #bodyPanel .body-card-game { border: 2px solid #b3312a; margin-bottom: 12px; }
+      #bodyPanel .body-game-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+      #bodyPanel .body-game-label {
+        display: inline-block; background: #b3312a; color: #fff; border-radius: 4px;
+        font-size: 11px; font-weight: 800; padding: 1px 0.5em; line-height: 1.5; flex: none;
+      }
+      #bodyPanel .body-game-name { font-size: 14.5px; font-weight: 800; }
+      #bodyPanel .body-game-art {
+        width: 100%; height: 128px; object-fit: cover; object-position: center 22%;
+        border-radius: 8px; display: block; margin-bottom: 8px;
+      }
+      #bodyPanel .body-btn-play {
+        background: #b3312a; font-size: 16px; padding: 10px 26px; min-height: 46px; flex: 1;
+      }
+      #bodyPanel .body-btn-play:active { background: #8f261f; }
       #bodyPanel .body-side-note { margin: 0 0 8px; font-size: 12px; line-height: 1.55; opacity: 0.75; }
       #bodyPanel .body-app { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
       #bodyPanel .body-app img {
@@ -1192,6 +1210,19 @@
                 </div>
                 <p class="body-note" data-i18n="drinksNote">広告・PRを含みます</p>
                 <p class="body-lead" data-i18n="bodyBoxLead">にいにのボクシングと、トレーニングのものです。</p>
+                <section class="body-card body-card-game" id="boxingGameCard">
+                  <div class="body-card-inner">
+                  <p class="body-game-head">
+                    <span class="body-game-label" data-i18n="bodyGameLabel">ゲーム</span>
+                    <span class="body-game-name" data-i18n="bodyGameName">にいにのボクシング</span>
+                  </p>
+                  <img class="body-game-art" src="boxing/assets/niini-title.webp" alt="" loading="lazy" />
+                  <p class="body-side-note" data-i18n="bodyGameDesc">よけて、ねらって、パンチ！ お店でそのまま遊べる、無料のゲームです。</p>
+                  <div class="body-btns">
+                    <a class="body-btn body-btn-play" href="boxing/" data-i18n="bodyGamePlay">あそぶ</a>
+                  </div>
+                  </div>
+                </section>
                 <aside class="body-card body-card-box" id="bodyTrainingCol">
                   <div class="body-card-inner">
                   <p class="body-side-note" data-i18n="bodyTrainingNote">窓ぎわの赤いグローブが目印です。トレーニング用品はこちら。</p>
@@ -1373,6 +1404,10 @@
             bodyTherapist: "ハンドセラピスト講座を見てみる",
             bodyTrainingTitle: "にいにのボクシング",
             bodyTrainingNote: "窓ぎわの赤いグローブが目印です。トレーニング用品はこちら。",
+            bodyGameLabel: "ゲーム",
+            bodyGameName: "にいにのボクシング",
+            bodyGameDesc: "よけて、ねらって、パンチ！ お店でそのまま遊べる、無料のゲームです。",
+            bodyGamePlay: "あそぶ",
             bodyUltora: "ULTORAのプロテインを見てみる",
             bodyNaturecan: "Naturecanのプロテインを見てみる",
             bodyMuscleDeli: "Muscle Deliの高タンパク食を見てみる",
@@ -1488,6 +1523,10 @@
             bodyTherapist: "Hand Therapist & Reflexology course",
             bodyTrainingTitle: "Nii-ni's Boxing",
             bodyTrainingNote: "Look for the red gloves by the window. Explore the training gear here.",
+            bodyGameLabel: "Game",
+            bodyGameName: "Nii-ni's Boxing",
+            bodyGameDesc: "Dodge, aim, and punch! A free game you can play right here in the shop.",
+            bodyGamePlay: "Play",
             bodyUltora: "ULTORA protein",
             bodyNaturecan: "Naturecan protein & fitness",
             bodyMuscleDeli: "Muscle Deli high-protein meals",

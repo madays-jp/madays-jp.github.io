@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>にいにのボクシング</title>
+
+    <style>
+      :root{
+        --ink:#1d2440;
+        --paper:#fff8ec;
+        --red:#e63946;
+        --red-dark:#b91f2e;
+        --blue:#2f7fe0;
+        --blue-dark:#1c5cb4;
+        --gold:#ffc93c;
+        --green:#35b558;
+        --arena:#232a52;
+        --arena2:#161b3a;
+        --card:#ffffff;
+        --muted:#5b6280;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+        color:var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% -10%, #3d4790 0%, var(--arena) 55%, var(--arena2) 100%);
+        min-height:100dvh;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color:transparent;
+        user-select:none;
+        -webkit-user-select:none;
+        touch-action:manipulation;
+      }
+      button{
+        font-family:inherit;
+        cursor:pointer;
+        border:none;
+        min-height:3rem;
+      }
+      .app{
+        max-width:470px;
+        margin:0 auto;
+        min-height:100dvh;
+        display:flex;
+        flex-direction:column;
+        position:relative;
+      }
+
+      /* ---------- screens ---------- */
+      .screen{ display:none; flex:1; flex-direction:column; }
+      .screen.active{ display:flex; }
+
+      /* ---------- title ---------- */
+      #screen-title{ align-items:center; text-align:center; padding:26px 20px 30px; }
+      .title-badge{
+        background:var(--gold); color:#6b4e00; font-weight:800; font-size:.82rem;
+        padding:.3rem .9rem; border-radius:999px; border:2.5px solid var(--ink);
+        box-shadow:0 3px 0 var(--ink); letter-spacing:.06em;
+      }
+      h1.game-title-logo{ margin:.55rem 0 0; line-height:0; }
+      .game-logo{
+        width:min(380px,92vw); height:auto; display:block; margin:0 auto;
+        filter:drop-shadow(0 5px 0 rgba(0,0,0,.28));
+      }
+      .title-sub{ color:#cfd6ff; font-weight:700; margin:.55rem 0 0; font-size:.98rem; }
+      .title-hero{
+        margin-top:16px; width:min(320px,84vw); height:auto; display:block;
+        border:3.5px solid var(--ink); border-radius:22px;
+        box-shadow:0 6px 0 var(--ink);
+      }
+      .howto{
+        background:var(--paper); border:3px solid var(--ink); border-radius:18px;
+        box-shadow:0 5px 0 var(--ink);
+        width:100%; max-width:400px; margin-top:18px; padding:14px 16px 10px; text-align:left;
+      }
+      .howto h2{ margin:0 0 8px; font-size:1.02rem; font-weight:800; }
+      .howto ol{ margin:0; padding:0; list-style:none; counter-reset:step; }
+      .howto li{
+        counter-increment:step; display:flex; gap:10px; align-items:flex-start;
+        padding:6px 0; font-weight:700; font-size:.93rem; line-height:1.45;
+      }
+      .howto li::before{
+        content:counter(step); flex:0 0 auto;
+        width:24px; height:24px; border-radius:50%;
+        background:var(--red); color:#fff; border:2px solid var(--ink);
+        display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800;
+        margin-top:1px;
+      }
+      .howto .hl{ color:var(--red-dark); }
+      .howto .hl-gold{ background:linear-gradient(transparent 55%, #ffe27a 55%); padding:0 2px; }
+      .btn-start{
+        margin-top:22px; width:100%; max-width:400px;
+        background:var(--red); color:#fff; font-size:1.45rem; font-weight:800;
+        border:3.5px solid var(--ink); border-radius:999px; padding:.85rem 1rem;
+        box-shadow:0 6px 0 var(--ink);
+        transition:transform .06s, box-shadow .06s;
+      }
+      .btn-start:active{ transform:translateY(4px); box-shadow:0 2px 0 var(--ink); }
+      .title-note{ color:#9aa3d6; font-size:.8rem; font-weight:700; margin-top:14px; line-height:1.6; }
+
+      /* ---------- game HUD ---------- */
+      #screen-game{ padding:10px 12px 0; }
+      .hud{
+        background:var(--paper); border:3px solid var(--ink); border-radius:16px;
+        box-shadow:0 4px 0 var(--ink); padding:9px 12px 10px;
+      }
+      .hud-top{ display:flex; align-items:center; gap:8px; }
+      .match-label{
+        background:var(--ink); color:#fff; font-size:.74rem; font-weight:800;
+        border-radius:999px; padding:.22rem .6rem; white-space:nowrap;
+      }
+      .opp-name{ font-size:1.12rem; font-weight:800; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .btn-mute{
+        flex:0 0 auto; width:44px; height:44px; min-height:44px; border-radius:12px;
+        background:#fff; border:2.5px solid var(--ink); display:flex; align-items:center; justify-content:center;
+        box-shadow:0 3px 0 var(--ink); padding:0;
+      }
+      .btn-mute:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
+      .btn-mute svg{ width:24px; height:24px; }
+      #screen-title{ position:relative; }
+      .btn-mute-title{ position:absolute; top:12px; right:12px; z-index:5; background:var(--paper); }
+      .hp-row{ display:flex; align-items:center; gap:8px; margin-top:7px; }
+      .hp-label{ font-size:.74rem; font-weight:800; color:var(--muted); white-space:nowrap; }
+      .hp-track{
+        flex:1; height:18px; background:#e8e2d2; border:2.5px solid var(--ink); border-radius:999px; overflow:hidden;
+      }
+      .hp-fill{
+        height:100%; width:100%; border-radius:999px;
+        background:linear-gradient(180deg,#5ad06e,#2da34a);
+        transition:width .35s ease, background .35s;
+      }
+      .hp-fill.mid{ background:linear-gradient(180deg,#ffd34d,#f0a51f); }
+      .hp-fill.low{ background:linear-gradient(180deg,#ff7a6b,#e63946); }
+      .hp-num{ font-size:.82rem; font-weight:800; min-width:2.4em; text-align:right; font-variant-numeric:tabular-nums; }
+      .hearts-row{ display:flex; align-items:center; gap:8px; margin-top:8px; }
+      .hearts-label{ font-size:.74rem; font-weight:800; color:var(--muted); }
+      .hearts{ display:flex; gap:5px; }
+      .hearts svg{ width:27px; height:25px; transition:transform .2s, opacity .2s, filter .2s; }
+      .hearts svg.lost{ filter:grayscale(1); opacity:.28; transform:scale(.85); }
+
+      /* ---------- stage ---------- */
+      .stage-wrap{ margin-top:12px; }
+      .stage{
+        position:relative; height:min(47dvh,430px); min-height:330px;
+        border:3.5px solid var(--ink); border-radius:20px; overflow:hidden;
+        background:linear-gradient(180deg,#7ec3f2 0%, #a8d8f8 34%, #f7e8c8 34.2%, #eed9ac 100%);
+        box-shadow:0 6px 0 var(--ink);
+      }
+      .stage.shake{ animation:shake .38s ease; }
+      @keyframes shake{
+        0%,100%{ transform:translateX(0); }
+        20%{ transform:translateX(-9px) rotate(-.6deg); }
+        45%{ transform:translateX(8px) rotate(.6deg); }
+        70%{ transform:translateX(-5px); }
+      }
+      /* crowd */
+      .crowd{ position:absolute; left:0; right:0; top:0; height:20%; overflow:hidden; opacity:.85; }
+      .crowd i{
+        position:absolute; width:15px; height:15px; border-radius:50%;
+        border:2px solid rgba(29,36,64,.5);
+      }
+      /* ropes */
+      .ropes{ position:absolute; left:0; right:0; top:19%; height:34%; pointer-events:none; }
+      .ropes .rope{ position:absolute; left:-2%; width:104%; height:9px; border-radius:99px; border:2px solid rgba(29,36,64,.55); }
+      .ropes .rope.r1{ top:6%; background:#e63946; }
+      .ropes .rope.r2{ top:44%; background:#ffffff; }
+      .ropes .rope.r3{ top:82%; background:#2f7fe0; }
+      .ropes .post{ position:absolute; top:-4%; width:13px; height:112%; background:#8d99c9; border:2px solid rgba(29,36,64,.55); border-radius:6px; }
+      .ropes .post.pl{ left:4%; } .ropes .post.pr{ right:4%; }
+      /* mat lines */
+      .mat-line{
+        position:absolute; left:50%; top:36%; width:120px; height:120px; margin-left:-60px;
+        border:4px solid rgba(184,140,60,.4); border-radius:50%;
+      }
+      /* speech bubble */
+      .bubble{
+        position:absolute; top:10px; left:10px; z-index:30; max-width:62%;
+        background:#fff; border:3px solid var(--ink); border-radius:14px;
+        padding:.45rem .7rem; font-weight:800; font-size:.94rem; line-height:1.4;
+        box-shadow:0 3px 0 rgba(29,36,64,.35);
+        opacity:0; transform:scale(.8) rotate(-2deg); pointer-events:none;
+        transition:opacity .18s, transform .18s;
+      }
+      .bubble::after{
+        content:""; position:absolute; left:26px; bottom:-11px; width:16px; height:16px;
+        background:#fff; border-right:3px solid var(--ink); border-bottom:3px solid var(--ink);
+        transform:rotate(45deg) skew(8deg,8deg);
+      }
+      .bubble.show{ opacity:1; transform:scale(1) rotate(-1deg); }
+      .bubble .big{ color:var(--red-dark); font-size:1.08rem; }
+      /* direction hint arrow */
+      .dir-hint{
+        position:absolute; top:44%; z-index:25; width:64px; height:64px;
+        opacity:0; pointer-events:none;
+      }
+      .dir-hint.left{ left:8px; } .dir-hint.right{ right:8px; }
+      .dir-hint.show{ opacity:1; animation:hintPulse .45s ease infinite alternate; }
+      @keyframes hintPulse{ from{ transform:scale(1);} to{ transform:scale(1.18);} }
+      /* center pop message */
+      .pop-msg{
+        position:absolute; left:50%; top:34%; transform:translate(-50%,-50%) scale(.5) rotate(-4deg);
+        z-index:40; font-size:2rem; font-weight:800; color:#fff; white-space:nowrap;
+        text-shadow:0 3px 0 var(--ink), 0 5px 12px rgba(0,0,0,.3);
+        opacity:0; pointer-events:none;
+      }
+      .pop-msg.show{ animation:popIn .8s ease forwards; }
+      .pop-msg.gold{ color:var(--gold); }
+      .pop-msg.red{ color:#ff8a7a; }
+      @keyframes popIn{
+        0%{ opacity:0; transform:translate(-50%,-50%) scale(.5) rotate(-4deg); }
+        18%{ opacity:1; transform:translate(-50%,-50%) scale(1.15) rotate(-2deg); }
+        30%{ transform:translate(-50%,-50%) scale(1) rotate(-2deg); }
+        75%{ opacity:1; }
+        100%{ opacity:0; transform:translate(-50%,-58%) scale(1) rotate(-2deg); }
+      }
+      .dmg-num{
+        position:absolute; z-index:41; font-size:1.5rem; font-weight:800; color:var(--gold);
+        text-shadow:0 2px 0 var(--ink); opacity:0; pointer-events:none;
+      }
+      .dmg-num.show{ animation:dmgFloat .8s ease forwards; }
+      @keyframes dmgFloat{
+        0%{ opacity:0; transform:translateY(6px) scale(.7); }
+        20%{ opacity:1; transform:translateY(0) scale(1.1); }
+        100%{ opacity:0; transform:translateY(-42px) scale(1); }
+      }
+      .flash-red{
+        position:absolute; inset:0; background:rgba(230,57,70,.38); z-index:35; opacity:0; pointer-events:none;
+      }
+      .flash-red.show{ animation:flashR .35s ease; }
+      @keyframes flashR{ 0%{opacity:1;} 100%{opacity:0;} }
+
+      /* opponent */
+      .opp{
+        position:absolute; left:50%; bottom:16%; width:min(250px,62vw); z-index:10;
+        transform:translateX(-50%);
+        transition:transform .18s ease;
+        transform-origin:50% 90%;
+      }
+      .opp-art{ position:relative; animation:bob 1.15s ease-in-out infinite alternate; transform-origin:50% 90%; }
+      .opp-img{ width:100%; height:auto; display:block; transition:transform .12s ease, filter .12s ease; }
+      @keyframes bob{ from{ transform:translateY(0) rotate(-1.1deg);} to{ transform:translateY(-7px) rotate(1.1deg);} }
+      .opp.lean-left{ transform:translateX(-72%) rotate(-7deg); }
+      .opp.lean-right{ transform:translateX(-28%) rotate(7deg); }
+      .opp.glow .opp-img{ filter:drop-shadow(0 0 14px #ffe600) drop-shadow(0 0 30px rgba(255,220,0,.85)) brightness(1.1) saturate(1.15); }
+      .opp.stagger{ animation:wobble .5s ease-in-out infinite alternate; }
+      @keyframes wobble{ from{ transform:translateX(-56%) rotate(-4deg);} to{ transform:translateX(-44%) rotate(4deg);} }
+      .opp.hit{ animation:oppHit .3s ease; }
+      @keyframes oppHit{ 0%{ transform:translateX(-50%) scale(1);} 30%{ transform:translateX(-50%) translateY(-10px) scale(1.05) rotate(-3deg);} 100%{ transform:translateX(-50%);} }
+      .opp.counter-hit{ animation:oppCounter .45s ease; }
+      @keyframes oppCounter{ 0%{ transform:translateX(-50%);} 25%{ transform:translateX(-50%) translateY(-18px) scale(1.1) rotate(5deg);} 60%{ transform:translateX(-50%) translateY(2px) rotate(-4deg);} 100%{ transform:translateX(-50%);} }
+      .opp.hit .opp-img{ animation:redFlash .3s ease; }
+      .opp.counter-hit .opp-img{ animation:redFlash .45s ease; }
+      @keyframes redFlash{ 0%{ filter:brightness(1.3) sepia(.85) saturate(4.2) hue-rotate(-38deg); } 100%{ filter:none; } }
+      .opp.down{ transition:transform .5s ease, opacity .5s; transform:translateX(-50%) translateY(46%) rotate(72deg); opacity:.35; }
+      .opp-stars{ position:absolute; left:50%; top:-3%; width:78%; transform:translateX(-50%); opacity:0; pointer-events:none; z-index:2; }
+      .opp.stagger .opp-stars, .opp.show-stars .opp-stars{ opacity:1; animation:starSway .55s ease-in-out infinite alternate; }
+      @keyframes starSway{ from{ transform:translateX(-55%) rotate(-7deg);} to{ transform:translateX(-45%) rotate(7deg);} }
+      .opp.striking-l .opp-img{ transform:scale(1.16) translate(-3%,3%); }
+      .opp.striking-r .opp-img{ transform:scale(1.16) translate(3%,3%); }
+      .opp.guard .opp-img{ filter:brightness(1.3) saturate(.55); }
+
+      /* player (niinii) foreground */
+      .player{
+        position:absolute; left:50%; bottom:-16px; width:min(238px,58vw); z-index:20;
+        transform:translateX(-50%);
+        transition:transform .16s ease;
+        pointer-events:none;
+      }
+      .player img{
+        width:100%; height:auto; display:block;
+        filter:drop-shadow(0 4px 5px rgba(20,16,40,.35));
+        transition:transform .13s ease;
+      }
+      .player.dodge-left{ transform:translateX(-118%) rotate(-7deg); }
+      .player.dodge-right{ transform:translateX(18%) rotate(7deg); }
+      .player.punching img, .player.punching-l img{ transform:translateY(-13px) scale(1.07); }
+      .player.hurt{ animation:playerHurt .35s ease; }
+      @keyframes playerHurt{ 0%,100%{ transform:translateX(-50%);} 30%{ transform:translateX(-50%) translateY(10px) scale(.94);} 60%{ transform:translateX(-56%);} }
+
+      /* ---------- controls ---------- */
+      .controls{
+        margin-top:auto; padding:14px 2px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:10px; align-items:stretch;
+      }
+      .ctl-btn{
+        border:3.5px solid var(--ink); border-radius:20px; color:#fff; font-weight:800;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+        padding:.55rem .2rem .5rem; min-height:86px;
+        transition:transform .06s, box-shadow .06s;
+      }
+      .ctl-btn svg{ width:34px; height:34px; }
+      .ctl-btn .ctl-main{ font-size:1.12rem; line-height:1.1; }
+      .ctl-btn .ctl-sub{ font-size:.68rem; opacity:.85; font-weight:700; }
+      .ctl-dodge{ background:var(--blue); box-shadow:0 6px 0 var(--blue-dark), 0 8px 0 var(--ink); }
+      .ctl-punch{ background:var(--red); box-shadow:0 6px 0 var(--red-dark), 0 8px 0 var(--ink); }
+      .ctl-btn:active, .ctl-btn.pressed{ transform:translateY(5px); }
+      .ctl-dodge:active, .ctl-dodge.pressed{ box-shadow:0 1px 0 var(--blue-dark), 0 2px 0 var(--ink); }
+      .ctl-punch:active, .ctl-punch.pressed{ box-shadow:0 1px 0 var(--red-dark), 0 2px 0 var(--ink); }
+      .controls-hint{ text-align:center; color:#9aa3d6; font-size:.72rem; font-weight:700; padding-bottom:8px; }
+
+      /* ---------- result ---------- */
+      #screen-result{ align-items:center; text-align:center; padding:34px 20px 30px; }
+      .result-emoji-art{ width:min(250px,66vw); height:auto; }
+      img.result-emoji-art{ filter:drop-shadow(0 10px 0 rgba(0,0,0,.18)); }
+      .result-title{ font-size:2.3rem; font-weight:800; color:#fff; margin:.8rem 0 0; text-shadow:0 3px 0 var(--ink); line-height:1.2; }
+      .result-title.win{ color:var(--gold); }
+      .result-text{ color:#cfd6ff; font-weight:700; margin:.6rem 0 0; line-height:1.65; font-size:.98rem; }
+      .result-btns{ width:100%; max-width:400px; margin-top:24px; display:flex; flex-direction:column; gap:12px; }
+      .btn-main{
+        background:var(--red); color:#fff; font-size:1.25rem; font-weight:800;
+        border:3.5px solid var(--ink); border-radius:999px; padding:.8rem 1rem;
+        box-shadow:0 6px 0 var(--ink);
+      }
+      .btn-main:active{ transform:translateY(4px); box-shadow:0 2px 0 var(--ink); }
+      .btn-sub{
+        background:#fff; color:var(--ink); font-size:1.05rem; font-weight:800;
+        border:3.5px solid var(--ink); border-radius:999px; padding:.7rem 1rem;
+        box-shadow:0 5px 0 var(--ink);
+      }
+      .btn-sub:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
+      .btn-ghost{
+        background:transparent; color:#b9c1ee; font-size:.95rem; font-weight:800;
+        text-decoration:underline; text-underline-offset:4px; min-height:44px;
+      }
+      .trophy-row{ display:flex; gap:6px; justify-content:center; margin-top:14px; }
+      .trophy-row svg{ width:34px; height:34px; opacity:.25; filter:grayscale(1); }
+      .trophy-row svg.got{ opacity:1; filter:none; }
+
+      /* charge (5面: crouch before the glow) / pullback (6面: shoulder pull before the 3rd punch) */
+      .opp.charging{ transform:translateX(-50%) translateY(6%) scale(.94); }
+      .opp.pullback{ transform:translateX(-50%) translateY(3%) scale(.92) rotate(-3deg); }
+
+      @media (prefers-reduced-motion: reduce){
+        .opp-art, .opp.stagger, .opp-stars, .dir-hint.show{ animation:none !important; }
+        .pop-msg.show, .dmg-num.show{ animation-duration:.01s; }
+      }
+      @media (max-width:360px){
+        .bubble{ font-size:.84rem; }
+        .pop-msg{ font-size:1.6rem; }
+      }
+/* Six approved ink portraits. Changes here affect drawing and fit only. */
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
+#screen-title{padding:max(12px,env(safe-area-inset-top)) 14px 16px;justify-content:safe center}
+#screen-title .game-logo{width:min(81vw,370px,39dvh)}
+.title-hero{width:min(84vw,355px,44dvh);margin-top:12px}
+.title-sub{font-size:clamp(12px,3.6vw,16px);margin-top:5px}
+.btn-start{margin-top:17px;padding:11px 5px;font-size:1.24rem}
+.guide{max-width:400px;width:100%;margin-top:12px}
+.guide summary{color:#fff;padding:7px;cursor:pointer;font-weight:800}
+.guide .howto{margin:6px 0}
+.title-note{font-size:11px;line-height:1.45;margin:4px 0 0;text-wrap:balance;color:#ced6ee}
+@media(max-height:665px){.title-badge{font-size:11px;padding:3px 9px}#screen-title{padding:8px 12px}.title-hero{width:min(43dvh,76vw);margin-top:5px}.btn-start{margin-top:10px;padding:8px 5px}.guide{margin-top:8px}.guide summary{padding:4px;font-size:14px}.title-note{font-size:10.5px;line-height:1.32}h1.game-title-logo{margin-top:4px}.btn-mute-title{top:5px;right:5px}}
+#screen-game{flex:none;height:100dvh;min-height:515px;padding:max(8px,env(safe-area-inset-top)) 10px 0;gap:8px}
+.hud{padding:6px 9px 9px;flex:none}
+.hud-top{gap:7px}.hud-top .opp-name{font-size:clamp(15px,4.6vw,19px)}
+.hearts-row{margin:0;gap:4px}.hearts{gap:3px}.hearts svg{width:clamp(17px,5.15vw,25px);height:22px}
+.hp-row{margin-top:6px}.hp-num{min-width:2em}
+.stage-wrap{margin:auto 0;display:flex;flex-direction:column;flex:1;min-height:0;gap:7px;max-height:650px}
+.announce{position:relative;flex:none;border-radius:12px;height:clamp(63px,8.4dvh,74px);background:#151e40;color:white;display:grid;place-items:center;overflow:hidden}
+.announce:before{content:"光った拳と反対へよけよう！";font-size:14px;font-weight:700;color:#e7efff}
+.bubble{inset:0;max-width:none;display:grid;place-items:center;background:var(--paper);text-align:center;padding:3px 7px;line-height:1.34;font-size:clamp(13px,3.58vw,15px);box-shadow:none;transition:opacity .09s;border-radius:11px;color:var(--ink);border:0;transform:none}
+.bubble.show{transform:none}.bubble::after{display:none}.bubble .big{font-size:1.075em}
+.stage{min-height:0;height:auto;flex:1;container-type:size;isolation:isolate;border-radius:16px}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d244040,transparent 24%,transparent 76%,#15255360);z-index:1;pointer-events:none}
+.crowd{opacity:.59}.ropes{opacity:.76}
+.opp{pointer-events:none;width:min(var(--w),var(--h));aspect-ratio:1;bottom:var(--b);transition:transform .11s ease-out,opacity .45s;transform-origin:50% 85%}
+.opp-art{position:absolute;inset:0;animation:ink-ready 1.2s ease-in-out infinite alternate}
+@keyframes ink-ready{from{transform:translateY(.45%) rotate(-.65deg)}to{transform:translateY(-1.1%) rotate(.65deg)}}
+.opp-img{height:100%;filter:drop-shadow(0 3px 1px #19233f52)}
+.opp.lean-left{transform:translateX(-52%) rotate(-1.7deg)}
+.opp.lean-right{transform:translateX(-48%) rotate(1.7deg)}
+.opp.stagger{animation:ink-wobble .43s ease-in-out infinite alternate}
+@keyframes ink-wobble{from{transform:translateX(-53%) rotate(-2.7deg)}to{transform:translateX(-47%) rotate(2.7deg)}}
+.opp.stagger .opp-art{animation:dip .45s ease-in-out infinite alternate}
+@keyframes dip{from{transform:translateY(2%)}to{transform:translateY(5%)}}
+.opp .opp-stars{top:-13%;left:var(--star);width:70%;z-index:6;filter:drop-shadow(0 2px 1px #1d244045)}
+.opp.stagger .opp-stars,.opp.show-stars .opp-stars{animation:ink-stars .5s ease-in-out infinite alternate}
+@keyframes ink-stars{from{transform:translateX(-53%) rotate(-3deg)}to{transform:translateX(-47%) rotate(3deg)}}
+.opp .fist{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:transform .105s ease-out,opacity 0s .105s;pointer-events:none}
+.opp .flare{position:absolute;display:none;transform:translate(-50%,-50%);clip-path:polygon(50% 0%,57% 19%,73% 4%,72% 26%,94% 17%,82% 41%,100% 48%,85% 57%,97% 80%,75% 73%,74% 99%,57% 80%,43% 100%,34% 81%,9% 89%,20% 65%,0% 55%,15% 45%,0% 22%,27% 31%,26% 4%,44% 20%);background:radial-gradient(#fff 36%,#fff891 46%,#ffcb16 61%,#ffa312)}
+.opp.glow.lean-left .flare-l,.opp.glow.lean-right .flare-r{display:block}
+.opp.glow.lean-left .fist-l,.opp.glow.lean-right .fist-r{opacity:1;transition-delay:0s;filter:brightness(1.4) saturate(1.08) drop-shadow(0 0 2px white) drop-shadow(0 0 4px #ffd600);animation:spark .24s infinite alternate}
+@keyframes spark{from{transform:scale(1.065)}to{transform:scale(1.13)}}
+.opp.striking-l .fist-l,.opp.striking-r .fist-r{opacity:1;transform:translate(var(--tx),var(--ty)) scale(var(--p));transition:transform .087s cubic-bezier(.2,.7,.41,1);filter:drop-shadow(0 4px 4px #0c112d7a)}
+.opp.guard:not(.glow):not(.striking-l):not(.striking-r) .fist{opacity:1;transform:scale(1.1);transition-delay:0s}
+.opp.striking-l .opp-img,.opp.striking-r .opp-img{transform:none}
+.opp.glow .opp-img{filter:drop-shadow(0 3px 2px #11243c42)}
+.opp.charging{transform:translateX(-50%) translateY(7%) scale(.93)}
+.opp.pullback{transform:translateX(-49%) translateY(3%) rotate(-4deg) scale(.91)}
+.opp.down{transition:transform .5s ease,opacity .5s}
+.opp.glow~.pop-msg,.opp.striking-l~.pop-msg,.opp.striking-r~.pop-msg{visibility:hidden}
+.dir-hint{top:8%;width:13%;height:auto}
+.pop-msg{top:85%;font-size:clamp(20px,6.1vw,29px);-webkit-text-stroke:.7px var(--ink);text-shadow:0 2px 0 #091327,0 0 4px #091327}
+.dmg-num{left:auto!important;right:5%;top:20%!important;font-size:1.32rem;-webkit-text-stroke:.55px var(--ink)}
+.player{width:min(53cqw,41cqh);bottom:-4%;transform-origin:50% 85%;aspect-ratio:1.5}
+.player.dodge-left{transform:translateX(-94%) rotate(-14deg)}
+.player.dodge-right{transform:translateX(-6%) rotate(14deg)}
+.player .arm{position:absolute;inset:0;transition:transform .115s ease-out;filter:none}
+.player .arm-l{clip-path:polygon(0 31%,31.8% 31%,31.6% 62%,24% 65%,21% 84%,26% 97%,20% 100%,0 100%);transform-origin:16% 92%}
+.player .arm-r{clip-path:polygon(100% 31%,68.2% 31%,68.4% 62%,76% 65%,79% 84%,74% 97%,80% 100%,100% 100%);transform-origin:84% 92%}
+.player .shoulder-l{clip-path:polygon(36% 62%,35% 78%,32% 89%,23% 100%,11% 100%,19% 85%,21.3% 83%,28% 64%);transform-origin:34% 77%}
+.player .shoulder-r{clip-path:polygon(64% 62%,65% 78%,68% 89%,77% 100%,89% 100%,81% 85%,78.7% 83%,72% 64%);transform-origin:66% 77%}
+.player .back{position:absolute;inset:0;clip-path:polygon(20% 0,80% 0,68% 37%,68.5% 61%,64% 65%,65.5% 79%,68% 90%,76% 100%,24% 100%,32% 90%,34.5% 79%,36% 65%,31.5% 61%,32% 37%)}
+.player.punching img,.player.punching-l img{transform:none}
+.player.punching .shoulder-r{transform:rotate(-94deg) scale(1.20)}
+.player.punching-l .shoulder-l{transform:rotate(94deg) scale(1.20)}
+.player.punching .arm-r{transform:translate(-7%,-41%) rotate(-11deg) scale(1.55);transition-duration:.085s}
+.player.punching-l .arm-l{transform:translate(7%,-41%) rotate(11deg) scale(1.55);transition-duration:.085s}
+.controls{flex:none;margin:0;gap:7px;padding:6px 0 9px}
+.controls-hint{padding:0 0 9px;color:#d5dbfc}
+.ctl-btn{min-height:72px;padding:7px 3px;border-radius:16px}
+#screen-result{justify-content:safe center;padding:16px}
+.trophy-row{margin-top:9px}
+.result-btns{margin-top:18px}
+@media(max-width:365px){.hearts-label{display:none}.hud-top{gap:5px}.match-label{padding:.22rem .42rem}.stage{border-radius:13px}.bubble{font-size:12.5px}.controls-hint{font-size:10px}}
+@media(max-height:710px){
+#screen-game{gap:6px;padding:5px 9px 0}.hud{padding:3px 7px 6px}.hp-row{margin-top:3px}.controls-hint,.ctl-sub{display:none}.stage-wrap{gap:5px}.ctl-btn{min-height:63px;padding:5px 0}.ctl-btn svg{height:27px}.controls{padding:5px 0 16px}
+#screen-result{padding:10px 16px}.result-emoji-art{width:min(52vw,31dvh)}.result-title{font-size:1.8rem;margin:6px 0 0}.result-text{margin-top:4px;font-size:.9rem;line-height:1.4}.trophy-row svg{width:27px;height:27px}.result-btns{margin-top:10px;gap:10px}.btn-main,.btn-sub{min-height:45px;padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){.opp.stagger .opp-art,.opp.show-stars .opp-stars,.opp.glow .fist-l,.opp.glow .fist-r{animation:none!important}}
+#call{text-wrap:balance}
+.opp .flare-l{mask-image:linear-gradient(45deg,#000 53%,transparent 68%)}
+.opp .flare-r{mask-image:linear-gradient(-45deg,#000 53%,transparent 68%)}
+.opp[data-fighter="3"] .flare-l,.opp[data-fighter="2"] .flare-r,.opp[data-fighter="5"] .flare-r{mask-image:none}
+.opp[data-fighter="6"] .flare-l{mask-image:linear-gradient(48deg,#000 46%,transparent 59%)}
+
+
+</style>
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- ================= TITLE ================= -->
+      <section class="screen active" id="screen-title" aria-label="タイトル画面">
+        <button class="btn-mute btn-mute-title js-mute" type="button" aria-label="音を消す">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1d2440"/>
+            <path d="M16 9q2.5 3 0 6M18.5 6.5q4 5.5 0 11" stroke="#1d2440" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#9aa0b8"/>
+            <path d="M16 9l6 6M22 9l-6 6" stroke="#e63946" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <h1 class="game-title-logo"><img class="game-logo" src="assets/niini-logo.svg" alt="にいにのボクシング" /></h1>
+        <p class="title-sub">よけて、うつ！ タイミング勝負の6人抜き</p>
+
+        <!-- Niinii hero illustration -->
+        <img class="title-hero" src="assets/niini-title.webp" alt="赤いグローブでパンチを繰り出すにいに" />
+
+<button class="btn-start" id="btn-start" type="button">試合スタート</button>
+<details class="guide"><summary>あそびかた</summary><div class="howto">
+
+          <ol>
+            <li><span>あいてが <span class="hl-gold">黄色く光ったら</span> 合図。グローブのある側と<span class="hl">反対</span>へ よけよう。</span></li>
+            <li><span>よけると あいてが ふらつく。<span class="hl">星が出ている間に パンチ</span>で カウンター大ダメージ！</span></li>
+            <li><span>ふだんのパンチは 小ダメージ。あいてに ガードされることもあるよ。</span></li>
+            <li><span>パンチを受けると ハートが 1つ減る。<span class="hl">3つ無くなると まけ</span>。</span></li>
+          </ol>
+</div></details>
+
+        <p class="title-note">ボタンでも キーボード（← → キーと スペース）でも あそべます。<br />音が出ます。右上のボタンで 消せます。</p>
+      </section>
+
+      <!-- ================= GAME ================= -->
+      <section class="screen" id="screen-game" aria-label="試合画面">
+        <div class="hud">
+          <div class="hud-top">
+            <span class="match-label" id="match-label">1人目</span>
+            <span class="opp-name" id="opp-name">まるお</span>
+          <div class="hearts-row">
+            <span class="hearts-label">にいに</span>
+            <div class="hearts" id="hearts" aria-label="にいにのハート"></div>
+          </div>
+            <button class="btn-mute js-mute" type="button" aria-label="音を消す">
+              <svg class="icon-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1d2440"/>
+                <path d="M16 9q2.5 3 0 6M18.5 6.5q4 5.5 0 11" stroke="#1d2440" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-off" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#9aa0b8"/>
+                <path d="M16 9l6 6M22 9l-6 6" stroke="#e63946" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="hp-row">
+            <span class="hp-label">あいて HP</span>
+            <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
+            <span class="hp-num" id="hp-num">60</span>
+          </div>
+
+        </div>
+
+        <div class="stage-wrap">
+<div class="announce"><div class="bubble" id="bubble" role="status"><div id="call"></div></div></div>
+          <div class="stage" id="stage">
+            <div class="crowd" id="crowd" aria-hidden="true"></div>
+            <div class="ropes" aria-hidden="true">
+              <div class="post pl"></div><div class="post pr"></div>
+              <div class="rope r1"></div><div class="rope r2"></div><div class="rope r3"></div>
+            </div>
+            <div class="mat-line" aria-hidden="true"></div>
+
+            <svg class="dir-hint left" id="hint-left" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#ffc93c" stroke="#1d2440" stroke-width="4"/>
+              <path d="M42 18 L24 32 L42 46" fill="none" stroke="#1d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="dir-hint right" id="hint-right" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#ffc93c" stroke="#1d2440" stroke-width="4"/>
+              <path d="M22 18 L40 32 L22 46" fill="none" stroke="#1d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Opponent -->
+            <div class="opp" id="opp">
+              <div class="opp-art">
+<img class="opp-img" id="opp-img" alt="対戦相手" draggable="false" />
+<i aria-hidden="true" class="flare flare-l"></i><i aria-hidden="true" class="flare flare-r"></i><canvas aria-hidden="true" class="fist fist-l" width="720" height="720"></canvas><canvas aria-hidden="true" class="fist fist-r" width="720" height="720"></canvas>
+                <svg class="opp-stars" viewBox="0 0 300 90" aria-hidden="true">
+                  <path d="M150 8 l6.2 13.1 14.4 2.1 -10.4 10.2 2.4 14.3 -12.6 -6.7 -12.6 6.7 2.4 -14.3 -10.4 -10.2 14.4 -2.1z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M62 30 l4.6 9.8 10.8 1.6 -7.8 7.6 1.8 10.7 -9.4 -5 -9.4 5 1.8 -10.7 -7.8 -7.6 10.8 -1.6z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M238 30 l4.6 9.8 10.8 1.6 -7.8 7.6 1.8 10.7 -9.4 -5 -9.4 5 1.8 -10.7 -7.8 -7.6 10.8 -1.6z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
+</div>
+
+            </div>
+
+            <!-- Player foreground: niinii from behind -->
+            <div class="player" id="player" aria-hidden="true">
+              <img class="back" src="assets/niini-rear.webp" alt="" draggable="false" />
+            </div>
+
+            <div class="pop-msg" id="pop-msg"></div>
+            <div class="dmg-num" id="dmg-num"></div>
+            <div class="flash-red" id="flash-red"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="ctl-btn ctl-dodge" id="btn-dodge-left" type="button" aria-label="左へよける">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M26 8 L12 20 L26 32" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="ctl-main">左よけ</span>
+            <span class="ctl-sub">← キー</span>
+          </button>
+          <button class="ctl-btn ctl-punch" id="btn-punch" type="button" aria-label="パンチ">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M13 22 v-6 a4 4 0 0 1 8 0 v-3 a4 4 0 0 1 8 0 v9 q0 10 -9 10 q-8 0 -11 -7 l-2 -6 q-1 -4 2 -5 q3 -1 4 3z" fill="#fff" stroke="#b91f2e" stroke-width="2"/>
+            </svg>
+            <span class="ctl-main">パンチ</span>
+            <span class="ctl-sub">スペース キー</span>
+          </button>
+          <button class="ctl-btn ctl-dodge" id="btn-dodge-right" type="button" aria-label="右へよける">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M14 8 L28 20 L14 32" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="ctl-main">右よけ</span>
+            <span class="ctl-sub">→ キー</span>
+          </button>
+        </div>
+        <div class="controls-hint">あいての グローブと 反対の むきへ よけると カウンターの チャンス！</div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result" aria-label="結果画面">
+        <div id="result-art"></div>
+        <h2 class="result-title" id="result-title">しょうり！</h2>
+        <p class="result-text" id="result-text"></p>
+        <div class="trophy-row" id="trophy-row" aria-hidden="true"></div>
+        <div class="result-btns">
+          <button class="btn-main" id="btn-result-main" type="button">次の相手へ</button>
+          <button class="btn-sub" id="btn-result-retry" type="button">もう一度 たたかう</button>
+          <button class="btn-ghost" id="btn-result-title" type="button">タイトルへ もどる</button>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ================= Audio ================= */
+      var actx = null, masterGain = null, muted = false, bgmTimer = null, bgmStep = 0;
+      function ensureAudio(){
+        if (actx) { if (actx.state === "suspended") actx.resume(); return; }
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          actx = new AC();
+          masterGain = actx.createGain();
+          masterGain.gain.value = muted ? 0 : 0.9;
+          masterGain.connect(actx.destination);
+        } catch(e){ actx = null; }
+      }
+      function tone(freq, t0, dur, type, vol, slideTo){
+        if (!actx || muted) return;
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type || "square";
+        o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(masterGain);
+        o.start(t0); o.stop(t0 + dur + 0.05);
+      }
+      function noiseBurst(t0, dur, vol, freqFrom, freqTo){
+        if (!actx || muted) return;
+        var len = Math.max(1, Math.floor(actx.sampleRate * dur));
+        var buf = actx.createBuffer(1, len, actx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var src = actx.createBufferSource(); src.buffer = buf;
+        var f = actx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 0.9;
+        f.frequency.setValueAtTime(freqFrom, t0);
+        f.frequency.exponentialRampToValueAtTime(Math.max(60, freqTo), t0 + dur);
+        var g = actx.createGain(); g.gain.value = vol;
+        src.connect(f); f.connect(g); g.connect(masterGain);
+        src.start(t0);
+      }
+      function sfx(name){
+        ensureAudio();
+        if (!actx || muted) return;
+        var t = actx.currentTime;
+        if (name === "punch") { noiseBurst(t, 0.1, 0.5, 900, 200); tone(150, t, 0.12, "sine", 0.35, 60); }
+        else if (name === "counter") { noiseBurst(t, 0.16, 0.7, 1400, 150); tone(200, t, 0.22, "sine", 0.5, 50); tone(880, t + 0.02, 0.1, "square", 0.1); tone(1320, t + 0.07, 0.12, "square", 0.1); }
+        else if (name === "guard") { tone(320, t, 0.07, "square", 0.14, 240); noiseBurst(t, 0.05, 0.18, 2000, 1200); }
+        else if (name === "dodge") { noiseBurst(t, 0.22, 0.32, 500, 2400); }
+        else if (name === "hit") { noiseBurst(t, 0.2, 0.6, 700, 120); tone(220, t, 0.3, "sawtooth", 0.3, 55); }
+        else if (name === "glow") { tone(660, t, 0.09, "sine", 0.12); tone(990, t + 0.07, 0.12, "sine", 0.12); }
+        else if (name === "feint") { tone(520, t, 0.08, "square", 0.1, 700); }
+        else if (name === "win") {
+          var notes = [523, 659, 784, 1047, 784, 1047];
+          for (var i = 0; i < notes.length; i++) tone(notes[i], t + i * 0.13, 0.22, "square", 0.13);
+          tone(1319, t + 0.8, 0.4, "square", 0.13);
+        }
+        else if (name === "lose") {
+          var ln = [392, 370, 349, 311];
+          for (var j = 0; j < ln.length; j++) tone(ln[j], t + j * 0.2, 0.26, "triangle", 0.2);
+        }
+        else if (name === "bell") { tone(1568, t, 0.5, "sine", 0.16); tone(1568, t + 0.55, 0.7, "sine", 0.16); }
+      }
+      /* Bright simple BGM loop: melody + bass, scheduled with setInterval */
+      var MELODY = [523,587,659,784, 659,587,523,587, 659,784,880,784, 659,587,523,0,
+                    523,587,659,784, 880,784,659,587, 523,659,587,494, 523,0,523,0];
+      var BASS = [131,0,196,0, 131,0,196,0, 175,0,220,0, 196,0,147,0,
+                  131,0,196,0, 175,0,220,0, 131,0,147,0, 131,0,0,0];
+      function bgmTick(){
+        if (!actx || muted) return;
+        var t = actx.currentTime + 0.03;
+        var i = bgmStep % 32;
+        if (MELODY[i]) tone(MELODY[i], t, 0.16, "triangle", 0.075);
+        if (BASS[i]) tone(BASS[i], t, 0.2, "sine", 0.11);
+        bgmStep++;
+      }
+      function startBgm(){
+        ensureAudio();
+        if (!actx || bgmTimer) return;
+        bgmTimer = setInterval(bgmTick, 215);
+      }
+      function tryAutoplayBgm(){
+        ensureAudio();
+        if (actx && actx.state === "running") startBgm();
+      }
+      document.addEventListener("pointerdown", function(){ ensureAudio(); startBgm(); }, { passive:true });
+      document.addEventListener("keydown", function(){ ensureAudio(); startBgm(); });
+      window.addEventListener("load", tryAutoplayBgm);
+
+      /* ================= Data ================= */
+      var OPPONENTS = [
+        { name:"まるお", title:"笑顔の同級生", img:"assets/enemy-maruo-ink.webp",
+          pattern:"single",
+          maxHp:60, telegraph:1150, idleMin:1300, idleMax:2100, stagger:2500,
+          counter:20, normal:6, feintChance:0,
+          intro:"まるおは ゆっくり うってくるよ。光ったら よけてみよう！" },
+        { name:"キレオ", title:"フェイントの名手", img:"assets/enemy-kireo-ink.webp",
+          pattern:"single",
+          maxHp:80, telegraph:820, idleMin:950, idleMax:1600, stagger:2100,
+          counter:20, normal:6, feintChance:0.38,
+          intro:"キレオは 光っても すぐ うたないことがある。フェイントに 気をつけて！" },
+        { name:"ゴリキング", title:"頼れるチーム主将", img:"assets/enemy-goriking-ink.webp",
+          pattern:"single",
+          maxHp:100, telegraph:580, idleMin:700, idleMax:1250, stagger:1800,
+          counter:25, normal:5, feintChance:0.3,
+          intro:"ゴリキングは とっても 速い！光った しゅんかんに よけよう！" },
+
+
+        { name:"レン", title:"ワンツー", img:"assets/enemy-ren-ink.webp",
+          pattern:"onetwo",
+          maxHp:90, telegraph:900, idleMin:1100, idleMax:1800, stagger:2300,
+          counter:20, normal:6, feintChance:0,
+          intro:"レンは 2回 つづけて うってくる。1発目を よけたら 反対の拳が 光るよ。2かい よけよう！" },
+        { name:"シズマ", title:"タメ打ち", img:"assets/enemy-shizuma-ink.webp",
+          pattern:"charge", chargeTime:1150,
+          maxHp:90, telegraph:950, idleMin:1200, idleMax:1900, stagger:2200,
+          counter:20, normal:6, feintChance:0,
+          intro:"シズマは 腰を 落として タメてから うつ。沈んでいる時は まだ光らない。光ったら よけよう！" },
+        { name:"ハヤテ", title:"連打の主将", img:"assets/enemy-hayate-ink.webp",
+          pattern:"combo", thirdChance:0.45,
+          maxHp:110, telegraph:700, idleMin:850, idleMax:1400, stagger:2000,
+          counter:25, normal:5, feintChance:0,
+          intro:"ハヤテは ワンツーの後、肩を ひいたら 3発目が くる。星が出たら パンチ、光ったら よけよう！" }
+      ];
+
+      /* ================= DOM ================= */
+      function $(id){ return document.getElementById(id); }
+      var screenTitle = $("screen-title"), screenGame = $("screen-game"), screenResult = $("screen-result");
+      var stageEl = $("stage"), oppEl = $("opp"), oppImg = $("opp-img"), playerEl = $("player");
+      var bubbleEl = $("bubble"), popEl = $("pop-msg"), dmgEl = $("dmg-num"), flashEl = $("flash-red");
+      var hpFill = $("hp-fill"), hpNum = $("hp-num"), heartsEl = $("hearts");
+      var hintL = $("hint-left"), hintR = $("hint-right");
+
+      /* crowd dots */
+      (function(){
+        var crowd = $("crowd"), colors = ["#e63946","#2f7fe0","#ffc93c","#57b368","#ff8fab","#f4f1e6","#7a4fd0"];
+        for (var i = 0; i < 26; i++){
+          var d = document.createElement("i");
+          d.style.left = (Math.random() * 97) + "%";
+          d.style.top = (8 + Math.random() * 68) + "%";
+          d.style.background = colors[i % colors.length];
+          d.style.transform = "scale(" + (0.7 + Math.random() * 0.6) + ")";
+          crowd.appendChild(d);
+        }
+      })();
+
+      var HEART_FULL = '<svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 26 C6 19 2 14 2 8.5 C2 4.4 5.2 2 8.6 2 C11.4 2 13.8 3.6 15 6 C16.2 3.6 18.6 2 21.4 2 C24.8 2 28 4.4 28 8.5 C28 14 24 19 15 26z" fill="#e63946" stroke="#1d2440" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+      var TROPHY = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5 h18 v9 q0 8 -9 8 q-9 0 -9 -8z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 8 H5 q0 9 8 10 M29 8 h6 q0 9 -8 10" fill="none" stroke="#1d2440" stroke-width="2.6"/><path d="M20 22 v5 M13 33 h14 M17 27 h6 l1 6 h-8z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+
+      function renderHearts(){
+        heartsEl.innerHTML = "";
+        for (var i = 0; i < 3; i++){
+          var s = document.createElement("span");
+          s.innerHTML = HEART_FULL;
+          var svg = s.firstChild;
+          if (i >= G.hearts) svg.setAttribute("class", "lost");
+          heartsEl.appendChild(svg);
+        }
+      }
+      function renderHp(){
+        var o = OPPONENTS[G.match];
+        var pct = Math.max(0, Math.round(G.oppHp / o.maxHp * 100));
+        hpFill.style.width = pct + "%";
+        hpFill.className = "hp-fill" + (pct <= 30 ? " low" : (pct <= 60 ? " mid" : ""));
+        hpNum.textContent = Math.max(0, G.oppHp);
+      }
+
+      /* ================= Game state ================= */
+      var G = {
+        screen:"title", match:0, oppHp:60, hearts:3,
+        state:"idle", /* idle | telegraph | strike | stagger | over */
+        attackSide:null,       /* 'left' | 'right' : side the opponent's glove comes from */
+        dodgeDirNeeded:null,   /* opposite of attackSide */
+        dodgedOk:false, dodgedWrong:false,
+        feintPending:false,
+        timers:[], punchCooldownUntil:0, punchSideFlip:false,
+        tutorialStage:0, busy:false,
+        seq:null,          /* active multi-punch sequence (stages 4 & 6): { total, index, thirdArmed, forcedSide } */
+        saidTwo:false, saidCharge:false, saidThird:false
+      };
+      // Pause the match clock while the page is away. No extra control or restart.
+      var pausedAt = document.hidden ? performance.now() : null;
+      var starTimer = null, dodgeTimer = null;
+      function cancelLater(task){
+        var i = G.timers.indexOf(task);
+        if (i < 0) return;
+        clearTimeout(task.id);
+        G.timers.splice(i, 1);
+      }
+      function arm(task){
+        task.due = performance.now() + task.left;
+        task.id = setTimeout(function(){
+          if (document.hidden) { pauseMatch(); return; }
+          if (pausedAt !== null || G.timers.indexOf(task) < 0) return;
+          cancelLater(task);
+          task.fn();
+        }, task.left);
+      }
+      function later(fn, ms){
+        var task = {fn:fn, left:ms};
+        G.timers.push(task);
+        if (pausedAt === null) arm(task);
+        return task;
+      }
+      function clearTimers(){
+        G.timers.forEach(function(task){ clearTimeout(task.id); });
+        G.timers = [];
+        starTimer = dodgeTimer = bubbleTimer = null;
+      }
+      function pauseMatch(){
+        if (pausedAt !== null) return;
+        pausedAt = performance.now();
+        G.timers.forEach(function(task){
+          clearTimeout(task.id);
+          task.left = Math.max(0, task.due - pausedAt);
+        });
+      }
+      function syncMatch(){
+        if (document.hidden) { pauseMatch(); return; }
+        if (pausedAt === null) return;
+        if (G.punchCooldownUntil > pausedAt) G.punchCooldownUntil += performance.now() - pausedAt;
+        pausedAt = null;
+        G.timers.forEach(arm);
+      }
+      document.addEventListener("visibilitychange", syncMatch);
+      window.addEventListener("pagehide", pauseMatch);
+      window.addEventListener("pageshow", syncMatch);
+      function showScreen(name){
+        G.screen = name;
+        screenTitle.classList.toggle("active", name === "title");
+        screenGame.classList.toggle("active", name === "game");
+        screenResult.classList.toggle("active", name === "result");
+        window.scrollTo(0, 0);
+      }
+      var bubbleTimer = null;
+      function showBubble(html, ms){
+        $("call").innerHTML = html;
+        bubbleEl.classList.add("show");
+        cancelLater(bubbleTimer);
+        bubbleTimer = ms ? later(hideBubble, ms) : null;
+      }
+      function hideBubble(){ bubbleEl.classList.remove("show"); }
+      function showPop(text, cls){
+        popEl.textContent = text;
+        popEl.className = "pop-msg " + (cls || "");
+        void popEl.offsetWidth;
+        popEl.classList.add("show");
+      }
+      function showDmg(text, xPct){
+        dmgEl.textContent = text;
+        dmgEl.style.left = (xPct || 55) + "%";
+        dmgEl.style.top = "26%";
+        dmgEl.className = "dmg-num";
+        void dmgEl.offsetWidth;
+        dmgEl.classList.add("show");
+      }
+      function showHints(dir){
+        hintL.classList.toggle("show", dir === "left");
+        hintR.classList.toggle("show", dir === "right");
+      }
+      function hideHints(){ hintL.classList.remove("show"); hintR.classList.remove("show"); }
+
+      /* ================= Opponent setup ================= */
+      var layouts = [{"key":"maruo","w":93,"h":72,"b":15,"star":51,"fists":[[374,692,1.49,2.2,3,"M206 720 C176 494 375 415 486 562 C595 634 548 747 482 770 Q475 849 422 866 L395 998 C365 1069 187 998 217 917 L236 849 Q205 820 230 781Z"],[785,807,1.46,-2.6,1,"M596 827 C589 693 771 535 894 667 Q956 732 932 846 L949 880 Q1022 953 977 1021 Q891 1136 800 1070 L766 995 Q681 978 662 905 Q592 900 596 827Z"]]},{"key":"kireo","w":91,"h":69,"b":19,"star":43,"fists":[[241,540,1.48,2.7,3,"M103 570 C81 412 243 290 341 416 C433 522 386 637 316 627 Q308 683 289 693 L274 789 C259 854 88 835 112 756 L129 665Z"],[930,1120,1.36,-1.5,-2.5,"M720 1254 Q682 1146 815 1040 L805 983 C837 868 996 844 1036 947 L1055 1005 Q1192 1089 1130 1254Z"]]},{"key":"goriking","w":91,"h":72,"b":15,"star":65,"fists":[[357,395,1.53,2.7,3.5,"M95 463 Q104 317 222 311 L265 282 C403 196 496 252 499 341 C513 549 317 580 276 503 L190 527 Q101 529 95 463Z"],[975,740,1.42,-3,2,"M814 760 C833 617 1030 505 1114 620 Q1168 725 1133 850 L1157 988 Q1124 1082 959 1060 L925 931 Q893 912 893 864 Q816 863 814 760Z"]]},{"key":"ren","w":90,"h":73,"b":14,"star":62,"fists":[[253,774,1.29,4.6,1.6,"M3 789 C9 590 268 423 412 519 Q438 535 467 572 C578 607 611 826 456 893 Q378 1048 202 1033 Q26 1027 3 789Z"],[1023,759,1.44,-3,2.2,"M881 749 C881 640 1086 475 1144 675 Q1170 754 1129 862 L1155 961 Q1151 1034 991 1026 L957 882 Q934 862 929 821 Q878 809 881 749Z"]]},{"key":"shizuma","w":91,"h":69,"b":19,"star":36,"fists":[[247,826,1.47,3,1.1,"M100 835 Q129 647 220 631 Q289 662 369 710 C473 777 435 908 349 928 Q349 966 306 1002 L313 1043 Q258 1178 121 1045 L124 960 Q90 905 100 835Z"],[765,1092,1.34,1.3,-3,"M675 1254 C597 1210 552 1109 612 1011 Q625 842 910 985 L969 962 Q1103 939 1080 1120 Q1081 1189 1013 1193 L908 1223 L829 1254Z"]]},{"key":"hayate","w":91,"h":72,"b":15,"star":39,"fists":[[202,688,1.41,3.6,2.2,"M50 693 Q57 579 177 515 Q219 505 259 558 L348 658 Q370 766 298 768 L307 930 Q271 1017 147 955 L125 842 Q48 755 50 693Z"],[887,826,1.33,-2.6,0,"M665 875 C681 603 939 514 1081 730 L1160 849 C1253 1080 1065 1180 933 1062 L885 1047 C758 1109 633 967 665 875Z"]]}];
+      var sprites = OPPONENTS.map(function(o) {
+        var img = new Image(); img.src = o.img; return img;
+      });
+      var back = playerEl.querySelector(".back");
+      ["shoulder-l","shoulder-r","arm-l","arm-r"].forEach(function(cls) {
+        var bit = back.cloneNode(false); bit.className="arm "+cls;
+        playerEl.insertBefore(bit,cls.indexOf("shoulder")===0 ? back : null);
+      });
+      function applyOpponentLook(){
+        var idx=G.match, o=OPPONENTS[idx], m=layouts[idx], img=sprites[idx];
+        oppEl.dataset.fighter=String(idx+1);
+        oppEl.style.setProperty("--w",m.w+"cqw");oppEl.style.setProperty("--h",m.h+"cqh");
+        oppEl.style.setProperty("--b",m.b+"%");oppEl.style.setProperty("--star",m.star+"%");
+        popEl.className="pop-msg";dmgEl.className="dmg-num";
+        oppImg.src = img.src;
+        function paint(){
+          if(idx!==G.match)return;
+          ["l","r"].forEach(function(side,k){
+            var f=m.fists[k],cv=oppEl.querySelector(".fist-"+side),ray=oppEl.querySelector(".flare-"+side);
+            var pct=function(v){return (v/12.54)+"%"};
+            var ctx=cv.getContext("2d");
+            ctx.clearRect(0,0,720,720);ctx.save();ctx.scale(720/1254,720/1254);
+            ctx.clip(new Path2D(f[5]));ctx.drawImage(img,0,0,1254,1254);ctx.restore();
+            cv.style.transformOrigin=pct(f[0])+" "+pct(f[1]);
+            cv.style.setProperty("--p",f[2]);cv.style.setProperty("--tx",f[3]+"%");cv.style.setProperty("--ty",f[4]+"%");
+            ray.style.left=pct(f[0]);ray.style.top=pct(f[1]);
+            ray.style.width=ray.style.height=(f[2]<1.4 ? 54:46)+"%";
+          });
+        }
+        if(img.complete&&img.naturalWidth)paint();else img.addEventListener("load",paint,{once:true});
+
+
+        oppImg.alt = "対戦相手 " + o.name + "（" + o.title + "）";
+        setDizzy(false);
+        $("match-label").textContent = (G.match + 1) + "人目";
+        $("opp-name").textContent = o.name;
+      }
+      function setDizzy(on){
+        oppEl.classList.toggle("show-stars", !!on);
+      }
+
+      /* preload the victory pose so the result screen never pops in late */
+      var preWin = new Image();
+      preWin.src = "assets/niini-win.webp";
+      function resetOppPose(){
+        oppEl.className = "opp";
+        setDizzy(false);
+        hideHints();
+      }
+
+      /* ================= Match flow ================= */
+      function startMatch(idx){
+        clearTimers();
+        G.match = idx;
+        var o = OPPONENTS[idx];
+        G.oppHp = o.maxHp;
+        G.hearts = 3;
+        G.state = "idle";
+        G.busy = false;
+        G.tutorialStage = 0;
+        G.feintPending = false;
+        G.seq = null;
+        G.saidTwo = false; G.saidCharge = false; G.saidThird = false;
+        applyOpponentLook();
+        resetOppPose();
+        playerEl.className = "player";
+        renderHp(); renderHearts();
+        showScreen("game");
+        sfx("bell");
+        showBubble(o.intro, 3400);
+        later(scheduleAttack, idx === 0 ? 2600 : 1700);
+      }
+      function scheduleAttack(){
+        if (G.screen !== "game" || G.state === "over") return;
+        var o = OPPONENTS[G.match];
+        var wait = o.idleMin + Math.random() * (o.idleMax - o.idleMin);
+        if (G.match === 0 && G.tutorialStage === 0) {
+          showBubble("あいてが <span class='big'>ひかったら</span> よけよう！", wait + 600);
+        }
+        if (o.pattern === "onetwo" && !G.saidTwo) {
+          G.saidTwo = true;
+          showBubble("<span class='big'>2かい よけよう！</span>", wait + 600);
+        }
+        later(function(){
+          if (G.screen !== "game" || G.state === "over") return;
+          if (o.pattern === "onetwo") startPunchSequence(2, false);
+          else if (o.pattern === "combo") startPunchSequence(2, Math.random() < (o.thirdChance || 0.45));
+          else if (o.pattern === "charge") startCharge();
+          else startTelegraph();
+        }, wait);
+      }
+
+      /* ============ multi-punch sequence engine (stages 4 & 6) ============
+         Every punch gets its own telegraph and its own dodge judgement.
+         Dodge flags are reset per punch, and a hit ends the whole sequence,
+         so one sequence can never cost more than one heart. */
+      function startPunchSequence(total, thirdArmed){
+        G.seq = { total:total, index:0, thirdArmed:!!thirdArmed, forcedSide:null };
+        startSeqTelegraph();
+      }
+      function startSeqTelegraph(){
+        if (G.screen !== "game" || G.state === "over" || !G.seq) return;
+        var o = OPPONENTS[G.match];
+        G.state = "telegraph";
+        G.dodgedOk = false; G.dodgedWrong = false;
+        if (G.seq.forcedSide) {
+          G.attackSide = G.seq.forcedSide;
+          G.seq.forcedSide = null;
+        } else {
+          G.attackSide = Math.random() < 0.5 ? "left" : "right";
+        }
+        G.dodgeDirNeeded = G.attackSide === "left" ? "right" : "left";
+        oppEl.classList.add("glow");
+        oppEl.classList.add(G.attackSide === "left" ? "lean-left" : "lean-right");
+        sfx("glow");
+        var isThird = G.seq.index >= G.seq.total;
+        later(doSeqStrike, isThird ? Math.round(o.telegraph * 1.15) : o.telegraph);
+      }
+      function doSeqStrike(){
+        if (G.state !== "telegraph" || !G.seq) return;
+        G.state = "strike";
+        oppEl.classList.remove("glow");
+        hideHints(); hideBubble();
+        oppEl.classList.add(G.attackSide === "left" ? "striking-l" : "striking-r");
+        if (G.dodgedOk) {
+          sfx("dodge");
+          later(afterPunchDodged, 240);
+        } else {
+          sfx("hit");
+          later(afterPunchHit, 200);
+        }
+      }
+      function afterPunchDodged(){
+        if (!G.seq) return;
+        oppEl.classList.remove("striking-l", "striking-r", "lean-left", "lean-right");
+        var justDodgedSide = G.attackSide;
+        G.seq.index++;
+        if (G.seq.index < G.seq.total) {
+          /* one-two: the other glove glows next */
+          G.seq.forcedSide = justDodgedSide === "left" ? "right" : "left";
+          G.state = "idle";
+          later(startSeqTelegraph, 480);
+        } else if (G.seq.thirdArmed) {
+          /* stage 6: shoulder pull warns the 3rd punch (never mixed with the stars) */
+          G.seq.thirdArmed = false;
+          G.state = "idle";
+          oppEl.classList.add("pullback");
+          showPop("かたを ひいた！", "");
+          if (!G.saidThird) {
+            G.saidThird = true;
+            showBubble("<span class='big'>3発目が くる！</span> 光ったら よけよう", 1300);
+          }
+          later(function(){
+            oppEl.classList.remove("pullback");
+            if (G.seq) startSeqTelegraph();
+          }, 650);
+        } else {
+          G.seq = null;
+          enterStagger();
+        }
+      }
+      function afterPunchHit(){
+        oppEl.classList.remove("striking-l", "striking-r", "lean-left", "lean-right", "pullback");
+        G.seq = null; /* a hit ends the sequence: max 1 heart lost per sequence */
+        playerHit();
+      }
+
+      /* ============ charge punch (stage 5) ============
+         The crouch (タメ) comes BEFORE the glow. Dodging early during the
+         crouch records nothing, so the player can dodge again, correctly,
+         once the real telegraph starts. */
+      function startCharge(){
+        if (G.screen !== "game" || G.state === "over") return;
+        var o = OPPONENTS[G.match];
+        G.state = "charge";
+        oppEl.classList.add("charging");
+        if (!G.saidCharge) {
+          G.saidCharge = true;
+          showBubble("タメている… <span class='big'>光ったら</span> よけよう！", o.chargeTime + 400);
+        }
+        later(function(){
+          oppEl.classList.remove("charging");
+          if (G.screen !== "game" || G.state === "over") return;
+          G.seq = { total:1, index:0, thirdArmed:false, forcedSide:null };
+          startSeqTelegraph();
+        }, o.chargeTime);
+      }
+      function startTelegraph(){
+        if (G.screen !== "game" || G.state === "over") return;
+        var o = OPPONENTS[G.match];
+        var isFeint = o.feintChance > 0 && Math.random() < o.feintChance && !G.feintPending;
+        G.state = "telegraph";
+        G.dodgedOk = false; G.dodgedWrong = false;
+        G.attackSide = Math.random() < 0.5 ? "left" : "right";
+        G.dodgeDirNeeded = G.attackSide === "left" ? "right" : "left";
+        oppEl.classList.add("glow");
+        oppEl.classList.add(G.attackSide === "left" ? "lean-left" : "lean-right");
+        sfx("glow");
+        if (G.match === 0) {
+          showHints(G.dodgeDirNeeded);
+          showBubble((G.dodgeDirNeeded === "left" ? "ひだり" : "みぎ") + "へ <span class='big'>よけよう！</span>", o.telegraph);
+        }
+        var dur = isFeint ? Math.max(420, o.telegraph * 0.62) : o.telegraph;
+        later(function(){
+          if (isFeint) doFeint(); else doStrike();
+        }, dur);
+      }
+      function doFeint(){
+        if (G.state !== "telegraph") return;
+        G.feintPending = true;
+        oppEl.classList.remove("glow", "lean-left", "lean-right");
+        hideHints(); hideBubble();
+        sfx("feint");
+        showPop("フェイント！", "");
+        G.state = "idle";
+        /* the real attack comes quickly after the feint */
+        later(function(){
+          G.feintPending = false;
+          startTelegraphReal();
+        }, 480);
+      }
+      function startTelegraphReal(){
+        if (G.screen !== "game" || G.state === "over") return;
+        var o = OPPONENTS[G.match];
+        G.state = "telegraph";
+        G.dodgedOk = false; G.dodgedWrong = false;
+        G.attackSide = Math.random() < 0.5 ? "left" : "right";
+        G.dodgeDirNeeded = G.attackSide === "left" ? "right" : "left";
+        oppEl.classList.add("glow");
+        oppEl.classList.add(G.attackSide === "left" ? "lean-left" : "lean-right");
+        sfx("glow");
+        later(doStrike, Math.max(340, o.telegraph * 0.55));
+      }
+      function doStrike(){
+        if (G.state !== "telegraph") return;
+        G.state = "strike";
+        oppEl.classList.remove("glow");
+        hideHints(); hideBubble();
+        oppEl.classList.add(G.attackSide === "left" ? "striking-l" : "striking-r");
+        if (G.dodgedOk) {
+          /* clean dodge: opponent whiffs and staggers */
+          sfx("dodge");
+          later(function(){
+            oppEl.classList.remove("striking-l", "striking-r", "lean-left", "lean-right");
+            enterStagger();
+          }, 240);
+        } else {
+          sfx("hit");
+          later(function(){
+            oppEl.classList.remove("striking-l", "striking-r", "lean-left", "lean-right");
+            playerHit();
+          }, 200);
+        }
+      }
+      function enterStagger(){
+        if (G.screen !== "game") return;
+        var o = OPPONENTS[G.match];
+        G.state = "stagger";
+        oppEl.classList.add("stagger");
+        setDizzy(true);
+        showPop("よけた！", "gold");
+        if (G.match === 0 && G.tutorialStage < 2) {
+          G.tutorialStage = 1;
+          showBubble("<span class='big'>いまだ！ パンチ！</span>", o.stagger);
+        } else {
+          showBubble("<span class='big'>いまだ！ パンチ！</span>", Math.min(1500, o.stagger));
+        }
+        starTimer = later(function(){
+          if (G.state === "stagger") exitStagger(false);
+        }, o.stagger);
+      }
+      function exitStagger(countered){
+        cancelLater(starTimer);
+        oppEl.classList.remove("stagger");
+        setDizzy(false);
+        hideBubble();
+        if (G.state !== "over") {
+          G.state = "idle";
+          scheduleAttack();
+        }
+      }
+      function playerHit(){
+        if (G.state === "over") return;
+        G.seq = null;
+        oppEl.classList.remove("charging", "pullback");
+        G.hearts--;
+        renderHearts();
+        flashEl.className = "flash-red"; void flashEl.offsetWidth; flashEl.classList.add("show");
+        stageEl.classList.remove("shake"); void stageEl.offsetWidth; stageEl.classList.add("shake");
+        playerEl.classList.add("hurt");
+        showPop("いたっ！", "red");
+        later(function(){ playerEl.classList.remove("hurt"); }, 380);
+        if (G.hearts <= 0) {
+          endMatch(false);
+        } else {
+          G.state = "idle";
+          if (G.match === 0) showBubble("あいての グローブと <span class='big'>反対</span>へ よけよう", 2200);
+          scheduleAttack();
+        }
+      }
+      function oppDamaged(amount, isCounter){
+        var o = OPPONENTS[G.match];
+        G.oppHp = Math.max(0, G.oppHp - amount);
+        renderHp();
+        showDmg("-" + amount, isCounter ? 58 : 50);
+        oppEl.classList.remove("hit", "counter-hit"); void oppEl.offsetWidth;
+        oppEl.classList.add(isCounter ? "counter-hit" : "hit");
+        if (G.oppHp <= 0) {
+          endMatch(true);
+        }
+      }
+      function endMatch(won){
+        G.state = "over";
+        G.seq = null;
+        clearTimers();
+        hideHints(); hideBubble();
+        if (won) {
+          oppEl.classList.remove("stagger", "glow", "lean-left", "lean-right", "charging", "pullback", "guard");
+          oppEl.classList.add("down");
+          setDizzy(true);
+          sfx("win");
+          later(function(){ showResult(true); }, 900);
+        } else {
+          resetOppPose();
+          sfx("lose");
+          later(function(){ showResult(false); }, 700);
+        }
+      }
+
+      /* ================= Player actions ================= */
+      function doDodge(dir){
+        if (pausedAt !== null || G.screen !== "game" || G.state === "over") return;
+        ensureAudio();
+        playerEl.classList.remove("dodge-left", "dodge-right");
+        void playerEl.offsetWidth;
+        playerEl.classList.add(dir === "left" ? "dodge-left" : "dodge-right");
+        sfx("dodge");
+        if (G.state === "telegraph") {
+          if (dir === G.dodgeDirNeeded) G.dodgedOk = true;
+          else G.dodgedWrong = true;
+        }
+        cancelLater(dodgeTimer);
+        dodgeTimer = later(function(){
+          playerEl.classList.remove("dodge-left", "dodge-right");
+        }, 430);
+      }
+      function doPunch(){
+        if (pausedAt !== null || G.screen !== "game" || G.state === "over") return;
+        ensureAudio();
+        var now = performance.now();
+        if (now < G.punchCooldownUntil) return;
+        G.punchCooldownUntil = now + 340;
+        G.punchSideFlip = !G.punchSideFlip;
+        playerEl.classList.remove("punching", "punching-l");
+        void playerEl.offsetWidth;
+        playerEl.classList.add(G.punchSideFlip ? "punching" : "punching-l");
+        later(function(){ playerEl.classList.remove("punching", "punching-l"); }, 200);
+
+        if (G.state === "stagger") {
+          var o = OPPONENTS[G.match];
+          sfx("counter");
+          showPop("カウンター！", "gold");
+          hideBubble();
+          oppDamaged(o.counter, true);
+          if (G.state !== "over") {
+            if (G.match === 0 && G.tutorialStage === 1) {
+              G.tutorialStage = 2;
+              later(function(){ showBubble("そのちょうし！ <span class='big'>カウンター</span>で 大ダメージ！", 2400); }, 350);
+            }
+            exitStagger(true);
+          }
+        } else if (G.state === "idle" || G.state === "telegraph" || G.state === "charge") {
+          var o2 = OPPONENTS[G.match];
+          if (Math.random() < 0.42) {
+            /* guarded */
+            sfx("guard");
+            oppEl.classList.add("guard");
+            showPop("ガードされた！", "");
+            later(function(){ oppEl.classList.remove("guard"); }, 420);
+          } else {
+            sfx("punch");
+            showPop("あたった！", "");
+            oppDamaged(o2.normal, false);
+          }
+        }
+      }
+
+      /* ================= Result ================= */
+      var ART_WIN = '<img class="result-emoji-art" src="assets/niini-win.webp" alt="両手を上げて喜ぶにいに" draggable="false" />';
+      var ART_LOSE = '<svg class="result-emoji-art" viewBox="0 0 300 240" role="img" aria-label="くやしがるにいに"><ellipse cx="150" cy="222" rx="95" ry="12" fill="rgba(0,0,0,.22)"/><path d="M108 150 q42 -18 84 0 l8 62 q-50 12 -100 0z" fill="#4fc3e8" stroke="#1d2440" stroke-width="5" stroke-linejoin="round"/><path d="M110 158 q-30 16 -34 40 M190 158 q30 16 34 40" fill="none" stroke="#f6c08a" stroke-width="17" stroke-linecap="round"/><circle cx="74" cy="204" r="25" fill="#e63946" stroke="#1d2440" stroke-width="5"/><circle cx="226" cy="204" r="25" fill="#e63946" stroke="#1d2440" stroke-width="5"/><circle cx="150" cy="92" r="52" fill="#ffd9ae" stroke="#1d2440" stroke-width="5"/><path d="M98 88 q-4 -52 52 -54 q56 2 52 54 q-2 -26 -20 -34 q4 12 -2 16 q-10 -20 -30 -22 q-20 2 -30 22 q-6 -4 -2 -16 q-18 8 -20 34z" fill="#23232e" stroke="#1d2440" stroke-width="4" stroke-linejoin="round"/><path d="M120 88 l18 8 M138 88 l-18 8 M162 88 l18 8 M180 88 l-18 8" stroke="#1d2440" stroke-width="4" stroke-linecap="round"/><path d="M134 124 q16 -9 32 0" fill="none" stroke="#1d2440" stroke-width="4.5" stroke-linecap="round"/><path d="M196 66 q8 12 0 20 q-8 -8 0 -20z" fill="#7ec3f2" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/></svg>';
+
+      function showResult(won){
+        var o = OPPONENTS[G.match];
+        var titleEl = $("result-title"), textEl = $("result-text"), mainBtn = $("btn-result-main");
+        $("result-art").innerHTML = won ? ART_WIN : ART_LOSE;
+        var row = $("trophy-row");
+        row.innerHTML = "";
+        for (var i = 0; i < OPPONENTS.length; i++){
+          var s = document.createElement("span");
+          s.innerHTML = TROPHY;
+          var svg = s.firstChild;
+          if (won && i <= G.match) svg.setAttribute("class", "got");
+          if (!won && i < G.match) svg.setAttribute("class", "got");
+          row.appendChild(svg);
+        }
+        if (won && G.match === OPPONENTS.length - 1) {
+          titleEl.textContent = "ゆうしょう！";
+          titleEl.className = "result-title win";
+          textEl.innerHTML = o.name + "を たおした！<br />にいにが チャンピオンに なったよ。すごい！";
+          mainBtn.textContent = "最初から もう一度";
+          mainBtn.onclick = function(){ startMatch(0); };
+        } else if (won) {
+          titleEl.textContent = "しょうり！";
+          titleEl.className = "result-title win";
+          textEl.innerHTML = o.name + "を たおした！<br />次の相手が 待っているよ。";
+          mainBtn.textContent = "次の相手へ";
+          (function(next){ mainBtn.onclick = function(){ startMatch(next); }; })(G.match + 1);
+        } else {
+          titleEl.textContent = "まけてしまった…";
+          titleEl.className = "result-title";
+          textEl.innerHTML = o.name + "は 強かった。<br />光ったら グローブと反対へ よけるのが コツだよ。";
+          mainBtn.textContent = "もう一度 たたかう";
+          mainBtn.onclick = function(){ startMatch(G.match); };
+        }
+        $("btn-result-retry").style.display = (won && G.match < OPPONENTS.length - 1) ? "" : "none";
+        showScreen("result");
+      }
+      $("btn-result-retry").addEventListener("click", function(){ startMatch(G.match); });
+      $("btn-result-title").addEventListener("click", function(){
+        clearTimers(); G.state = "idle"; showScreen("title");
+      });
+
+      /* ================= Controls ================= */
+      function bindHold(id, fn){
+        var el = $(id);
+        el.addEventListener("pointerdown", function(e){ e.preventDefault(); el.classList.add("pressed"); fn(); });
+        ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+          el.addEventListener(ev, function(){ el.classList.remove("pressed"); });
+        });
+        el.addEventListener("click", function(e){ e.preventDefault(); });
+      }
+      bindHold("btn-dodge-left", function(){ doDodge("left"); });
+      bindHold("btn-dodge-right", function(){ doDodge("right"); });
+      bindHold("btn-punch", function(){ doPunch(); });
+
+      document.addEventListener("keydown", function(e){
+        if (G.screen !== "game") return;
+        if (e.repeat) return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); doDodge("left"); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); doDodge("right"); }
+        else if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); doPunch(); }
+      });
+
+      $("btn-start").addEventListener("click", function(){
+        ensureAudio(); startBgm();
+        startMatch(0);
+      });
+
+      var muteBtns = document.querySelectorAll(".js-mute");
+      function toggleMute(){
+        ensureAudio();
+        muted = !muted;
+        if (masterGain) masterGain.gain.value = muted ? 0 : 0.9;
+        for (var i = 0; i < muteBtns.length; i++){
+          muteBtns[i].querySelector(".icon-on").style.display = muted ? "none" : "";
+          muteBtns[i].querySelector(".icon-off").style.display = muted ? "" : "none";
+          muteBtns[i].setAttribute("aria-label", muted ? "音を出す" : "音を消す");
+        }
+      }
+      for (var mi = 0; mi < muteBtns.length; mi++) muteBtns[mi].addEventListener("click", toggleMute);
+
+      renderHearts();
+    })();
+    </script>
+  </body>
+</html>
