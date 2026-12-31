@@ -328,8 +328,8 @@
         text-decoration:underline; text-underline-offset:4px; min-height:44px;
       }
       .trophy-row{ display:flex; gap:6px; justify-content:center; margin-top:14px; }
-      .trophy-row svg{ width:34px; height:34px; opacity:.25; filter:grayscale(1); }
-      .trophy-row svg.got{ opacity:1; filter:none; }
+      .trophy-row svg, .trophy-row img{ width:34px; height:34px; opacity:.25; filter:grayscale(1); }
+      .trophy-row svg.got, .trophy-row img.got{ opacity:1; filter:none; }
 
       /* charge (5面: crouch before the glow) / pullback (6面: shoulder pull before the 3rd punch) */
       .opp.charging{ transform:translateX(-50%) translateY(6%) scale(.94); }
@@ -420,7 +420,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 @media(max-width:365px){.hearts-label{display:none}.hud-top{gap:5px}.match-label{padding:.22rem .42rem}.stage{border-radius:13px}.bubble{font-size:12.5px}.controls-hint{font-size:10px}}
 @media(max-height:710px){
 #screen-game{gap:6px;padding:5px 9px 0}.hud{padding:3px 7px 6px}.hp-row{margin-top:3px}.controls-hint,.ctl-sub{display:none}.stage-wrap{gap:5px}.ctl-btn{min-height:63px;padding:5px 0}.ctl-btn svg{height:27px}.controls{padding:5px 0 16px}
-#screen-result{padding:10px 16px}.result-emoji-art{width:min(52vw,31dvh)}.result-title{font-size:1.8rem;margin:6px 0 0}.result-text{margin-top:4px;font-size:.9rem;line-height:1.4}.trophy-row svg{width:27px;height:27px}.result-btns{margin-top:10px;gap:10px}.btn-main,.btn-sub{min-height:45px;padding:9px 4px}}
+#screen-result{padding:10px 16px}.result-emoji-art{width:min(52vw,31dvh)}.result-title{font-size:1.8rem;margin:6px 0 0}.result-text{margin-top:4px;font-size:.9rem;line-height:1.4}.trophy-row svg,.trophy-row img{width:27px;height:27px}.result-btns{margin-top:10px;gap:10px}.btn-main,.btn-sub{min-height:45px;padding:9px 4px}}
 @media(prefers-reduced-motion:reduce){.opp.stagger .opp-art,.opp.show-stars .opp-stars,.opp.glow .fist-l,.opp.glow .fist-r{animation:none!important}}
 #call{text-wrap:balance}
 .opp .flare-l{mask-image:linear-gradient(45deg,#000 53%,transparent 68%)}
@@ -428,11 +428,171 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 .opp[data-fighter="3"] .flare-l,.opp[data-fighter="2"] .flare-r,.opp[data-fighter="5"] .flare-r{mask-image:none}
 .opp[data-fighter="6"] .flare-l{mask-image:linear-gradient(48deg,#000 46%,transparent 59%)}
 
+/* ---------- trophy shelf ---------- */
+.shelf{
+  margin-top:18px; width:100%; max-width:400px;
+  background:var(--paper); border:3px solid var(--ink); border-radius:18px;
+  box-shadow:0 5px 0 var(--ink); padding:10px 12px 12px;
+}
+.shelf-title{ font-weight:800; font-size:.92rem; margin:0 0 8px; text-align:center; }
+.shelf-slots{ display:flex; gap:10px; }
+.shelf-slot{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+  background:#fff; border:2.5px solid var(--ink); border-radius:14px; padding:8px 4px 7px;
+}
+.shelf-slot .shelf-icon{ line-height:0; }
+.shelf-slot .shelf-icon svg, .shelf-slot .shelf-icon img{ width:44px; height:44px; }
+.shelf-slot .shelf-icon.grand svg, .shelf-slot .shelf-icon.grand img{ width:52px; height:52px; filter:drop-shadow(0 2px 3px rgba(185,127,0,.55)); }
+.shelf-slot .shelf-icon.lost svg, .shelf-slot .shelf-icon.lost img{ filter:grayscale(1); opacity:.3; }
+.shelf-texts{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+.shelf-slot .shelf-name{ font-weight:800; font-size:.85rem; }
+.shelf-slot .shelf-count{ font-weight:700; font-size:.76rem; color:var(--muted); }
+.shelf-slot .shelf-count.got{ color:var(--red-dark); }
+
+/* ---------- shared sub-screen header ---------- */
+.sub-top{ width:100%; max-width:430px; display:flex; align-items:center; gap:10px; }
+.sub-title{ flex:1; color:#fff; font-size:1.35rem; font-weight:800; margin:0; text-shadow:0 2px 0 rgba(0,0,0,.3); }
+.btn-back{
+  background:#fff; color:var(--ink); font-weight:800; font-size:.9rem;
+  border:2.5px solid var(--ink); border-radius:999px; padding:.45rem .9rem;
+  box-shadow:0 3px 0 var(--ink); min-height:44px;
+}
+.btn-back:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
+
+/* ---------- map (tournament select) ---------- */
+#screen-select{ padding:14px 6px 20px; align-items:center; }
+#screen-select .sub-title{ display:flex; align-items:center; gap:9px; }
+#screen-select .sub-title::before{
+  content:""; flex:none; width:11px; height:24px; border-radius:3px;
+  background:linear-gradient(90deg,#e63946 0 38%,#ffffff 38% 62%,#e63946 62% 100%);
+  box-shadow:0 0 0 2px rgba(0,0,0,.28);
+}
+.map-wrap{
+  position:relative; width:100%; max-width:430px; margin-top:14px;
+  border:3.5px solid var(--ink); border-radius:22px; overflow:hidden;
+  box-shadow:0 6px 0 var(--ink); background:#fff;
+  display:flex; flex-direction:column;
+}
+.map-stage{ position:relative; width:100%; aspect-ratio:2/3; flex:none; }
+.map-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.map-entry{
+  position:absolute; z-index:3; display:flex; align-items:center; justify-content:center; gap:2px;
+  color:#fff; font-weight:800; line-height:1.25; text-align:center;
+  border:3px solid var(--ink); border-radius:14px; box-shadow:0 4px 0 var(--ink);
+  padding:8px 6px; cursor:pointer;
+  transition:transform .06s, box-shadow .06s;
+}
+.map-entry:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.map-entry .sign-status{ display:none; }
+.map-entry-arrow{ font-weight:900; font-size:1.2em; flex:none; }
+.map-entry-main{
+  top:2%; right:1%; width:48%;
+  background:linear-gradient(180deg,#f2604d,#d92b20);
+  font-size:clamp(.85rem,4.2vw,1.05rem);
+}
+.map-entry-main .map-entry-label{ white-space:nowrap; }
+.map-entry-main::after{
+  content:""; position:absolute; left:50%; bottom:-10px; width:15px; height:15px;
+  background:#d92b20; border-right:3px solid var(--ink); border-bottom:3px solid var(--ink);
+  transform:translateX(-50%) rotate(45deg); border-bottom-right-radius:4px;
+}
+.map-entry-tutorial{
+  left:3.5%; top:77.5%; width:43.5%;
+  background:linear-gradient(180deg,#3f9bf0,#1667c4);
+  font-size:clamp(.88rem,4.3vw,1.05rem);
+}
+.map-entry-tutorial::after{
+  content:""; position:absolute; left:50%; top:-10px; width:15px; height:15px;
+  background:#3f9bf0; border-left:3px solid var(--ink); border-top:3px solid var(--ink);
+  transform:translateX(-50%) rotate(45deg); border-top-left-radius:4px;
+}
+.map-case{
+  position:relative; z-index:2; margin-top:0; max-width:none; width:auto;
+  background:#fff; border:none; border-top:3px solid var(--ink); border-radius:0;
+  box-shadow:none; padding:8px 10px 10px;
+}
+.map-case .shelf-title{ display:none; }
+.map-case .shelf-slots{ gap:0; }
+.map-case .shelf-slot{
+  flex-direction:row; align-items:center; text-align:left; gap:8px;
+  background:transparent; border:none; border-radius:0; padding:4px 6px;
+}
+.map-case .shelf-slot + .shelf-slot{ border-left:2px solid #dde1ee; }
+.map-case .shelf-texts{ align-items:flex-start; }
+.map-case .shelf-icon svg, .map-case .shelf-icon img{ width:38px; height:38px; }
+.map-case .shelf-icon.grand svg, .map-case .shelf-icon.grand img{ width:44px; height:44px; }
+.map-case .shelf-name{ font-size:.92rem; }
+.map-case .shelf-count{ font-size:.78rem; }
+@media (max-width:365px){
+  .map-case{ padding:6px 8px 8px; }
+  .map-case .shelf-slot{ padding:3px 2px; }
+  .map-case .shelf-icon svg, .map-case .shelf-icon img{ width:32px; height:32px; }
+  .map-case .shelf-icon.grand svg, .map-case .shelf-icon.grand img{ width:37px; height:37px; }
+  .map-case .shelf-name{ font-size:.84rem; }
+  .map-case .shelf-count{ font-size:.72rem; }
+}
+
+#bracket-name,.venue-gym .sign-name{ word-break:keep-all; overflow-wrap:anywhere; }
+#bracket-name{ font-size:clamp(1.1rem,5vw,1.35rem); }
+.record-warning{ margin:6px 10px 0; padding:6px; background:var(--paper); color:var(--red-dark); border-radius:8px; font-weight:700; text-align:center; font-size:.9rem; }
+/* ---------- bracket (tree) ---------- */
+#screen-bracket{ padding:18px 14px 26px; align-items:center; }
+.bracket-status{ width:100%; max-width:430px; margin-top:10px; color:#cfd6ff; font-weight:700; font-size:.88rem; text-align:center; line-height:1.5; }
+.tree-wrap{
+  position:relative; width:100%; max-width:430px; margin-top:10px;
+  background:linear-gradient(180deg,#fdf6e3,#ffeec9);
+  border:3px solid var(--ink); border-radius:18px; box-shadow:0 5px 0 var(--ink);
+  aspect-ratio:400/520; overflow:hidden; container-type:inline-size;
+}
+.tree-lines{ position:absolute; inset:0; width:100%; height:100%; }
+.tree-trophy{ position:absolute; left:50%; top:1%; transform:translateX(-50%); width:11.5%; line-height:0; text-align:center; z-index:2; }
+.tree-trophy svg, .tree-trophy img{ width:100%; height:auto; }
+.tree-trophy.lost svg, .tree-trophy.lost img{ filter:grayscale(1); opacity:.3; }
+.tree-trophy .trophy-cap{ display:block; position:relative; left:50%; transform:translateX(-50%); width:max-content; line-height:1.2; white-space:nowrap; background:#fdf5df; font-size:3.2cqw; font-weight:800; color:var(--muted); margin-top:1px; }
+.tbox{
+  position:absolute; transform:translate(-50%,-50%); z-index:2;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  background:#fff; border:2.5px solid var(--ink); border-radius:9px;
+  font-weight:700; font-size:4.2cqw; line-height:1.15; padding:2px 1px; overflow:hidden;
+}
+.tbox .tb-name{ display:block; white-space:nowrap; }
+.tbox.tier1{ font-size:3.85cqw; }
+.tbox.tier2{ font-size:4.6cqw; }
+.tbox.tier3{ font-size:5cqw; font-weight:800; }
+.tbox.win{ border-color:var(--red-dark); font-weight:800; box-shadow:0 0 0 2px rgba(230,57,70,.35); }
+.tbox.lose{ background:#e3e6ee; color:#8a90a8; border-color:#9aa0b8; }
+.tbox.tbd{ color:var(--muted); border-style:dashed; }
+.tbox.next{
+  border-color:var(--red-dark); box-shadow:0 0 0 3px var(--gold), 0 3px 0 var(--ink);
+  cursor:pointer; animation:tbpulse 1.1s ease-in-out infinite;
+}
+@keyframes tbpulse{
+  0%,100%{ box-shadow:0 0 0 3px var(--gold), 0 3px 0 var(--ink); }
+  50%{ box-shadow:0 0 0 6px var(--gold), 0 3px 0 var(--ink); }
+}
+.tbox-v{ writing-mode:vertical-rl; letter-spacing:.02em; padding:0; }
+.next-pill{
+  position:absolute; transform:translate(-50%,-100%); z-index:3;
+  background:var(--red); color:#fff; font-size:3.4cqw; font-weight:800; white-space:nowrap;
+  border:2px solid var(--ink); border-radius:999px; padding:.12rem .5rem;
+  box-shadow:0 2px 0 var(--ink); pointer-events:none;
+}
+.bracket-hint{ width:100%; max-width:430px; margin-top:12px; color:#cfd6ff; font-weight:700; font-size:.85rem; text-align:center; line-height:1.55; }
+.btn-run{
+  margin-top:12px; width:100%; max-width:430px;
+  background:var(--red); color:#fff; font-size:1.12rem; font-weight:800;
+  border:3.5px solid var(--ink); border-radius:999px; padding:.65rem 1rem;
+  box-shadow:0 5px 0 var(--ink);
+  transition:transform .06s, box-shadow .06s;
+}
+.btn-run:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
+
 
 </style>
   </head>
   <body>
     <div class="app">
+      <div class="record-warning" id="record-warning" role="status" hidden></div>
 
       <!-- ================= TITLE ================= -->
       <section class="screen active" id="screen-title" aria-label="タイトル画面">
@@ -447,12 +607,13 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           </svg>
         </button>
         <h1 class="game-title-logo"><img class="game-logo" src="assets/niini-logo.svg" alt="にいにのボクシング" /></h1>
-        <p class="title-sub">よけて、うつ！ タイミング勝負の6人抜き</p>
+        <p class="title-sub">よけて、うつ！ タイミング勝負のトーナメント</p>
 
         <!-- Niinii hero illustration -->
         <img class="title-hero" src="assets/niini-title.webp" alt="赤いグローブでパンチを繰り出すにいに" />
 
-<button class="btn-start" id="btn-start" type="button">試合スタート</button>
+<button class="btn-start" id="btn-start" type="button">トーナメントへ</button>
+<div class="shelf" id="shelf-title" aria-label="トロフィーの棚"></div>
 <details class="guide"><summary>あそびかた</summary><div class="howto">
 
           <ol>
@@ -572,6 +733,35 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           <button class="btn-sub" id="btn-result-retry" type="button">もう一度 たたかう</button>
           <button class="btn-ghost" id="btn-result-title" type="button">タイトルへ もどる</button>
         </div>
+      </section>
+
+      <!-- ================= TOURNAMENT SELECT (MAP) ================= -->
+      <section class="screen" id="screen-select" aria-label="大会マップ">
+        <div class="sub-top">
+          <h2 class="sub-title">大会マップ</h2>
+          <button class="btn-back" id="btn-select-title" type="button">タイトルへ もどる</button>
+        </div>
+        <div class="map-wrap">
+          <div class="map-stage">
+            <img class="map-photo" src="assets/road-to-ring.png" alt="" draggable="false" />
+            <button class="map-entry map-entry-main" type="button" data-entry="main"><span class="map-entry-label" id="sign-name-main"></span><span class="sign-status" id="sign-status-main" hidden></span><span class="map-entry-arrow" aria-hidden="true">&gt;</span></button>
+            <button class="map-entry map-entry-tutorial" type="button" data-entry="tutorial"><span class="map-entry-label" id="sign-name-tutorial"></span><span class="sign-status" id="sign-status-tutorial" hidden></span><span class="map-entry-arrow" aria-hidden="true">&gt;</span></button>
+          </div>
+          <div class="shelf map-case" id="shelf-select" aria-label="トロフィーの展示ケース"></div>
+        </div>
+        <p class="bracket-hint" id="map-note" style="display:none">はじめてなら、手前のジムでチュートリアル！</p>
+      </section>
+
+      <!-- ================= TOURNAMENT BRACKET (TREE) ================= -->
+      <section class="screen" id="screen-bracket" aria-label="トーナメント表">
+        <div class="sub-top">
+          <h2 class="sub-title" id="bracket-name">トーナメント</h2>
+          <button class="btn-back" id="btn-bracket-title" type="button">マップへ もどる</button>
+        </div>
+        <p class="bracket-status" id="bracket-status"></p>
+        <div class="tree-wrap" id="tree-wrap"></div>
+        <p class="bracket-hint" id="bracket-hint"></p>
+        <button class="btn-run" id="btn-run" type="button" style="display:none"></button>
       </section>
 
     </div>
@@ -705,7 +895,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
       /* ================= DOM ================= */
       function $(id){ return document.getElementById(id); }
-      var screenTitle = $("screen-title"), screenGame = $("screen-game"), screenResult = $("screen-result");
+      var screenTitle = $("screen-title"), screenGame = $("screen-game"), screenResult = $("screen-result"), screenBracket = $("screen-bracket"), screenSelect = $("screen-select");
       var stageEl = $("stage"), oppEl = $("opp"), oppImg = $("opp-img"), playerEl = $("player");
       var bubbleEl = $("bubble"), popEl = $("pop-msg"), dmgEl = $("dmg-num"), flashEl = $("flash-red");
       var hpFill = $("hp-fill"), hpNum = $("hp-num"), heartsEl = $("hearts");
@@ -725,7 +915,230 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       })();
 
       var HEART_FULL = '<svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 26 C6 19 2 14 2 8.5 C2 4.4 5.2 2 8.6 2 C11.4 2 13.8 3.6 15 6 C16.2 3.6 18.6 2 21.4 2 C24.8 2 28 4.4 28 8.5 C28 14 24 19 15 26z" fill="#e63946" stroke="#1d2440" stroke-width="2.4" stroke-linejoin="round"/></svg>';
-      var TROPHY = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5 h18 v9 q0 8 -9 8 q-9 0 -9 -8z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 8 H5 q0 9 8 10 M29 8 h6 q0 9 -8 10" fill="none" stroke="#1d2440" stroke-width="2.6"/><path d="M20 22 v5 M13 33 h14 M17 27 h6 l1 6 h-8z" fill="#ffc93c" stroke="#1d2440" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+      var TROPHY = '<img src="assets/cup-gold.svg" alt="" draggable="false" />';
+
+      /* ================= Tournaments & records =================
+         Two tournaments of 3 matches each. A run is played through in one
+         sitting and is NOT saved; only the trophy / win count per
+         tournament is kept in localStorage. */
+      var TROPHY_BRONZE = '<img src="assets/cup-bronze.svg" alt="" draggable="false" />';
+      var TOURNAMENTS = [
+        { id:"tutorial", name:"チュートリアル トーナメント", short:"チュートリアル",
+          sub:"基本を おぼえる 3試合。よける・星で反撃・フェイントを 練習しよう。",
+          first:0, names:["タク","ユウ","ソラ","ケン"] },
+        { id:"main", name:"通常トーナメント", short:"通常",
+          sub:"ワンツー・タメ・連打が 出る 本番の 3試合。",
+          first:3, names:["ダイ","リク","ジン","ハル"] }
+      ];
+      var ROUND_LABELS = ["1回戦", "準決勝", "決勝"];
+      function tourOf(matchIdx){
+        for (var i = 0; i < TOURNAMENTS.length; i++){
+          if (matchIdx >= TOURNAMENTS[i].first && matchIdx < TOURNAMENTS[i].first + 3) return TOURNAMENTS[i];
+        }
+        return TOURNAMENTS[0];
+      }
+      function trophySvg(tour){ return tour.id === "tutorial" ? TROPHY_BRONZE : TROPHY; }
+
+      /* in-memory run state only (never saved) */
+      var TSTATE = { tutorial:{ stage:0, lost:false }, main:{ stage:0, lost:false } };
+      /* tournament currently shown on the bracket screen */
+      var viewTour = TOURNAMENTS[0];
+
+      /* saved records: trophies + win counts only */
+      var SAVE_KEY = "niini-boxing-tournament-v1";
+      function freshRecords(){
+        var out = {};
+        TOURNAMENTS.forEach(function(t){ out[t.id] = { wins:0 }; });
+        return out;
+      }
+      function loadRecords(){
+        try {
+          var raw = window.localStorage.getItem(SAVE_KEY);
+          if (raw === null) return freshRecords();
+          var d = JSON.parse(raw);
+          return d && TOURNAMENTS.every(function(t){
+            var r = d[t.id];
+            return r && Number.isSafeInteger(r.wins) && r.wins >= 0;
+          }) ? d : null;
+        } catch (e) { return null; }
+      }
+      var records = freshRecords(), pending = { tutorial:0, main:0 }, unreadable = false;
+      function syncRecords(){
+        // Only merge this page's uncommitted wins into a readable v3/v4 record.
+        var current = loadRecords(), warning = $("record-warning");
+        unreadable = current === null;
+        if (current) {
+          records = current;
+          if (pending.tutorial || pending.main) {
+            TOURNAMENTS.forEach(function(t){ records[t.id].wins += pending[t.id]; });
+            for (var attempt = 0; attempt < 2; attempt++) {
+              try {
+                window.localStorage.setItem(SAVE_KEY, JSON.stringify(records));
+                pending.tutorial = pending.main = 0;
+                break;
+              } catch (e) {}
+            }
+          }
+        }
+        warning.textContent = pending.tutorial || pending.main
+          ? "優勝回数は未保存です。画面を移ると保存をやり直します。"
+          : unreadable ? "記録が読めません。上書きせずに保護しています。" : "";
+        warning.hidden = !warning.textContent;
+      }
+
+      function shelfHtml(){
+        var html = '<p class="shelf-title">トロフィーの たな</p><div class="shelf-slots">';
+        TOURNAMENTS.forEach(function(t){
+          var w = records[t.id].wins, got = !unreadable && w > 0;
+          html += '<div class="shelf-slot">'
+            + '<span class="shelf-icon' + (t.id === "main" ? " grand" : "") + (got ? "" : " lost") + '">' + trophySvg(t) + '</span>'
+            + '<span class="shelf-texts"><span class="shelf-name">' + t.short + '</span>'
+            + '<span class="shelf-count' + (got ? " got" : "") + '">' + (unreadable ? "確認できません" : got ? "ゆうしょう " + w + "回" : "まだ ない") + '</span></span>'
+            + '</div>';
+        });
+        return html + '</div>';
+      }
+      function renderShelf(){
+        syncRecords();
+        var a = $("shelf-title"), b = $("shelf-select");
+        if (a) a.innerHTML = shelfHtml();
+        if (b) b.innerHTML = shelfHtml();
+      }
+
+      /* Fixed 8-player bracket per tournament: Niinii + 3 real fighters +
+         4 name-only fighters. The other matches always go to the real
+         fighters (name-only vs name-only is fixed too), and their results
+         fill in only as Niinii wins his own matches. */
+      function bracketRounds(tour){
+        var R = [OPPONENTS[tour.first].name, OPPONENTS[tour.first + 1].name, OPPONENTS[tour.first + 2].name];
+        var N = tour.names;
+        return [
+          { label:"1回戦", matches:[
+            { a:"にいに", b:R[0], playable:0 },
+            { a:R[1], b:N[0], fixed:R[1] },
+            { a:R[2], b:N[1], fixed:R[2] },
+            { a:N[2], b:N[3], fixed:N[2] } ] },
+          { label:"準決勝", matches:[
+            { a:"にいに", b:R[1], playable:1, bTbdAfter:0 },
+            { a:R[2], b:N[2], fixed:R[2], bTbdAfter:0 } ] },
+          { label:"決勝", matches:[
+            { a:"にいに", b:R[2], playable:2, bTbdAfter:1 } ] }
+        ];
+      }
+      function tourStatusText(t){
+        if (unreadable) return "記録が 読めません";
+        var w = records[t.id].wins;
+        return w > 0 ? "トロフィー あり（ゆうしょう " + w + "回）" : "トロフィー まだ";
+      }
+      function renderSelect(){
+        renderShelf();
+        TOURNAMENTS.forEach(function(t){
+          $("sign-name-" + t.id).textContent = t.name;
+          var st = $("sign-status-" + t.id);
+          st.textContent = tourStatusText(t);
+          st.className = "sign-status" + (records[t.id].wins > 0 ? " got" : "");
+        });
+        $("map-note").style.display = records.tutorial.wins === 0 ? "" : "none";
+      }
+
+      /* Tree bracket in a 400x520 box: the 8 entrants stand at the bottom,
+         winners advance into the boxes above, the winner's line grows red
+         and the loser's side turns gray. Other results fill in only as
+         Niinii wins his own matches (same rule as before). */
+      var TREE = {
+        tierY: [452, 338, 224, 110],
+        tierX: [ [25,75,125,175,225,275,325,375], [50,150,250,350], [100,300], [200] ],
+        tierW: [42, 88, 118, 128],
+        tierH: [96, 40, 40, 40],
+        joinY: [381, 281, 167]
+      };
+      function matchState(tour, ri, m){
+        var ts = TSTATE[tour.id], s = ts.stage;
+        if (typeof m.playable === "number") {
+          if (s > m.playable) return { winner: m.a, decided: true };
+          if (ts.lost && s === m.playable) return { winner: m.b, decided: true };
+          if (s === m.playable && s < 3) return { next: true };
+          return {};
+        }
+        if (s > ri) return { winner: m.fixed, decided: true };
+        return {};
+      }
+      function renderBracket(){
+        if (unreadable || pending.tutorial || pending.main) renderShelf();
+        var tour = viewTour, ts = TSTATE[tour.id], s = ts.stage;
+        $("bracket-name").textContent = tour.name;
+        $("bracket-status").textContent = tourStatusText(tour)
+          + (!ts.lost && s < 3 ? " ／ つぎは " + ROUND_LABELS[s] : "");
+        var rounds = bracketRounds(tour);
+        var states = rounds.map(function(round, ri){
+          return round.matches.map(function(m){ return matchState(tour, ri, m); });
+        });
+        var lines = "", boxes = "", pill = "";
+        rounds.forEach(function(round, ri){
+          var yTop = TREE.tierY[ri] - TREE.tierH[ri] / 2;
+          var yBot = TREE.tierY[ri + 1] + TREE.tierH[ri + 1] / 2;
+          var jy = TREE.joinY[ri];
+          round.matches.forEach(function(m, mi){
+            var st = states[ri][mi];
+            var xa = TREE.tierX[ri][mi * 2], xb = TREE.tierX[ri][mi * 2 + 1], xp = TREE.tierX[ri + 1][mi];
+            [ [xa, m.a], [xb, m.b] ].forEach(function(pair){
+              var col = !st.decided ? "#c3c9dc" : (st.winner === pair[1] ? "#e63946" : "#a7adbf");
+              lines += '<path d="M' + pair[0] + ' ' + yTop + ' V' + jy + ' H' + xp + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+            });
+            lines += '<path d="M' + xp + ' ' + jy + ' V' + yBot + '" fill="none" stroke="' + (st.decided ? "#e63946" : "#c3c9dc") + '" stroke-width="5" stroke-linecap="round"/>';
+          });
+        });
+        var champ = s >= 3;
+        lines += '<path d="M200 ' + (TREE.tierY[3] - TREE.tierH[3] / 2) + ' V58" fill="none" stroke="' + (champ ? "#e63946" : "#c3c9dc") + '" stroke-width="5" stroke-linecap="round"/>';
+        /* slots[tier][idx] = { name, cls, extra } */
+        var slots = [];
+        rounds.forEach(function(round, ri){
+          if (!slots[ri]) slots[ri] = [];
+          round.matches.forEach(function(m, mi){
+            var st = states[ri][mi];
+            [m.a, m.b].forEach(function(name, side){
+              var idx = mi * 2 + side;
+              var slot = slots[ri][idx] || (slots[ri][idx] = { name: name, cls: "", extra: "" });
+              if (st.decided) slot.cls = st.winner === name ? "win" : "lose";
+              else if (st.next) {
+                slot.cls = "next";
+                slot.extra = ' data-start-match="' + m.playable + '" role="button" aria-label="試合をはじめる"';
+                if (side === 0) {
+                  pill = '<div class="next-pill" style="left:' + Math.max(14.5, TREE.tierX[ri][idx] / 4) + '%;top:' + ((TREE.tierY[ri] - TREE.tierH[ri] / 2 - 6) / 5.2) + '%">つぎは ここ！</div>';
+                }
+              }
+            });
+            if (!slots[ri + 1]) slots[ri + 1] = [];
+            slots[ri + 1][mi] = { name: st.decided ? st.winner : "？？？", cls: st.decided ? "" : "tbd", extra: "" };
+          });
+        });
+        if (champ && slots[3] && slots[3][0]) slots[3][0].cls = "win";
+        slots.forEach(function(tierSlots, tier){
+          tierSlots.forEach(function(slot, idx){
+            if (!slot) return;
+            boxes += '<div class="tbox tier' + tier + (tier === 0 ? " tbox-v" : "") + (slot.cls ? " " + slot.cls : "") + '"'
+              + ' style="left:' + (TREE.tierX[tier][idx] / 4) + '%;top:' + (TREE.tierY[tier] / 5.2) + '%;width:' + (TREE.tierW[tier] / 4) + '%;height:' + (TREE.tierH[tier] / 5.2) + '%"'
+              + slot.extra + '><span class="tb-name">' + slot.name + '</span></div>';
+          });
+        });
+        $("tree-wrap").innerHTML =
+          '<svg class="tree-lines" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>'
+          + '<div class="tree-trophy' + (champ ? "" : " lost") + '">' + trophySvg(tour) + '<span class="trophy-cap">ゆうしょう</span></div>'
+          + boxes + pill;
+        var hint = $("bracket-hint"), runBtn = $("btn-run");
+        if (ts.lost) {
+          hint.textContent = "まけてしまった…。もう一度 1回戦から 挑戦しよう！";
+          runBtn.textContent = "1回戦から 挑戦する";
+          runBtn.style.display = "";
+        } else if (champ) {
+          hint.textContent = tour.name + " ゆうしょう！ おめでとう！";
+          runBtn.textContent = "もう一度 挑戦する";
+          runBtn.style.display = "";
+        } else {
+          hint.textContent = "光っている 試合を タップすると しあい開始！ 勝つと 線が 赤く のびていくよ。";
+          runBtn.style.display = "none";
+        }
+      }
 
       function renderHearts(){
         heartsEl.innerHTML = "";
@@ -807,9 +1220,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       window.addEventListener("pageshow", syncMatch);
       function showScreen(name){
         G.screen = name;
+        $("record-warning").hidden = name === "game" || !$("record-warning").textContent;
         screenTitle.classList.toggle("active", name === "title");
         screenGame.classList.toggle("active", name === "game");
         screenResult.classList.toggle("active", name === "result");
+        screenBracket.classList.toggle("active", name === "bracket");
+        screenSelect.classList.toggle("active", name === "select");
         window.scrollTo(0, 0);
       }
       var bubbleTimer = null;
@@ -876,7 +1292,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
         oppImg.alt = "対戦相手 " + o.name + "（" + o.title + "）";
         setDizzy(false);
-        $("match-label").textContent = (G.match + 1) + "人目";
+        $("match-label").textContent = ROUND_LABELS[G.match - tourOf(G.match).first];
         $("opp-name").textContent = o.name;
       }
       function setDizzy(on){
@@ -1235,30 +1651,42 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
       function showResult(won){
         var o = OPPONENTS[G.match];
+        var tour = tourOf(G.match), stage = G.match - tour.first;
+        var ts = TSTATE[tour.id];
         var titleEl = $("result-title"), textEl = $("result-text"), mainBtn = $("btn-result-main");
+        if (won) {
+          ts.stage = Math.max(ts.stage, stage + 1);
+          ts.lost = false;
+          if (stage === 2) pending[tour.id]++;
+        } else {
+          // A replay can be a round earlier than the next scheduled match.
+          ts.stage = stage;
+          ts.lost = true;
+        }
+        renderShelf();
         $("result-art").innerHTML = won ? ART_WIN : ART_LOSE;
         var row = $("trophy-row");
         row.innerHTML = "";
-        for (var i = 0; i < OPPONENTS.length; i++){
+        for (var i = 0; i < 3; i++){
           var s = document.createElement("span");
-          s.innerHTML = TROPHY;
+          s.innerHTML = trophySvg(tour);
           var svg = s.firstChild;
-          if (won && i <= G.match) svg.setAttribute("class", "got");
-          if (!won && i < G.match) svg.setAttribute("class", "got");
+          if (i < ts.stage) svg.setAttribute("class", "got");
           row.appendChild(svg);
         }
-        if (won && G.match === OPPONENTS.length - 1) {
+        if (won && stage === 2) {
           titleEl.textContent = "ゆうしょう！";
           titleEl.className = "result-title win";
-          textEl.innerHTML = o.name + "を たおした！<br />にいにが チャンピオンに なったよ。すごい！";
-          mainBtn.textContent = "最初から もう一度";
-          mainBtn.onclick = function(){ startMatch(0); };
+          textEl.innerHTML = o.name + "を たおした！<br />" + tour.name + " ゆうしょう！<br />トロフィーを 手に入れたよ！"
+            + (!unreadable && records[tour.id].wins > 1 ? "<br />（" + records[tour.id].wins + "回目の ゆうしょう）" : "");
+          mainBtn.textContent = "トーナメント表を みる";
+          mainBtn.onclick = function(){ viewTour = tour; renderBracket(); showScreen("bracket"); };
         } else if (won) {
           titleEl.textContent = "しょうり！";
           titleEl.className = "result-title win";
-          textEl.innerHTML = o.name + "を たおした！<br />次の相手が 待っているよ。";
-          mainBtn.textContent = "次の相手へ";
-          (function(next){ mainBtn.onclick = function(){ startMatch(next); }; })(G.match + 1);
+          textEl.innerHTML = o.name + "を たおした！<br />トーナメント表で 線が 赤く のびたよ。次の相手が 待っているよ。";
+          mainBtn.textContent = "トーナメント表を みる";
+          mainBtn.onclick = function(){ viewTour = tour; renderBracket(); showScreen("bracket"); };
         } else {
           titleEl.textContent = "まけてしまった…";
           titleEl.className = "result-title";
@@ -1266,12 +1694,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           mainBtn.textContent = "もう一度 たたかう";
           mainBtn.onclick = function(){ startMatch(G.match); };
         }
-        $("btn-result-retry").style.display = (won && G.match < OPPONENTS.length - 1) ? "" : "none";
+        $("btn-result-retry").style.display = (won && stage < 2) ? "" : "none";
         showScreen("result");
       }
       $("btn-result-retry").addEventListener("click", function(){ startMatch(G.match); });
       $("btn-result-title").addEventListener("click", function(){
-        clearTimers(); G.state = "idle"; showScreen("title");
+        clearTimers(); G.state = "idle"; renderShelf(); showScreen("title");
       });
 
       /* ================= Controls ================= */
@@ -1297,7 +1725,42 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
       $("btn-start").addEventListener("click", function(){
         ensureAudio(); startBgm();
-        startMatch(0);
+        renderSelect();
+        showScreen("select");
+      });
+      $("btn-select-title").addEventListener("click", function(){
+        if (unreadable || pending.tutorial || pending.main) renderShelf();
+        showScreen("title");
+      });
+      $("btn-bracket-title").addEventListener("click", function(){
+        renderSelect();
+        showScreen("select");
+      });
+      $("screen-select").addEventListener("click", function(e){
+        var el = e.target;
+        while (el && el !== this && !(el.getAttribute && el.getAttribute("data-entry"))) el = el.parentNode;
+        if (!el || el === this) return;
+        var id = el.getAttribute("data-entry"), tour = null;
+        for (var i = 0; i < TOURNAMENTS.length; i++) if (TOURNAMENTS[i].id === id) tour = TOURNAMENTS[i];
+        if (!tour) return;
+        ensureAudio(); startBgm();
+        viewTour = tour;
+        renderBracket();
+        showScreen("bracket");
+      });
+      $("tree-wrap").addEventListener("click", function(e){
+        var el = e.target;
+        while (el && el !== this && !(el.getAttribute && el.getAttribute("data-start-match"))) el = el.parentNode;
+        if (!el || el === this) return;
+        ensureAudio(); startBgm();
+        startMatch(viewTour.first + (+el.getAttribute("data-start-match")));
+      });
+      $("btn-run").addEventListener("click", function(){
+        ensureAudio(); startBgm();
+        /* a run is played through in one sitting: challenging always restarts at round 1 */
+        TSTATE[viewTour.id].stage = 0;
+        TSTATE[viewTour.id].lost = false;
+        startMatch(viewTour.first);
       });
 
       var muteBtns = document.querySelectorAll(".js-mute");
@@ -1314,6 +1777,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       for (var mi = 0; mi < muteBtns.length; mi++) muteBtns[mi].addEventListener("click", toggleMute);
 
       renderHearts();
+      renderShelf();
     })();
     </script>
   </body>
