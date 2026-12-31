@@ -623,6 +623,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
   .gym-shelf .shelf-count{ font-size:.72rem; }
 }
 
+/* Leave both tournament entrances in view. Only crop the map's outer scenery. */
+.map-stage{ max-height:max(320px,calc(100dvh - 312px)); }
+.map-photo{ object-position:50% 18%; }
+@media (max-width:365px){
+  #screen-select{ padding-top:6px; }
+  .map-wrap{ margin-top:6px; }
+  .map-stage{ max-height:max(270px,calc(100dvh - 200px)); }
+}
+
 /* ---------- gym page ---------- */
 #screen-gym{ padding:14px 6px 22px; align-items:center; }
 #screen-gym .sub-title{ display:flex; align-items:center; gap:9px; }
