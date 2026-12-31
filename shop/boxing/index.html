@@ -651,67 +651,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
   position:relative; width:100%; max-width:430px; margin-top:14px; height:242px; flex:none;
   border:3.5px solid var(--ink); border-radius:22px; overflow:hidden;
   box-shadow:0 6px 0 var(--ink);
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,.055) 0 2px, transparent 2px 52px),
-    linear-gradient(180deg,#bb8a4e 0 64%,#8a5a2b 64% 100%);
-}
-.gym-window{
-  position:absolute; left:16px; top:14px; width:74px; height:56px;
-  background:linear-gradient(180deg,#bfe6ff,#7ec3f2);
-  border:3px solid #5d3a17; border-radius:8px;
-  box-shadow:inset 0 0 0 3px rgba(255,255,255,.55);
-}
-.gym-window::before,.gym-window::after{ content:""; position:absolute; background:#5d3a17; }
-.gym-window::before{ left:50%; top:0; width:3px; height:100%; transform:translateX(-50%); }
-.gym-window::after{ top:50%; left:0; height:3px; width:100%; transform:translateY(-50%); }
-.gym-gloves-wall{ position:absolute; right:16px; top:12px; line-height:0; }
-.gym-gloves-wall svg{ width:78px; height:auto; display:block; filter:drop-shadow(0 3px 2px rgba(0,0,0,.3)); }
-.gym-bag{ position:absolute; right:118px; top:4px; width:40px; text-align:center; z-index:1; }
-.gym-bag-chain{
-  display:block; width:4px; height:14px; margin:0 auto;
-  background:repeating-linear-gradient(180deg,#3a3a3a 0 4px,#9a9a9a 4px 8px);
-}
-.gym-bag-body{
-  display:block; width:40px; height:62px; margin:0 auto;
-  background:linear-gradient(90deg,#b3241b,#e63946 45%,#b3241b);
-  border:3px solid var(--ink); border-radius:19px;
-  box-shadow:inset 0 10px 0 rgba(255,255,255,.18);
+  background-image:url("assets/gym-room.webp");
+  background-size:cover; background-position:50% 42%; background-repeat:no-repeat;
+  background-color:#8a5a2b;
 }
 .gym-niini{
   position:absolute; left:118px; top:12px; height:62px; width:auto; z-index:1;
   background:#fff; border:3px solid #5d3a17; border-radius:6px; padding:3px;
   box-shadow:0 3px 0 rgba(0,0,0,.3);
 }
-.gym-ring{ position:absolute; left:53%; transform:translateX(-50%); bottom:12px; width:74%; height:126px; z-index:2; }
-.ring-apron{
-  position:absolute; left:0; right:0; bottom:0; height:36px;
-  background:linear-gradient(180deg,#1d74d6,#1667c4);
-  border:3px solid var(--ink); border-radius:7px;
-}
-.ring-apron::after{
-  content:"NIINI GYM"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  color:#fff; font-weight:900; font-size:.82rem; letter-spacing:.28em; text-indent:.28em;
-  text-shadow:0 1px 0 rgba(0,0,0,.4);
-}
-.ring-canvas{
-  position:absolute; left:-3%; right:-3%; bottom:35px; height:24px;
-  background:linear-gradient(180deg,#f2eee2,#d9d2bd);
-  border:3px solid var(--ink); border-radius:4px;
-  clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
-}
-.ring-post{
-  position:absolute; bottom:32px; width:10px; height:92px; z-index:2;
-  border:3px solid var(--ink); border-radius:5px;
-}
-.ring-post.post-l{ left:1%; background:#e63946; }
-.ring-post.post-r{ right:1%; background:#1667c4; }
-.ring-rope{
-  position:absolute; left:3%; right:3%; height:6px; z-index:1;
-  border:2px solid var(--ink); border-radius:4px;
-}
-.ring-rope.rope-top{ bottom:112px; background:#e63946; }
-.ring-rope.rope-mid{ bottom:94px; background:#f5f5f5; }
-.ring-rope.rope-low{ bottom:76px; background:#1667c4; }
 .gym-page-shelf{
   flex:none; width:100%; max-width:400px; margin-top:16px;
   background:
@@ -733,9 +681,6 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 @media (max-width:365px){
   .gym-room{ height:224px; }
   .gym-niini{ left:100px; height:50px; }
-  .gym-gloves-wall svg{ width:64px; }
-  .gym-bag{ right:96px; }
-  .gym-bag-body{ height:54px; }
   .btn-gym-enter{ font-size:1.02rem; }
 }
 
@@ -973,20 +918,8 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           <h2 class="sub-title">ジム</h2>
           <button class="btn-back" id="btn-gym-map" type="button">マップへ もどる</button>
         </div>
-        <div class="gym-room" aria-hidden="true">
-          <span class="gym-window"></span>
-          <span class="gym-gloves-wall"><svg viewBox="0 0 120 78"><g transform="rotate(-8 38 40)"><rect x="24" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M20 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H26c-4-4-6-10-6-18z" fill="#e63946" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="55" cy="36" rx="7" ry="10" fill="#e63946" stroke="#26221f" stroke-width="3.5"/><path d="M29 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g transform="rotate(8 82 40)"><rect x="68" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M64 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H70c-4-4-6-10-6-18z" fill="#d92b20" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="65" cy="36" rx="7" ry="10" fill="#d92b20" stroke="#26221f" stroke-width="3.5"/><path d="M73 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g></svg></span>
-          <span class="gym-bag"><span class="gym-bag-chain"></span><span class="gym-bag-body"></span></span>
-          <img class="gym-niini" src="assets/niini-rear.webp" alt="" draggable="false" />
-          <div class="gym-ring">
-            <span class="ring-rope rope-top"></span>
-            <span class="ring-rope rope-mid"></span>
-            <span class="ring-rope rope-low"></span>
-            <span class="ring-canvas"></span>
-            <span class="ring-post post-l"></span>
-            <span class="ring-post post-r"></span>
-            <span class="ring-apron"></span>
-          </div>
+        <div class="gym-room">
+          <img class="gym-niini" src="assets/niini-rear.webp" alt="ジムの壁に飾られた、にいにの写真" draggable="false" />
         </div>
         <div class="shelf gym-shelf gym-page-shelf" id="shelf-gym" aria-label="トロフィーの棚"></div>
         <button class="btn-gym-enter" id="btn-gym-enter" type="button">チュートリアル トーナメントに でる</button>
