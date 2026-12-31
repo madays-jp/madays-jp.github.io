@@ -532,56 +532,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
   .map-case .shelf-count{ font-size:.72rem; }
 }
 
-/* ---------- gym area on the map: gym door (tutorial entry) + wooden trophy shelf ---------- */
-.gym-area{
-  position:relative; z-index:2; border-top:3px solid var(--ink);
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,.055) 0 2px, transparent 2px 52px),
-    linear-gradient(180deg,#bb8a4e,#a5713a);
-  box-shadow:inset 0 0 0 3px #7c4a1e, inset 0 0 0 7px #96652f;
-  padding:14px 12px 13px;
+/* One enamel sign, one native button. No change to the gym screen. */
+#screen-select #btn-gym-door{
+  display:block; flex:none; width:100%; min-height:48px; padding:0;
+  border:0; border-top:3px solid var(--ink); border-radius:0; color:#fff;
+  background:#111932; appearance:none; touch-action:manipulation; line-height:0;
 }
-.gym-sign{
-  display:flex; justify-content:center;
-}
-.gym-sign-text{
-  position:relative; display:inline-block;
-  background:linear-gradient(180deg,#8a5a2b,#74481f);
-  color:#fff3da; font-weight:900; font-size:1.12rem; letter-spacing:.35em; text-indent:.35em;
-  border:3px solid #4e3010; border-radius:10px; padding:3px 18px 4px;
-  box-shadow:0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
-  text-shadow:0 1px 0 rgba(0,0,0,.45);
-}
-.gym-sign-text::before,.gym-sign-text::after{
-  content:""; position:absolute; top:50%; width:6px; height:6px; border-radius:50%;
-  background:#d9c9a8; box-shadow:inset 0 -1px 1px rgba(0,0,0,.5); transform:translateY(-50%);
-}
-.gym-sign-text::before{ left:6px; }
-.gym-sign-text::after{ right:6px; }
-.gym-body{ display:flex; gap:10px; margin-top:11px; align-items:stretch; }
-.gym-door{
-  flex:none; width:37%; display:flex; flex-direction:column; align-items:center; gap:5px;
-  background:linear-gradient(180deg,#f7e8c8,#f0d9ac);
-  border:3px solid var(--ink); border-radius:14px; box-shadow:0 4px 0 var(--ink);
-  padding:8px 6px 8px; cursor:pointer; color:var(--ink);
-  transition:transform .06s, box-shadow .06s;
-}
-.gym-door:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
-.gym-gloves{ line-height:0; }
-.gym-gloves svg{ width:64px; height:auto; display:block; }
-.gym-doorway{
-  width:72%; height:40px; border:2.5px solid var(--ink); border-radius:9px 9px 3px 3px;
-  background:linear-gradient(180deg,#2b1d12 0 26%,#e63946 26% 37%,#f5f5f5 37% 48%,#1667c4 48% 59%,#2b1d12 59% 100%);
-  box-shadow:inset 0 3px 6px rgba(0,0,0,.55);
-}
-.gym-plate{
-  display:flex; align-items:center; justify-content:center; gap:3px; width:100%;
-  background:#fff; border:2.5px solid var(--ink); border-radius:10px; padding:4px 4px;
-  font-weight:800; font-size:.8rem; line-height:1.3; text-align:center;
-}
-.gym-plate .map-entry-label{ word-break:keep-all; }
-.gym-plate .sign-status{ display:none; }
-.gym-arrow{ font-weight:900; font-size:1.15em; flex:none; }
+#btn-gym-door svg{ display:block; width:100%; height:auto; pointer-events:none; }
+#btn-gym-door:active svg{ transform:translateY(1px); filter:brightness(1.16); }
+#btn-gym-door:focus-visible{ outline:3px solid #fff; outline-offset:-6px; }
 .gym-shelf{
   flex:1; margin-top:0; max-width:none; width:auto;
   background:transparent; border:none; border-radius:0; box-shadow:none; padding:0;
@@ -611,12 +570,6 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 .gym-shelf .shelf-count{ color:#ecd3a0; font-size:.76rem; }
 .gym-shelf .shelf-count.got{ color:#ffd94d; }
 @media (max-width:365px){
-  .gym-area{ padding:11px 9px 10px; }
-  .gym-body{ flex-direction:column; gap:9px; margin-top:9px; }
-  .gym-door{ flex-direction:row; width:auto; justify-content:center; gap:8px; padding:8px; }
-  .gym-gloves svg{ width:46px; }
-  .gym-doorway{ flex:1; width:auto; height:46px; }
-  .gym-plate{ flex:1.15; width:auto; font-size:.72rem; }
   .gym-shelf .shelf-icon svg, .gym-shelf .shelf-icon img{ width:40px; height:40px; }
   .gym-shelf .shelf-icon.grand svg, .gym-shelf .shelf-icon.grand img{ width:40px; height:40px; }
   .gym-shelf .shelf-name{ font-size:.84rem; }
@@ -631,13 +584,6 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
   .map-wrap{ margin-top:6px; }
   .map-stage{ max-height:max(270px,calc(100dvh - 212px)); }
 }
-
-/* Map gym area: the gym button alone (the trophy shelf lives on the gym page). */
-.gym-body{ justify-content:center; }
-.gym-door{ flex-direction:row; width:100%; max-width:560px; justify-content:center; align-items:center; gap:10px; padding:10px 12px; }
-.gym-gloves svg{ width:72px; }
-.gym-doorway{ flex:1; width:auto; height:52px; }
-.gym-plate{ flex:1.2; width:auto; }
 
 /* ---------- gym page ---------- */
 #screen-gym{ padding:14px 6px 22px; align-items:center; }
@@ -898,16 +844,52 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
             <img class="map-photo" src="assets/road-to-ring.png" alt="" draggable="false" />
             <button class="map-entry map-entry-main" type="button" data-entry="main"><span class="map-entry-label" id="sign-name-main"></span><span class="sign-status" id="sign-status-main" hidden></span><span class="map-entry-arrow" aria-hidden="true">&gt;</span></button>
           </div>
-          <div class="gym-area">
-            <div class="gym-sign" aria-hidden="true"><span class="gym-sign-text">ジム</span></div>
-            <div class="gym-body">
-              <button class="gym-door" type="button" id="btn-gym-door" aria-label="ジムへ">
-                <span class="gym-gloves" aria-hidden="true"><svg viewBox="0 0 120 78"><g transform="rotate(-8 38 40)"><rect x="24" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M20 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H26c-4-4-6-10-6-18z" fill="#e63946" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="55" cy="36" rx="7" ry="10" fill="#e63946" stroke="#26221f" stroke-width="3.5"/><path d="M29 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g transform="rotate(8 82 40)"><rect x="68" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M64 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H70c-4-4-6-10-6-18z" fill="#d92b20" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="65" cy="36" rx="7" ry="10" fill="#d92b20" stroke="#26221f" stroke-width="3.5"/><path d="M73 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g></svg></span>
-                <span class="gym-doorway" aria-hidden="true"></span>
-                <span class="gym-plate"><span class="map-entry-label">ジムに はいる</span><span class="gym-arrow" aria-hidden="true">&gt;</span></span>
-              </button>
-            </div>
-          </div>
+          <button class="gym-door" type="button" id="btn-gym-door" aria-label="ジムに はいる">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 96" width="400" height="96" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="gd-navy" x2="0" y2="1">
+                  <stop stop-color="#365581"/><stop offset=".08" stop-color="#183663"/>
+                  <stop offset=".48" stop-color="#102449"/><stop offset=".5" stop-color="#0c1d41"/><stop offset="1" stop-color="#050d25"/>
+                </linearGradient>
+                <linearGradient id="gd-edge" x2="0" y2="1">
+                  <stop stop-color="white"/><stop offset=".6" stop-color="#fafbff"/><stop offset="1" stop-color="#adc4df"/>
+                </linearGradient>
+                <linearGradient id="gd-red" x2=".2" y2="1">
+                  <stop stop-color="#ff6455"/><stop offset=".47" stop-color="#f42728"/><stop offset="1" stop-color="#b90621"/>
+                </linearGradient>
+                <pattern id="gd-screen" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r=".8" fill="#070e25"/><circle cx="3" cy="3" r=".8" fill="#070e25"/>
+                </pattern>
+                <path id="gd-mitts" d="M45 300Q44 224 120 161L139 94Q150 66 219 80L254 90L279 49L296 46L322 96Q379 82 390 108L408 166Q499 229 478 330Q448 418 363 404Q314 400 292 353L280 323L254 365Q208 443 112 404Q48 377 45 300Z"/>
+                <clipPath id="gd-cut"><use xlink:href="#gd-mitts"/></clipPath>
+                <g id="gd-rivet" stroke="#091832" stroke-width=".8"><circle r="2.5" fill="#a5bbd9"/><path d="M-1.3 1.2L1.3-1.2"/><path d="M-1.7-.7Q-.9-2 .5-1.7" stroke="white" fill="none"/></g>
+              </defs>
+              <path fill="#111932" d="M0 0H400V96H0Z"/>
+              <rect x="3" y="4" width="394" height="87" rx="13" fill="url(#gd-navy)" stroke="url(#gd-edge)" stroke-width="3"/>
+              <path d="M14 7H149L99 87H14Q6 87 6 78V16Q6 7 14 7M388 8Q394 8 394 15V80Q394 87 387 87H290L339 8Z" fill="url(#gd-screen)" opacity=".52"/>
+              <path d="M8 16Q8 9 16 9H303L222 13H23Q12 13 8 16Z" fill="#8ebbef" opacity=".63"/>
+              <path d="M9 40L37 9H58L9 65ZM87 87L126 9H134L95 87Z" fill="url(#gd-red)"/>
+              <path d="M9 77L66 9H74L10 84ZM99 87L138 9H142L103 87Z" fill="#449ee8"/>
+              <path d="M120 21L126 15H329L323 21Z" fill="#ee2534"/>
+              <path d="M109 78L114 72H318L312 78Z" fill="#338ddf"/>
+              <path d="M131 23H313L130 24ZM118 70H308L309 69Z" fill="#f8fdff" opacity=".83"/>
+              <g transform="translate(9 -1) scale(.196)" stroke-linejoin="round">
+                <use xlink:href="#gd-mitts" transform="translate(0 11)" fill="#070d22" stroke="#070d22" stroke-width="40"/>
+                <use xlink:href="#gd-mitts" fill="#091323" stroke="#f9fdff" stroke-width="29"/>
+                <use xlink:href="#gd-mitts" fill="#78141e" stroke="#0e101b" stroke-width="10"/>
+                <image xlink:href="assets/road-to-ring.png" x="-780" y="-2295" width="3072" height="4608" clip-path="url(#gd-cut)"/>
+              </g>
+              <g transform="translate(222 57) skewX(-8)" font-family="'Noto Sans CJK JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-weight="900" font-size="31.5" letter-spacing=".65" text-anchor="middle" stroke-linejoin="round">
+                <text y="3" fill="#020c1b" stroke="#020c1b" stroke-width="3">ジムに はいる</text>
+                <text fill="#fff" stroke="#fff" stroke-width=".95">ジムに はいる</text>
+              </g>
+              <path d="M342 25H358L379 48L357 71H341L361 48Z" fill="#040f24" stroke="#040f24" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M342 23H358L379 46L357 69H341L361 46Z" fill="url(#gd-red)" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M346 25H357L374 44L356 28H349Z" fill="#ffa9a0"/>
+              <use xlink:href="#gd-rivet" x="14" y="15"/><use xlink:href="#gd-rivet" x="14" y="79"/>
+              <use xlink:href="#gd-rivet" x="386" y="15"/><use xlink:href="#gd-rivet" x="386" y="79"/>
+            </svg>
+          </button>
         </div>
         <p class="bracket-hint" id="map-note" style="display:none">はじめてなら、手前のジムでチュートリアル！</p>
       </section>
