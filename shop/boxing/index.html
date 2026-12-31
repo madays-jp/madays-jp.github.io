@@ -629,8 +629,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 @media (max-width:365px){
   #screen-select{ padding-top:6px; }
   .map-wrap{ margin-top:6px; }
-  .map-stage{ max-height:max(270px,calc(100dvh - 200px)); }
+  .map-stage{ max-height:max(270px,calc(100dvh - 212px)); }
 }
+
+/* Map gym area: the gym button alone (the trophy shelf lives on the gym page). */
+.gym-body{ justify-content:center; }
+.gym-door{ flex-direction:row; width:100%; max-width:560px; justify-content:center; align-items:center; gap:10px; padding:10px 12px; }
+.gym-gloves svg{ width:72px; }
+.gym-doorway{ flex:1; width:auto; height:52px; }
+.gym-plate{ flex:1.2; width:auto; }
 
 /* ---------- gym page ---------- */
 #screen-gym{ padding:14px 6px 22px; align-items:center; }
@@ -954,7 +961,6 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
                 <span class="gym-doorway" aria-hidden="true"></span>
                 <span class="gym-plate"><span class="map-entry-label" id="sign-name-tutorial"></span><span class="sign-status" id="sign-status-tutorial" hidden></span><span class="gym-arrow" aria-hidden="true">&gt;</span></span>
               </button>
-              <div class="shelf gym-shelf" id="shelf-select" aria-label="トロフィーの棚"></div>
             </div>
           </div>
         </div>
