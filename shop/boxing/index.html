@@ -959,7 +959,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
               <button class="gym-door" type="button" id="btn-gym-door" aria-label="ジムへ">
                 <span class="gym-gloves" aria-hidden="true"><svg viewBox="0 0 120 78"><g transform="rotate(-8 38 40)"><rect x="24" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M20 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H26c-4-4-6-10-6-18z" fill="#e63946" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="55" cy="36" rx="7" ry="10" fill="#e63946" stroke="#26221f" stroke-width="3.5"/><path d="M29 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g transform="rotate(8 82 40)"><rect x="68" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M64 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H70c-4-4-6-10-6-18z" fill="#d92b20" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="65" cy="36" rx="7" ry="10" fill="#d92b20" stroke="#26221f" stroke-width="3.5"/><path d="M73 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g></svg></span>
                 <span class="gym-doorway" aria-hidden="true"></span>
-                <span class="gym-plate"><span class="map-entry-label" id="sign-name-tutorial"></span><span class="sign-status" id="sign-status-tutorial" hidden></span><span class="gym-arrow" aria-hidden="true">&gt;</span></span>
+                <span class="gym-plate"><span class="map-entry-label">ジムに はいる</span><span class="gym-arrow" aria-hidden="true">&gt;</span></span>
               </button>
             </div>
           </div>
@@ -1274,10 +1274,13 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       function renderSelect(){
         renderShelf();
         TOURNAMENTS.forEach(function(t){
-          $("sign-name-" + t.id).textContent = t.name;
+          var nm = $("sign-name-" + t.id);
+          if (nm) nm.textContent = t.name;
           var st = $("sign-status-" + t.id);
-          st.textContent = tourStatusText(t);
-          st.className = "sign-status" + (records[t.id].wins > 0 ? " got" : "");
+          if (st){
+            st.textContent = tourStatusText(t);
+            st.className = "sign-status" + (records[t.id].wins > 0 ? " got" : "");
+          }
         });
         $("map-note").style.display = records.tutorial.wins === 0 ? "" : "none";
       }
