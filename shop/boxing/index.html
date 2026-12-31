@@ -532,6 +532,97 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
   .map-case .shelf-count{ font-size:.72rem; }
 }
 
+/* ---------- gym area on the map: gym door (tutorial entry) + wooden trophy shelf ---------- */
+.gym-area{
+  position:relative; z-index:2; border-top:3px solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.055) 0 2px, transparent 2px 52px),
+    linear-gradient(180deg,#bb8a4e,#a5713a);
+  box-shadow:inset 0 0 0 3px #7c4a1e, inset 0 0 0 7px #96652f;
+  padding:14px 12px 13px;
+}
+.gym-sign{
+  display:flex; justify-content:center;
+}
+.gym-sign-text{
+  position:relative; display:inline-block;
+  background:linear-gradient(180deg,#8a5a2b,#74481f);
+  color:#fff3da; font-weight:900; font-size:1.12rem; letter-spacing:.35em; text-indent:.35em;
+  border:3px solid #4e3010; border-radius:10px; padding:3px 18px 4px;
+  box-shadow:0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  text-shadow:0 1px 0 rgba(0,0,0,.45);
+}
+.gym-sign-text::before,.gym-sign-text::after{
+  content:""; position:absolute; top:50%; width:6px; height:6px; border-radius:50%;
+  background:#d9c9a8; box-shadow:inset 0 -1px 1px rgba(0,0,0,.5); transform:translateY(-50%);
+}
+.gym-sign-text::before{ left:6px; }
+.gym-sign-text::after{ right:6px; }
+.gym-body{ display:flex; gap:10px; margin-top:11px; align-items:stretch; }
+.gym-door{
+  flex:none; width:37%; display:flex; flex-direction:column; align-items:center; gap:5px;
+  background:linear-gradient(180deg,#f7e8c8,#f0d9ac);
+  border:3px solid var(--ink); border-radius:14px; box-shadow:0 4px 0 var(--ink);
+  padding:8px 6px 8px; cursor:pointer; color:var(--ink);
+  transition:transform .06s, box-shadow .06s;
+}
+.gym-door:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.gym-gloves{ line-height:0; }
+.gym-gloves svg{ width:64px; height:auto; display:block; }
+.gym-doorway{
+  width:72%; height:40px; border:2.5px solid var(--ink); border-radius:9px 9px 3px 3px;
+  background:linear-gradient(180deg,#2b1d12 0 26%,#e63946 26% 37%,#f5f5f5 37% 48%,#1667c4 48% 59%,#2b1d12 59% 100%);
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.55);
+}
+.gym-plate{
+  display:flex; align-items:center; justify-content:center; gap:3px; width:100%;
+  background:#fff; border:2.5px solid var(--ink); border-radius:10px; padding:4px 4px;
+  font-weight:800; font-size:.8rem; line-height:1.3; text-align:center;
+}
+.gym-plate .map-entry-label{ word-break:keep-all; }
+.gym-plate .sign-status{ display:none; }
+.gym-arrow{ font-weight:900; font-size:1.15em; flex:none; }
+.gym-shelf{
+  flex:1; margin-top:0; max-width:none; width:auto;
+  background:transparent; border:none; border-radius:0; box-shadow:none; padding:0;
+  display:flex; flex-direction:column;
+}
+.gym-shelf .shelf-title{ color:#fff3da; text-shadow:0 1px 0 rgba(0,0,0,.45); margin:1px 0 6px; }
+.gym-shelf .shelf-slots{
+  flex:1; gap:0; align-items:stretch;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 44px),
+    linear-gradient(180deg,#a5713a,#96652f);
+  border:3px solid #5d3a17; border-radius:12px; padding:9px 8px 9px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.22), 0 3px 0 rgba(0,0,0,.25);
+}
+.gym-shelf .shelf-slot{
+  background:transparent; border:none; border-radius:0; padding:0; gap:0;
+}
+.gym-shelf .shelf-icon{
+  display:block; width:100%; text-align:center; line-height:0;
+  padding-bottom:6px; border-bottom:8px solid #6f4520;
+  box-shadow:0 2px 0 rgba(255,255,255,.14);
+}
+.gym-shelf .shelf-icon svg, .gym-shelf .shelf-icon img{ width:46px; height:46px; }
+.gym-shelf .shelf-icon.grand svg, .gym-shelf .shelf-icon.grand img{ width:46px; height:46px; }
+.gym-shelf .shelf-texts{ margin-top:6px; }
+.gym-shelf .shelf-name{ color:#fff7e6; font-size:.76rem; white-space:nowrap; letter-spacing:-.02em; }
+.gym-shelf .shelf-count{ color:#ecd3a0; font-size:.76rem; }
+.gym-shelf .shelf-count.got{ color:#ffd94d; }
+@media (max-width:365px){
+  .gym-area{ padding:11px 9px 10px; }
+  .gym-body{ flex-direction:column; gap:9px; margin-top:9px; }
+  .gym-door{ flex-direction:row; width:auto; justify-content:center; gap:8px; padding:8px; }
+  .gym-gloves svg{ width:46px; }
+  .gym-doorway{ flex:1; width:auto; height:46px; }
+  .gym-plate{ flex:1.15; width:auto; font-size:.72rem; }
+  .gym-shelf .shelf-icon svg, .gym-shelf .shelf-icon img{ width:40px; height:40px; }
+  .gym-shelf .shelf-icon.grand svg, .gym-shelf .shelf-icon.grand img{ width:40px; height:40px; }
+  .gym-shelf .shelf-name{ font-size:.84rem; }
+  .gym-shelf .shelf-count{ font-size:.72rem; }
+}
+
 #bracket-name,.venue-gym .sign-name{ word-break:keep-all; overflow-wrap:anywhere; }
 #bracket-name{ font-size:clamp(1.1rem,5vw,1.35rem); }
 .record-warning{ margin:6px 10px 0; padding:6px; background:var(--paper); color:var(--red-dark); border-radius:8px; font-weight:700; text-align:center; font-size:.9rem; }
@@ -745,9 +836,18 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           <div class="map-stage">
             <img class="map-photo" src="assets/road-to-ring.png" alt="" draggable="false" />
             <button class="map-entry map-entry-main" type="button" data-entry="main"><span class="map-entry-label" id="sign-name-main"></span><span class="sign-status" id="sign-status-main" hidden></span><span class="map-entry-arrow" aria-hidden="true">&gt;</span></button>
-            <button class="map-entry map-entry-tutorial" type="button" data-entry="tutorial"><span class="map-entry-label" id="sign-name-tutorial"></span><span class="sign-status" id="sign-status-tutorial" hidden></span><span class="map-entry-arrow" aria-hidden="true">&gt;</span></button>
           </div>
-          <div class="shelf map-case" id="shelf-select" aria-label="トロフィーの展示ケース"></div>
+          <div class="gym-area">
+            <div class="gym-sign" aria-hidden="true"><span class="gym-sign-text">ジム</span></div>
+            <div class="gym-body">
+              <button class="gym-door" type="button" data-entry="tutorial" aria-label="ジムから チュートリアル トーナメントへ">
+                <span class="gym-gloves" aria-hidden="true"><svg viewBox="0 0 120 78"><g transform="rotate(-8 38 40)"><rect x="24" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M20 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H26c-4-4-6-10-6-18z" fill="#e63946" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="55" cy="36" rx="7" ry="10" fill="#e63946" stroke="#26221f" stroke-width="3.5"/><path d="M29 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g><g transform="rotate(8 82 40)"><rect x="68" y="50" width="28" height="16" rx="4" fill="#fdf6e3" stroke="#26221f" stroke-width="3.5"/><path d="M64 34c0-14 8-24 18-24s18 10 18 24c0 8-2 14-6 18H70c-4-4-6-10-6-18z" fill="#d92b20" stroke="#26221f" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="65" cy="36" rx="7" ry="10" fill="#d92b20" stroke="#26221f" stroke-width="3.5"/><path d="M73 44h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/></g></svg></span>
+                <span class="gym-doorway" aria-hidden="true"></span>
+                <span class="gym-plate"><span class="map-entry-label" id="sign-name-tutorial"></span><span class="sign-status" id="sign-status-tutorial" hidden></span><span class="gym-arrow" aria-hidden="true">&gt;</span></span>
+              </button>
+              <div class="shelf gym-shelf" id="shelf-select" aria-label="トロフィーの棚"></div>
+            </div>
+          </div>
         </div>
         <p class="bracket-hint" id="map-note" style="display:none">はじめてなら、手前のジムでチュートリアル！</p>
       </section>
