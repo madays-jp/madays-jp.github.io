@@ -769,6 +769,56 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 }
 .btn-run:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
 
+/* ---------- language switch (title screen) ---------- */
+.lang-switch{
+  display:flex; gap:4px; margin-bottom:14px; padding:4px;
+  background:#fff; border:3px solid var(--ink); border-radius:999px;
+  box-shadow:0 4px 0 var(--ink);
+}
+.lang-btn{
+  min-height:46px; padding:.35rem 1.15rem; border-radius:999px;
+  background:transparent; color:var(--muted); font-weight:800; font-size:1.08rem;
+  transition:background .12s, color .12s;
+}
+.lang-btn.on{ background:var(--red); color:#fff; box-shadow:inset 0 0 0 2.5px var(--ink); }
+.lang-btn:active{ transform:translateY(1px); }
+
+/* ---------- options: reset records ---------- */
+.opt-reset{ width:100%; max-width:400px; margin-top:14px; }
+.btn-reset{
+  width:100%; background:#fff; color:var(--red-dark); font-size:1rem; font-weight:800;
+  border:3px solid var(--ink); border-radius:999px; padding:.6rem 1rem;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .06s, box-shadow .06s;
+}
+.btn-reset:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.reset-confirm{
+  margin-top:12px; background:var(--paper); border:3px solid var(--ink); border-radius:18px;
+  box-shadow:0 5px 0 var(--ink); padding:12px 14px 14px; text-align:center;
+}
+.reset-msg{ margin:0 0 10px; font-weight:800; font-size:1rem; }
+.reset-btns{ display:flex; gap:10px; }
+.btn-reset-yes{
+  flex:1; background:var(--red); color:#fff; font-weight:800; font-size:1rem;
+  border:3px solid var(--ink); border-radius:999px; padding:.55rem 1rem;
+  box-shadow:0 4px 0 var(--ink);
+}
+.btn-reset-yes:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.btn-reset-no{
+  flex:1; background:#fff; color:var(--ink); font-weight:800; font-size:1rem;
+  border:3px solid var(--ink); border-radius:999px; padding:.55rem 1rem;
+  box-shadow:0 4px 0 var(--ink);
+}
+.btn-reset-no:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.reset-done{
+  margin:12px 0 0; text-align:center; font-weight:800; font-size:1rem; color:#9fe8ae;
+}
+
+/* ---------- English-mode overrides ---------- */
+body.lang-en .announce:before{ content:"Dodge away from the glowing glove!"; }
+.gd-en{ display:none; }
+body.lang-en .gd-en{ display:block; }
+body.lang-en .gd-ja{ display:none; }
 
 </style>
   </head>
@@ -778,6 +828,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
       <!-- ================= TITLE ================= -->
       <section class="screen active" id="screen-title" aria-label="タイトル画面">
+        <div class="lang-switch" role="group" aria-label="言語 / Language">
+          <button class="lang-btn on" id="lang-ja" type="button" aria-pressed="true">日本語</button>
+          <button class="lang-btn" id="lang-en" type="button" aria-pressed="false">English</button>
+        </div>
         <button class="btn-mute btn-mute-title js-mute" type="button" aria-label="音を消す">
           <svg class="icon-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1d2440"/>
@@ -789,24 +843,24 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           </svg>
         </button>
         <h1 class="game-title-logo"><img class="game-logo" src="assets/niini-logo.svg" alt="ミズーのにいにのボクシング" /></h1>
-        <p class="title-sub">よけて、うつ！ タイミング勝負のトーナメント</p>
+        <p class="title-sub" id="title-sub">よけて、うつ！ タイミング勝負のトーナメント</p>
 
         <!-- Niinii hero illustration -->
         <img class="title-hero" src="assets/niini-title.webp" alt="赤いグローブでパンチを繰り出すにいに" />
 
 <button class="btn-start" id="btn-start" type="button">トーナメントへ</button>
 <button class="btn-options" id="btn-options" type="button">オプション</button>
-<details class="guide"><summary>あそびかた</summary><div class="howto">
+<details class="guide"><summary id="guide-summary">あそびかた</summary><div class="howto">
 
           <ol>
-            <li><span>あいてが <span class="hl-gold">黄色く光ったら</span> 合図。グローブのある側と<span class="hl">反対</span>へ よけよう。</span></li>
-            <li><span>よけると あいてが ふらつく。<span class="hl">星が出ている間に パンチ</span>で カウンター大ダメージ！</span></li>
-            <li><span>ふだんのパンチは 小ダメージ。あいてに ガードされることもあるよ。</span></li>
-            <li><span>パンチを受けると ハートが 1つ減る。<span class="hl">3つ無くなると まけ</span>。</span></li>
+            <li><span id="howto-1">あいてが <span class="hl-gold">黄色く光ったら</span> 合図。グローブのある側と<span class="hl">反対</span>へ よけよう。</span></li>
+            <li><span id="howto-2">よけると あいてが ふらつく。<span class="hl">星が出ている間に パンチ</span>で カウンター大ダメージ！</span></li>
+            <li><span id="howto-3">ふだんのパンチは 小ダメージ。あいてに ガードされることもあるよ。</span></li>
+            <li><span id="howto-4">パンチを受けると ハートが 1つ減る。<span class="hl">3つ無くなると まけ</span>。</span></li>
           </ol>
 </div></details>
 
-        <p class="title-note">ボタンでも キーボード（← → キーと スペース）でも あそべます。<br />音が出ます。右上のボタンで 消せます。</p>
+        <p class="title-note" id="title-note">ボタンでも キーボード（← → キーと スペース）でも あそべます。<br />音が出ます。右上のボタンで 消せます。</p>
       </section>
 
       <!-- ================= GAME ================= -->
@@ -816,7 +870,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
             <span class="match-label" id="match-label">1人目</span>
             <span class="opp-name" id="opp-name">まるお</span>
           <div class="hearts-row">
-            <span class="hearts-label">にいに</span>
+            <span class="hearts-label" id="hearts-label">にいに</span>
             <div class="hearts" id="hearts" aria-label="にいにのハート"></div>
           </div>
             <button class="btn-mute js-mute" type="button" aria-label="音を消す">
@@ -831,7 +885,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
             </button>
           </div>
           <div class="hp-row">
-            <span class="hp-label">あいて HP</span>
+            <span class="hp-label" id="hp-label">あいて HP</span>
             <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
             <span class="hp-num" id="hp-num">60</span>
           </div>
@@ -885,23 +939,23 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         <div class="controls">
           <button class="ctl-btn ctl-dodge" id="btn-dodge-left" type="button" aria-label="左へよける">
             <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M26 8 L12 20 L26 32" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="ctl-main">左よけ</span>
-            <span class="ctl-sub">← キー</span>
+            <span class="ctl-main" id="ctl-dodge-l-main">左よけ</span>
+            <span class="ctl-sub" id="ctl-dodge-l-sub">← キー</span>
           </button>
           <button class="ctl-btn ctl-punch" id="btn-punch" type="button" aria-label="パンチ">
             <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M13 22 v-6 a4 4 0 0 1 8 0 v-3 a4 4 0 0 1 8 0 v9 q0 10 -9 10 q-8 0 -11 -7 l-2 -6 q-1 -4 2 -5 q3 -1 4 3z" fill="#fff" stroke="#b91f2e" stroke-width="2"/>
             </svg>
-            <span class="ctl-main">パンチ</span>
-            <span class="ctl-sub">スペース キー</span>
+            <span class="ctl-main" id="ctl-punch-main">パンチ</span>
+            <span class="ctl-sub" id="ctl-punch-sub">スペース キー</span>
           </button>
           <button class="ctl-btn ctl-dodge" id="btn-dodge-right" type="button" aria-label="右へよける">
             <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M14 8 L28 20 L14 32" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="ctl-main">右よけ</span>
-            <span class="ctl-sub">→ キー</span>
+            <span class="ctl-main" id="ctl-dodge-r-main">右よけ</span>
+            <span class="ctl-sub" id="ctl-dodge-r-sub">→ キー</span>
           </button>
         </div>
-        <div class="controls-hint">あいての グローブと 反対の むきへ よけると カウンターの チャンス！</div>
+        <div class="controls-hint" id="controls-hint">あいての グローブと 反対の むきへ よけると カウンターの チャンス！</div>
       </section>
 
       <!-- ================= RESULT ================= -->
@@ -920,7 +974,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       <!-- ================= TOURNAMENT SELECT (MAP) ================= -->
       <section class="screen" id="screen-select" aria-label="大会マップ">
         <div class="sub-top">
-          <h2 class="sub-title">大会マップ</h2>
+          <h2 class="sub-title" id="select-title">大会マップ</h2>
           <button class="btn-back" id="btn-select-title" type="button">タイトルへ もどる</button>
         </div>
         <div class="map-wrap">
@@ -963,9 +1017,13 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
                 <use xlink:href="#gd-mitts" fill="#78141e" stroke="#0e101b" stroke-width="10"/>
                 <image xlink:href="assets/road-to-ring.png" x="-780" y="-2295" width="3072" height="4608" clip-path="url(#gd-cut)"/>
               </g>
-              <g transform="translate(222 57) skewX(-8)" font-family="'Noto Sans CJK JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-weight="900" font-size="31.5" letter-spacing=".65" text-anchor="middle" stroke-linejoin="round">
+              <g class="gd-ja" transform="translate(222 57) skewX(-8)" font-family="'Noto Sans CJK JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-weight="900" font-size="31.5" letter-spacing=".65" text-anchor="middle" stroke-linejoin="round">
                 <text y="3" fill="#020c1b" stroke="#020c1b" stroke-width="3">ジムに はいる</text>
                 <text fill="#fff" stroke="#fff" stroke-width=".95">ジムに はいる</text>
+              </g>
+              <g class="gd-en" transform="translate(222 57) skewX(-8)" font-family="'Noto Sans CJK JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-weight="900" font-size="25" letter-spacing=".4" text-anchor="middle" stroke-linejoin="round">
+                <text y="3" fill="#020c1b" stroke="#020c1b" stroke-width="3">Enter the Gym</text>
+                <text fill="#fff" stroke="#fff" stroke-width=".95">Enter the Gym</text>
               </g>
               <path d="M342 25H358L379 48L357 71H341L361 48Z" fill="#040f24" stroke="#040f24" stroke-width="5" stroke-linejoin="round"/>
               <path d="M342 23H358L379 46L357 69H341L361 46Z" fill="url(#gd-red)" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>
@@ -981,7 +1039,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       <!-- ================= GYM PAGE ================= -->
       <section class="screen" id="screen-gym" aria-label="ジム">
         <div class="sub-top">
-          <h2 class="sub-title">ジム</h2>
+          <h2 class="sub-title" id="gym-title">ジム</h2>
           <button class="btn-back" id="btn-gym-map" type="button">マップへ もどる</button>
         </div>
         <div class="gym-room" aria-hidden="true"></div>
@@ -1041,7 +1099,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
                 <path d="M4 166H396M7 209H392" stroke="#ffe091" stroke-width="2"/>
               </g>
             </svg>
-            <h3 class="cabinet-title">トロフィーのたな</h3>
+            <h3 class="cabinet-title" id="cabinet-title">トロフィーのたな</h3>
             <div class="cup-rail" id="cup-rail" tabindex="0" role="list" aria-label="左右にスワイプしてトロフィーを見る"></div>
             <button type="button" class="cabinet-nav prev" aria-label="左のトロフィーを見る" aria-controls="cup-rail" disabled></button>
             <button type="button" class="cabinet-nav next" aria-label="右のトロフィーを見る" aria-controls="cup-rail"></button>
@@ -1067,18 +1125,33 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       <!-- ================= OPTIONS ================= -->
       <section class="screen" id="screen-options" aria-label="オプション">
         <div class="sub-top">
-          <h2 class="sub-title">オプション</h2>
+          <h2 class="sub-title" id="options-title">オプション</h2>
           <button class="btn-back" id="btn-options-title" type="button">タイトルへ もどる</button>
         </div>
-        <div class="opt-list" aria-label="音の設定">
+        <div class="opt-list" id="opt-list" aria-label="音の設定">
           <div class="opt-row">
             <span class="opt-label">BGM</span>
             <button class="opt-toggle" id="opt-bgm" type="button" aria-pressed="true">オン</button>
           </div>
           <div class="opt-row">
-            <span class="opt-label">こうかおん</span>
+            <span class="opt-label" id="opt-se-label">こうかおん</span>
             <button class="opt-toggle" id="opt-se" type="button" aria-pressed="true">オン</button>
           </div>
+          <div class="opt-row">
+            <span class="opt-label" id="opt-vib-label">バイブレーション</span>
+            <button class="opt-toggle" id="opt-vib" type="button" aria-pressed="true">オン</button>
+          </div>
+        </div>
+        <div class="opt-reset">
+          <button class="btn-reset" id="btn-reset-records" type="button">記録のリセット</button>
+          <div class="reset-confirm" id="reset-confirm" hidden>
+            <p class="reset-msg" id="reset-msg">本当に記録を消しますか？</p>
+            <div class="reset-btns">
+              <button class="btn-reset-yes" id="btn-reset-yes" type="button">消す</button>
+              <button class="btn-reset-no" id="btn-reset-no" type="button">やめる</button>
+            </div>
+          </div>
+          <p class="reset-done" id="reset-done" role="status" hidden>記録を消しました</p>
         </div>
         <div class="shelf" id="shelf-options" aria-label="トロフィーの棚"></div>
       </section>
@@ -1089,15 +1162,88 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
     (function(){
       "use strict";
 
-      /* ================= Settings (sound) ================= */
+      /* ================= Settings (sound / vibration / language) ================= */
       var SETTINGS_KEY = "niini-boxing-settings-v1";
-      var settings = { bgm: true, se: true };
+      var settings = { bgm: true, se: true, vib: true, lang: null };
       try {
         var savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-        if (savedSettings) settings = { bgm: savedSettings.bgm !== false, se: savedSettings.se !== false };
-      } catch(e){ settings = { bgm: true, se: true }; }
+        if (savedSettings) settings = {
+          bgm: savedSettings.bgm !== false,
+          se: savedSettings.se !== false,
+          vib: savedSettings.vib !== false,
+          lang: (savedSettings.lang === "en" || savedSettings.lang === "ja") ? savedSettings.lang : null
+        };
+      } catch(e){ settings = { bgm: true, se: true, vib: true, lang: null }; }
+      if (!settings.lang) {
+        var navLang = (navigator.language || "ja").toLowerCase();
+        settings.lang = navLang.indexOf("en") === 0 ? "en" : "ja";
+      }
       function saveSettings(){
         try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch(e){}
+      }
+      function isEn(){ return settings.lang === "en"; }
+
+      /* ================= UI strings (ja / en) ================= */
+      var STR = {
+        ja: {
+          on:"オン", off:"オフ",
+          mute:"音を消す", unmute:"音を出す",
+          niinii:"にいに",
+          shelfTitle:"トロフィーの たな",
+          notYet:"まだ ない", cantCheck:"確認できません", cantCheckRecords:"記録を確認できません",
+          statusUnreadable:"記録が 読めません", statusNone:"トロフィー まだ",
+          portraitLabel:"にいにの写真", nextOne:"つぎの１こ", emptySlot:"空き",
+          tbd:"？？？", champCap:"ゆうしょう", nextPill:"つぎは ここ！", startMatch:"試合をはじめる",
+          hintLost:"まけてしまった…。もう一度 1回戦から 挑戦しよう！",
+          hintNormal:"光っている 試合を タップすると しあい開始！ 勝つと 線が 赤く のびていくよ。",
+          runFromStart:"1回戦から 挑戦する", runAgain:"もう一度 挑戦する",
+          warnUnsaved:"優勝は未保存。閉じずに画面を移ると再試行します。",
+          warnUnreadable:"記録が読めません。上書きせずに保護しています。",
+          tutGlow:"あいてが <span class='big'>ひかったら</span> よけよう！",
+          twoDodges:"<span class='big'>2かい よけよう！</span>",
+          thirdComing:"<span class='big'>3発目が くる！</span> 光ったら よけよう",
+          charging:"タメている… <span class='big'>光ったら</span> よけよう！",
+          nowPunch:"<span class='big'>いまだ！ パンチ！</span>",
+          counterGreat:"そのちょうし！ <span class='big'>カウンター</span>で 大ダメージ！",
+          hitHint:"あいての グローブと <span class='big'>反対</span>へ よけよう",
+          popShoulder:"かたを ひいた！", popFeint:"フェイント！", popDodged:"よけた！",
+          popHurt:"いたっ！", popCounter:"カウンター！", popGuarded:"ガードされた！", popHit:"あたった！",
+          btnBracket:"トーナメント表を みる", btnFightAgain:"もう一度 たたかう"
+        },
+        en: {
+          on:"On", off:"Off",
+          mute:"Mute sound", unmute:"Unmute sound",
+          niinii:"Niinii",
+          shelfTitle:"Trophy Shelf",
+          notYet:"Not yet", cantCheck:"Can't check", cantCheckRecords:"Can't check records",
+          statusUnreadable:"Can't read records", statusNone:"No trophy yet",
+          portraitLabel:"Niinii's photo", nextOne:"Next one", emptySlot:"Empty",
+          tbd:"???", champCap:"Champion", nextPill:"Next match!", startMatch:"Start the match",
+          hintLost:"You lost... Try again from Round 1!",
+          hintNormal:"Tap the glowing match to start! Win and the red line grows.",
+          runFromStart:"Start from Round 1", runAgain:"Play Again",
+          warnUnsaved:"Your win isn't saved yet. Stay on this page and we'll retry.",
+          warnUnreadable:"Records can't be read. They're protected and won't be overwritten.",
+          tutGlow:"When your rival <span class='big'>glows</span>, dodge!",
+          twoDodges:"<span class='big'>Dodge twice!</span>",
+          thirdComing:"<span class='big'>Here comes #3!</span> Dodge when it glows",
+          charging:"Charging up... <span class='big'>Dodge when it glows!</span>",
+          nowPunch:"<span class='big'>Now! Punch!</span>",
+          counterGreat:"That's it! A <span class='big'>counter</span> for big damage!",
+          hitHint:"Dodge <span class='big'>away</span> from the glove",
+          popShoulder:"Shoulder pulled!", popFeint:"Feint!", popDodged:"Dodged!",
+          popHurt:"Ouch!", popCounter:"Counter!", popGuarded:"Blocked!", popHit:"Hit!",
+          btnBracket:"See the Bracket", btnFightAgain:"Fight Again"
+        }
+      };
+      function t(key){ return STR[settings.lang][key] || STR.ja[key] || key; }
+
+      /* ================= Vibration ================= */
+      function buzz(pattern){
+        if (!settings.vib) return;
+        try {
+          if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(pattern);
+        } catch(e){}
       }
 
       /* ================= Audio ================= */
@@ -1190,38 +1336,53 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       /* ================= Data ================= */
       var OPPONENTS = [
         { name:"まるお", title:"笑顔の同級生", img:"assets/enemy-maruo-ink.webp",
+          nameEn:"Maruo", titleEn:"The Smiling Classmate",
           pattern:"single",
           maxHp:60, telegraph:1150, idleMin:1300, idleMax:2100, stagger:2500,
           counter:20, normal:6, feintChance:0,
-          intro:"まるおは ゆっくり うってくるよ。光ったら よけてみよう！" },
+          intro:"まるおは ゆっくり うってくるよ。光ったら よけてみよう！",
+          introEn:"Maruo punches nice and slow. When he glows, try dodging!" },
         { name:"キレオ", title:"フェイントの名手", img:"assets/enemy-kireo-ink.webp",
+          nameEn:"Kireo", titleEn:"Master of Feints",
           pattern:"single",
           maxHp:80, telegraph:820, idleMin:950, idleMax:1600, stagger:2100,
           counter:20, normal:6, feintChance:0.38,
-          intro:"キレオは 光っても すぐ うたないことがある。フェイントに 気をつけて！" },
+          intro:"キレオは 光っても すぐ うたないことがある。フェイントに 気をつけて！",
+          introEn:"Kireo sometimes glows but doesn't punch right away. Watch out for feints!" },
         { name:"ゴリキング", title:"頼れるチーム主将", img:"assets/enemy-goriking-ink.webp",
+          nameEn:"Goriking", titleEn:"The Trusty Team Captain",
           pattern:"single",
           maxHp:100, telegraph:580, idleMin:700, idleMax:1250, stagger:1800,
           counter:25, normal:5, feintChance:0.3,
-          intro:"ゴリキングは とっても 速い！光った しゅんかんに よけよう！" },
+          intro:"ゴリキングは とっても 速い！光った しゅんかんに よけよう！",
+          introEn:"Goriking is super fast! Dodge the moment he glows!" },
 
 
         { name:"レン", title:"ワンツー", img:"assets/enemy-ren-ink.webp",
+          nameEn:"Ren", titleEn:"One-Two Punch",
           pattern:"onetwo",
           maxHp:90, telegraph:900, idleMin:1100, idleMax:1800, stagger:2300,
           counter:20, normal:6, feintChance:0,
-          intro:"レンは 2回 つづけて うってくる。1発目を よけたら 反対の拳が 光るよ。2かい よけよう！" },
+          intro:"レンは 2回 つづけて うってくる。1発目を よけたら 反対の拳が 光るよ。2かい よけよう！",
+          introEn:"Ren punches twice in a row. Dodge the first one, then the other glove glows. Dodge twice!" },
         { name:"シズマ", title:"タメ打ち", img:"assets/enemy-shizuma-ink.webp",
+          nameEn:"Shizuma", titleEn:"The Charge-Up Punch",
           pattern:"charge", chargeTime:1150,
           maxHp:90, telegraph:950, idleMin:1200, idleMax:1900, stagger:2200,
           counter:20, normal:6, feintChance:0,
-          intro:"シズマは 腰を 落として タメてから うつ。沈んでいる時は まだ光らない。光ったら よけよう！" },
+          intro:"シズマは 腰を 落として タメてから うつ。沈んでいる時は まだ光らない。光ったら よけよう！",
+          introEn:"Shizuma crouches down to charge up before he punches. He doesn't glow while crouching. Dodge when he glows!" },
         { name:"ハヤテ", title:"連打の主将", img:"assets/enemy-hayate-ink.webp",
+          nameEn:"Hayate", titleEn:"Combo Captain",
           pattern:"combo", thirdChance:0.45,
           maxHp:110, telegraph:700, idleMin:850, idleMax:1400, stagger:2000,
           counter:25, normal:5, feintChance:0,
-          intro:"ハヤテは ワンツーの後、肩を ひいたら 3発目が くる。星が出たら パンチ、光ったら よけよう！" }
+          intro:"ハヤテは ワンツーの後、肩を ひいたら 3発目が くる。星が出たら パンチ、光ったら よけよう！",
+          introEn:"After Hayate's one-two, if he pulls his shoulder back, a 3rd punch is coming. Punch at the stars, dodge the glow!" }
       ];
+      function oppName(o){ return isEn() ? o.nameEn : o.name; }
+      function oppTitle(o){ return isEn() ? o.titleEn : o.title; }
+      function oppIntro(o){ return isEn() ? o.introEn : o.intro; }
 
       /* ================= DOM ================= */
       function $(id){ return document.getElementById(id); }
@@ -1254,13 +1415,24 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       var TROPHY_BRONZE = '<img src="assets/cup-bronze.svg" alt="" draggable="false" />';
       var TOURNAMENTS = [
         { id:"tutorial", name:"チュートリアル トーナメント", short:"チュートリアル",
+          nameEn:"Tutorial Tournament", shortEn:"Tutorial",
           sub:"基本を おぼえる 3試合。よける・星で反撃・フェイントを 練習しよう。",
-          first:0, names:["タク","ユウ","ソラ","ケン"] },
+          subEn:"3 matches to learn the basics: dodging, star counters, and feints.",
+          first:0, names:["タク","ユウ","ソラ","ケン"], namesEn:["Taku","Yuu","Sora","Ken"] },
         { id:"main", name:"通常トーナメント", short:"通常",
+          nameEn:"Main Tournament", shortEn:"Main",
           sub:"ワンツー・タメ・連打が 出る 本番の 3試合。",
-          first:3, names:["ダイ","リク","ジン","ハル"] }
+          subEn:"The real 3 matches: one-twos, charge-ups, and combos.",
+          first:3, names:["ダイ","リク","ジン","ハル"], namesEn:["Dai","Riku","Jin","Haru"] }
       ];
       var ROUND_LABELS = ["1回戦", "準決勝", "決勝"];
+      var ROUND_LABELS_EN = ["Round 1", "Semifinal", "Final"];
+      function tourName(tour){ return isEn() ? tour.nameEn : tour.name; }
+      function tourShort(tour){ return isEn() ? tour.shortEn : tour.short; }
+      function tourNames(tour){ return isEn() ? tour.namesEn : tour.names; }
+      function roundLabel(i){ return isEn() ? ROUND_LABELS_EN[i] : ROUND_LABELS[i]; }
+      function winsText(n){ return isEn() ? (n + (n === 1 ? " Win" : " Wins")) : ("ゆうしょう " + n + "回"); }
+      function cupWinsText(n){ return isEn() ? (n + (n === 1 ? " Win" : " Wins")) : ("優勝 " + n + "回"); }
       function tourOf(matchIdx){
         for (var i = 0; i < TOURNAMENTS.length; i++){
           if (matchIdx >= TOURNAMENTS[i].first && matchIdx < TOURNAMENTS[i].first + 3) return TOURNAMENTS[i];
@@ -1354,22 +1526,31 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         }
         scheduleWinRetry();
         warning.textContent = hasPendingWins()
-          ? "優勝は未保存。閉じずに画面を移ると再試行します。"
-          : unreadable ? "記録が読めません。上書きせずに保護しています。" : "";
+          ? t("warnUnsaved")
+          : unreadable ? t("warnUnreadable") : "";
         warning.hidden = !warning.textContent || !!(G && G.screen === "game");
       }
 
       function shelfHtml(){
-        var html = '<p class="shelf-title">トロフィーの たな</p><div class="shelf-slots">';
-        TOURNAMENTS.forEach(function(t){
-          var w = records[t.id].wins, got = !unreadable && w > 0;
+        var html = '<p class="shelf-title">' + t("shelfTitle") + '</p><div class="shelf-slots">';
+        TOURNAMENTS.forEach(function(tour){
+          var w = records[tour.id].wins, got = !unreadable && w > 0;
           html += '<div class="shelf-slot">'
-            + '<span class="shelf-icon' + (t.id === "main" ? " grand" : "") + (got ? "" : " lost") + '">' + trophySvg(t) + '</span>'
-            + '<span class="shelf-texts"><span class="shelf-name">' + t.short + '</span>'
-            + '<span class="shelf-count' + (got ? " got" : "") + '">' + (unreadable ? "確認できません" : got ? "ゆうしょう " + w + "回" : "まだ ない") + '</span></span>'
+            + '<span class="shelf-icon' + (tour.id === "main" ? " grand" : "") + (got ? "" : " lost") + '">' + trophySvg(tour) + '</span>'
+            + '<span class="shelf-texts"><span class="shelf-name">' + tourShort(tour) + '</span>'
+            + '<span class="shelf-count' + (got ? " got" : "") + '">' + (unreadable ? t("cantCheck") : got ? winsText(w) : t("notYet")) + '</span></span>'
             + '</div>';
         });
         return html + '</div>';
+      }
+
+      /* Reset the saved trophy records only. Settings (sound / vibration /
+         language) live under a different key and are never touched here. */
+      function resetRecords(){
+        records = freshRecords();
+        pending.tutorial = 0; pending.main = 0; retryStep = 0;
+        try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(records)); } catch(e){}
+        renderShelf();
       }
       /* Presentation only. Saved records store totals, not a win history.
          One cup per tournament: repeat wins raise the count on its plate
@@ -1382,21 +1563,21 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         var size = BigInt(TOURNAMENTS.length + 2), limit = BigInt(48), last = size>limit ? size-limit : zero;
         var start = zero;
         var summary = cabinet.querySelector(".cup-summary");
-        summary.innerHTML = unreadable ? "記録を確認できません" : totals[0]>1 || totals[1]>1 ?
-          TOURNAMENTS.map(function(t,i){return "<span>"+t.short+"<b>"+totals[i]+"回</b></span>";}).join("") : "";
+        summary.innerHTML = unreadable ? t("cantCheckRecords") : totals[0]>1 || totals[1]>1 ?
+          TOURNAMENTS.map(function(tour,i){return "<span>"+tourShort(tour)+"<b>"+cupWinsText(totals[i])+"</b></span>";}).join("") : "";
 
         function slot(n){
           var kind, body, plate, label;
           if(n===zero){
             kind = "portrait";
             body = '<span class="photo-mat"><img class="gym-niini" draggable="false" src="assets/niini-rear.webp" alt=""></span>';
-            label = "にいにの写真"; plate = "にいに";
+            label = t("portraitLabel"); plate = t("niinii");
           }else if(n===size-one){
-            kind = "future"; label = unreadable ? "空き" : "つぎの１こ"; body = ""; plate = label;
+            kind = "future"; label = unreadable ? t("emptySlot") : t("nextOne"); body = ""; plate = label;
           }else{
             var side = Number(n - one);
-            var name=TOURNAMENTS[side].short, has=totals[side]>0;
-            var caption = unreadable ? "確認できません" : !has ? "まだ ない" : "優勝 " + totals[side] + "回";
+            var name=tourShort(TOURNAMENTS[side]), has=totals[side]>0;
+            var caption = unreadable ? t("cantCheck") : !has ? t("notYet") : cupWinsText(totals[side]);
             kind = TOURNAMENTS[side].id+(has?" earned":" unwon");
             label = name+" "+caption;
             body = trophySvg(TOURNAMENTS[side]);
@@ -1468,35 +1649,36 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
          fighters (name-only vs name-only is fixed too), and their results
          fill in only as Niinii wins his own matches. */
       function bracketRounds(tour){
-        var R = [OPPONENTS[tour.first].name, OPPONENTS[tour.first + 1].name, OPPONENTS[tour.first + 2].name];
-        var N = tour.names;
+        var R = [oppName(OPPONENTS[tour.first]), oppName(OPPONENTS[tour.first + 1]), oppName(OPPONENTS[tour.first + 2])];
+        var N = tourNames(tour);
+        var me = t("niinii");
         return [
           { label:"1回戦", matches:[
-            { a:"にいに", b:R[0], playable:0 },
+            { a:me, b:R[0], playable:0 },
             { a:R[1], b:N[0], fixed:R[1] },
             { a:R[2], b:N[1], fixed:R[2] },
             { a:N[2], b:N[3], fixed:N[2] } ] },
           { label:"準決勝", matches:[
-            { a:"にいに", b:R[1], playable:1, bTbdAfter:0 },
+            { a:me, b:R[1], playable:1, bTbdAfter:0 },
             { a:R[2], b:N[2], fixed:R[2], bTbdAfter:0 } ] },
           { label:"決勝", matches:[
-            { a:"にいに", b:R[2], playable:2, bTbdAfter:1 } ] }
+            { a:me, b:R[2], playable:2, bTbdAfter:1 } ] }
         ];
       }
-      function tourStatusText(t){
-        if (unreadable) return "記録が 読めません";
-        var w = records[t.id].wins;
-        return w > 0 ? "トロフィー あり（ゆうしょう " + w + "回）" : "トロフィー まだ";
+      function tourStatusText(tour){
+        if (unreadable) return t("statusUnreadable");
+        var w = records[tour.id].wins;
+        return w > 0 ? (isEn() ? "Trophy won (" + winsText(w) + ")" : "トロフィー あり（" + winsText(w) + "）") : t("statusNone");
       }
       function renderSelect(){
         renderShelf();
-        TOURNAMENTS.forEach(function(t){
-          var nm = $("sign-name-" + t.id);
-          if (nm) nm.textContent = t.name;
-          var st = $("sign-status-" + t.id);
+        TOURNAMENTS.forEach(function(tour){
+          var nm = $("sign-name-" + tour.id);
+          if (nm) nm.textContent = tourName(tour);
+          var st = $("sign-status-" + tour.id);
           if (st){
-            st.textContent = tourStatusText(t);
-            st.className = "sign-status" + (records[t.id].wins > 0 ? " got" : "");
+            st.textContent = tourStatusText(tour);
+            st.className = "sign-status" + (records[tour.id].wins > 0 ? " got" : "");
           }
         });
         $("map-note").style.display = records.tutorial.wins === 0 ? "" : "none";
@@ -1527,9 +1709,9 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       function renderBracket(){
         if (unreadable || pending.tutorial || pending.main) renderShelf();
         var tour = viewTour, ts = TSTATE[tour.id], s = ts.stage;
-        $("bracket-name").textContent = tour.name;
+        $("bracket-name").textContent = tourName(tour);
         $("bracket-status").textContent = tourStatusText(tour)
-          + (!ts.lost && s < 3 ? " ／ つぎは " + ROUND_LABELS[s] : "");
+          + (!ts.lost && s < 3 ? (isEn() ? " / Next: " : " ／ つぎは ") + roundLabel(s) : "");
         var rounds = bracketRounds(tour);
         var states = rounds.map(function(round, ri){
           return round.matches.map(function(m){ return matchState(tour, ri, m); });
@@ -1563,14 +1745,14 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
               if (st.decided) slot.cls = st.winner === name ? "win" : "lose";
               else if (st.next) {
                 slot.cls = "next";
-                slot.extra = ' data-start-match="' + m.playable + '" role="button" aria-label="試合をはじめる"';
+                slot.extra = ' data-start-match="' + m.playable + '" role="button" aria-label="' + t("startMatch") + '"';
                 if (side === 0) {
-                  pill = '<div class="next-pill" style="left:' + Math.max(14.5, TREE.tierX[ri][idx] / 4) + '%;top:' + ((TREE.tierY[ri] - TREE.tierH[ri] / 2 - 6) / 5.2) + '%">つぎは ここ！</div>';
+                  pill = '<div class="next-pill" style="left:' + Math.max(14.5, TREE.tierX[ri][idx] / 4) + '%;top:' + ((TREE.tierY[ri] - TREE.tierH[ri] / 2 - 6) / 5.2) + '%">' + t("nextPill") + '</div>';
                 }
               }
             });
             if (!slots[ri + 1]) slots[ri + 1] = [];
-            slots[ri + 1][mi] = { name: st.decided ? st.winner : "？？？", cls: st.decided ? "" : "tbd", extra: "" };
+            slots[ri + 1][mi] = { name: st.decided ? st.winner : t("tbd"), cls: st.decided ? "" : "tbd", extra: "" };
           });
         });
         if (champ && slots[3] && slots[3][0]) slots[3][0].cls = "win";
@@ -1584,19 +1766,19 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         });
         $("tree-wrap").innerHTML =
           '<svg class="tree-lines" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>'
-          + '<div class="tree-trophy' + (champ ? "" : " lost") + '">' + trophySvg(tour) + '<span class="trophy-cap">ゆうしょう</span></div>'
+          + '<div class="tree-trophy' + (champ ? "" : " lost") + '">' + trophySvg(tour) + '<span class="trophy-cap">' + t("champCap") + '</span></div>'
           + boxes + pill;
         var hint = $("bracket-hint"), runBtn = $("btn-run");
         if (ts.lost) {
-          hint.textContent = "まけてしまった…。もう一度 1回戦から 挑戦しよう！";
-          runBtn.textContent = "1回戦から 挑戦する";
+          hint.textContent = t("hintLost");
+          runBtn.textContent = t("runFromStart");
           runBtn.style.display = "";
         } else if (champ) {
-          hint.textContent = tour.name + " ゆうしょう！ おめでとう！";
-          runBtn.textContent = "もう一度 挑戦する";
+          hint.textContent = isEn() ? ("You won the " + tourName(tour) + "! Great job!") : (tour.name + " ゆうしょう！ おめでとう！");
+          runBtn.textContent = t("runAgain");
           runBtn.style.display = "";
         } else {
-          hint.textContent = "光っている 試合を タップすると しあい開始！ 勝つと 線が 赤く のびていくよ。";
+          hint.textContent = t("hintNormal");
           runBtn.style.display = "none";
         }
       }
@@ -1753,10 +1935,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         if(img.complete&&img.naturalWidth)paint();else img.addEventListener("load",paint,{once:true});
 
 
-        oppImg.alt = "対戦相手 " + o.name + "（" + o.title + "）";
+        oppImg.alt = isEn() ? ("Rival: " + oppName(o) + " (" + oppTitle(o) + ")") : ("対戦相手 " + o.name + "（" + o.title + "）");
         setDizzy(false);
-        $("match-label").textContent = ROUND_LABELS[G.match - tourOf(G.match).first];
-        $("opp-name").textContent = o.name;
+        $("match-label").textContent = roundLabel(G.match - tourOf(G.match).first);
+        $("opp-name").textContent = oppName(o);
       }
       function setDizzy(on){
         oppEl.classList.toggle("show-stars", !!on);
@@ -1790,7 +1972,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         renderHp(); renderHearts();
         showScreen("game");
         sfx("bell");
-        showBubble(o.intro, 3400);
+        showBubble(oppIntro(o), 3400);
         later(scheduleAttack, idx === 0 ? 2600 : 1700);
       }
       function scheduleAttack(){
@@ -1798,11 +1980,11 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         var o = OPPONENTS[G.match];
         var wait = o.idleMin + Math.random() * (o.idleMax - o.idleMin);
         if (G.match === 0 && G.tutorialStage === 0) {
-          showBubble("あいてが <span class='big'>ひかったら</span> よけよう！", wait + 600);
+          showBubble(t("tutGlow"), wait + 600);
         }
         if (o.pattern === "onetwo" && !G.saidTwo) {
           G.saidTwo = true;
-          showBubble("<span class='big'>2かい よけよう！</span>", wait + 600);
+          showBubble(t("twoDodges"), wait + 600);
         }
         later(function(){
           if (G.screen !== "game" || G.state === "over") return;
@@ -1868,10 +2050,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           G.seq.thirdArmed = false;
           G.state = "idle";
           oppEl.classList.add("pullback");
-          showPop("かたを ひいた！", "");
+          showPop(t("popShoulder"), "");
           if (!G.saidThird) {
             G.saidThird = true;
-            showBubble("<span class='big'>3発目が くる！</span> 光ったら よけよう", 1300);
+            showBubble(t("thirdComing"), 1300);
           }
           later(function(){
             oppEl.classList.remove("pullback");
@@ -1899,7 +2081,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         oppEl.classList.add("charging");
         if (!G.saidCharge) {
           G.saidCharge = true;
-          showBubble("タメている… <span class='big'>光ったら</span> よけよう！", o.chargeTime + 400);
+          showBubble(t("charging"), o.chargeTime + 400);
         }
         later(function(){
           oppEl.classList.remove("charging");
@@ -1921,7 +2103,9 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         sfx("glow");
         if (G.match === 0) {
           showHints(G.dodgeDirNeeded);
-          showBubble((G.dodgeDirNeeded === "left" ? "ひだり" : "みぎ") + "へ <span class='big'>よけよう！</span>", o.telegraph);
+          showBubble(isEn()
+            ? ("Dodge <span class='big'>" + (G.dodgeDirNeeded === "left" ? "left" : "right") + "!</span>")
+            : ((G.dodgeDirNeeded === "left" ? "ひだり" : "みぎ") + "へ <span class='big'>よけよう！</span>"), o.telegraph);
         }
         var dur = isFeint ? Math.max(420, o.telegraph * 0.62) : o.telegraph;
         later(function(){
@@ -1934,7 +2118,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         oppEl.classList.remove("glow", "lean-left", "lean-right");
         hideHints(); hideBubble();
         sfx("feint");
-        showPop("フェイント！", "");
+        showPop(t("popFeint"), "");
         G.state = "idle";
         /* the real attack comes quickly after the feint */
         later(function(){
@@ -1981,12 +2165,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         G.state = "stagger";
         oppEl.classList.add("stagger");
         setDizzy(true);
-        showPop("よけた！", "gold");
+        showPop(t("popDodged"), "gold");
         if (G.match === 0 && G.tutorialStage < 2) {
           G.tutorialStage = 1;
-          showBubble("<span class='big'>いまだ！ パンチ！</span>", o.stagger);
+          showBubble(t("nowPunch"), o.stagger);
         } else {
-          showBubble("<span class='big'>いまだ！ パンチ！</span>", Math.min(1500, o.stagger));
+          showBubble(t("nowPunch"), Math.min(1500, o.stagger));
         }
         starTimer = later(function(){
           if (G.state === "stagger") exitStagger(false);
@@ -2007,17 +2191,18 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         G.seq = null;
         oppEl.classList.remove("charging", "pullback");
         G.hearts--;
+        buzz(120);
         renderHearts();
         flashEl.className = "flash-red"; void flashEl.offsetWidth; flashEl.classList.add("show");
         stageEl.classList.remove("shake"); void stageEl.offsetWidth; stageEl.classList.add("shake");
         playerEl.classList.add("hurt");
-        showPop("いたっ！", "red");
+        showPop(t("popHurt"), "red");
         later(function(){ playerEl.classList.remove("hurt"); }, 380);
         if (G.hearts <= 0) {
           endMatch(false);
         } else {
           G.state = "idle";
-          if (G.match === 0) showBubble("あいての グローブと <span class='big'>反対</span>へ よけよう", 2200);
+          if (G.match === 0) showBubble(t("hitHint"), 2200);
           scheduleAttack();
         }
       }
@@ -2082,13 +2267,14 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         if (G.state === "stagger") {
           var o = OPPONENTS[G.match];
           sfx("counter");
-          showPop("カウンター！", "gold");
+          buzz(60);
+          showPop(t("popCounter"), "gold");
           hideBubble();
           oppDamaged(o.counter, true);
           if (G.state !== "over") {
             if (G.match === 0 && G.tutorialStage === 1) {
               G.tutorialStage = 2;
-              later(function(){ showBubble("そのちょうし！ <span class='big'>カウンター</span>で 大ダメージ！", 2400); }, 350);
+              later(function(){ showBubble(t("counterGreat"), 2400); }, 350);
             }
             exitStagger(true);
           }
@@ -2098,11 +2284,11 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
             /* guarded */
             sfx("guard");
             oppEl.classList.add("guard");
-            showPop("ガードされた！", "");
+            showPop(t("popGuarded"), "");
             later(function(){ oppEl.classList.remove("guard"); }, 420);
           } else {
             sfx("punch");
-            showPop("あたった！", "");
+            showPop(t("popHit"), "");
             oppDamaged(o2.normal, false);
           }
         }
@@ -2128,6 +2314,11 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         }
         renderShelf();
         $("result-art").innerHTML = won ? ART_WIN : ART_LOSE;
+        var artEl = $("result-art").firstElementChild;
+        if (artEl) {
+          if (won) artEl.setAttribute("alt", isEn() ? "Niinii cheering with both hands up" : "両手を上げて喜ぶにいに");
+          else artEl.setAttribute("aria-label", isEn() ? "Niinii feeling frustrated" : "くやしがるにいに");
+        }
         var row = $("trophy-row");
         row.innerHTML = "";
         for (var i = 0; i < 3; i++){
@@ -2138,23 +2329,31 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           row.appendChild(svg);
         }
         if (won && stage === 2) {
-          titleEl.textContent = "ゆうしょう！";
+          buzz([80, 60, 80, 60, 160]);
+          titleEl.textContent = isEn() ? "Champion!" : "ゆうしょう！";
           titleEl.className = "result-title win";
-          textEl.innerHTML = o.name + "を たおした！<br />" + tour.name + " ゆうしょう！<br />トロフィーを 手に入れたよ！"
-            + (!unreadable && !hasPendingWins() && records[tour.id].wins > 1 ? "<br />（" + records[tour.id].wins + "回目の ゆうしょう）" : "");
-          mainBtn.textContent = "トーナメント表を みる";
+          textEl.innerHTML = isEn()
+            ? ("You beat " + oppName(o) + "!<br />" + tourName(tour) + " Champion!<br />You got the trophy!"
+              + (!unreadable && !hasPendingWins() && records[tour.id].wins > 1 ? "<br />(Win #" + records[tour.id].wins + ")" : ""))
+            : (o.name + "を たおした！<br />" + tour.name + " ゆうしょう！<br />トロフィーを 手に入れたよ！"
+              + (!unreadable && !hasPendingWins() && records[tour.id].wins > 1 ? "<br />（" + records[tour.id].wins + "回目の ゆうしょう）" : ""));
+          mainBtn.textContent = t("btnBracket");
           mainBtn.onclick = function(){ viewTour = tour; renderBracket(); showScreen("bracket"); };
         } else if (won) {
-          titleEl.textContent = "しょうり！";
+          titleEl.textContent = isEn() ? "You Win!" : "しょうり！";
           titleEl.className = "result-title win";
-          textEl.innerHTML = o.name + "を たおした！<br />トーナメント表で 線が 赤く のびたよ。次の相手が 待っているよ。";
-          mainBtn.textContent = "トーナメント表を みる";
+          textEl.innerHTML = isEn()
+            ? ("You beat " + oppName(o) + "!<br />Your red line grew on the bracket. The next rival is waiting!")
+            : (o.name + "を たおした！<br />トーナメント表で 線が 赤く のびたよ。次の相手が 待っているよ。");
+          mainBtn.textContent = t("btnBracket");
           mainBtn.onclick = function(){ viewTour = tour; renderBracket(); showScreen("bracket"); };
         } else {
-          titleEl.textContent = "まけてしまった…";
+          titleEl.textContent = isEn() ? "You Lost..." : "まけてしまった…";
           titleEl.className = "result-title";
-          textEl.innerHTML = o.name + "は 強かった。<br />光ったら グローブと反対へ よけるのが コツだよ。";
-          mainBtn.textContent = "もう一度 たたかう";
+          textEl.innerHTML = isEn()
+            ? (oppName(o) + " was tough.<br />Tip: when it glows, dodge away from the glove.")
+            : (o.name + "は 強かった。<br />光ったら グローブと反対へ よけるのが コツだよ。");
+          mainBtn.textContent = t("btnFightAgain");
           mainBtn.onclick = function(){ startMatch(G.match); };
         }
         $("btn-result-retry").style.display = (won && stage < 2) ? "" : "none";
@@ -2253,24 +2452,22 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       });
 
       var muteBtns = document.querySelectorAll(".js-mute");
+      function syncToggle(el, on){
+        if (!el) return;
+        el.textContent = on ? t("on") : t("off");
+        el.classList.toggle("off", !on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      }
       function syncAudioUI(){
         var allOff = !settings.bgm && !settings.se;
         for (var i = 0; i < muteBtns.length; i++){
           muteBtns[i].querySelector(".icon-on").style.display = allOff ? "none" : "";
           muteBtns[i].querySelector(".icon-off").style.display = allOff ? "" : "none";
-          muteBtns[i].setAttribute("aria-label", allOff ? "音を出す" : "音を消す");
+          muteBtns[i].setAttribute("aria-label", allOff ? t("unmute") : t("mute"));
         }
-        var b = $("opt-bgm"), s = $("opt-se");
-        if (b){
-          b.textContent = settings.bgm ? "オン" : "オフ";
-          b.classList.toggle("off", !settings.bgm);
-          b.setAttribute("aria-pressed", settings.bgm ? "true" : "false");
-        }
-        if (s){
-          s.textContent = settings.se ? "オン" : "オフ";
-          s.classList.toggle("off", !settings.se);
-          s.setAttribute("aria-pressed", settings.se ? "true" : "false");
-        }
+        syncToggle($("opt-bgm"), settings.bgm);
+        syncToggle($("opt-se"), settings.se);
+        syncToggle($("opt-vib"), settings.vib);
       }
       function toggleMute(){
         ensureAudio();
@@ -2291,7 +2488,179 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         saveSettings();
         syncAudioUI();
       });
+      $("opt-vib").addEventListener("click", function(){
+        settings.vib = !settings.vib;
+        saveSettings();
+        syncAudioUI();
+        if (settings.vib) buzz(60);
+      });
+
+      /* ================= Reset records (options) ================= */
+      var resetDoneTimer = null;
+      $("btn-reset-records").addEventListener("click", function(){
+        $("reset-done").hidden = true;
+        $("reset-confirm").hidden = false;
+      });
+      $("btn-reset-no").addEventListener("click", function(){
+        $("reset-confirm").hidden = true;
+      });
+      $("btn-reset-yes").addEventListener("click", function(){
+        $("reset-confirm").hidden = true;
+        resetRecords();
+        var d = $("reset-done");
+        d.hidden = false;
+        clearTimeout(resetDoneTimer);
+        resetDoneTimer = setTimeout(function(){ d.hidden = true; }, 2600);
+      });
+
+      /* ================= Language ================= */
+      var UI_TEXT = {
+        ja: {
+          docTitle:"タイトル画面", logoAlt:"ミズーのにいにのボクシング", heroAlt:"赤いグローブでパンチを繰り出すにいに",
+          titleSub:"よけて、うつ！ タイミング勝負のトーナメント",
+          btnStart:"トーナメントへ", btnOptions:"オプション", guideSummary:"あそびかた",
+          howto1:"あいてが <span class=\"hl-gold\">黄色く光ったら</span> 合図。グローブのある側と<span class=\"hl\">反対</span>へ よけよう。",
+          howto2:"よけると あいてが ふらつく。<span class=\"hl\">星が出ている間に パンチ</span>で カウンター大ダメージ！",
+          howto3:"ふだんのパンチは 小ダメージ。あいてに ガードされることもあるよ。",
+          howto4:"パンチを受けると ハートが 1つ減る。<span class=\"hl\">3つ無くなると まけ</span>。",
+          titleNote:"ボタンでも キーボード（← → キーと スペース）でも あそべます。<br />音が出ます。右上のボタンで 消せます。",
+          gameLabel:"試合画面", heartsLabel:"にいに", heartsAria:"にいにのハート", hpLabel:"あいて HP",
+          dodgeL:"左よけ", dodgeLSub:"← キー", dodgeLAria:"左へよける",
+          punch:"パンチ", punchSub:"スペース キー", punchAria:"パンチ",
+          dodgeR:"右よけ", dodgeRSub:"→ キー", dodgeRAria:"右へよける",
+          controlsHint:"あいての グローブと 反対の むきへ よけると カウンターの チャンス！",
+          resultLabel:"結果画面", btnRetry:"もう一度 たたかう", btnToTitle:"タイトルへ もどる",
+          selectLabel:"大会マップ", selectTitle:"大会マップ", gymDoorAria:"ジムに はいる",
+          mapNote:"はじめてなら、手前のジムでチュートリアル！",
+          gymLabel:"ジム", gymTitle:"ジム", btnToMap:"マップへ もどる",
+          cabinetTitle:"トロフィーのたな", cupRailAria:"左右にスワイプしてトロフィーを見る",
+          navPrevAria:"左のトロフィーを見る", navNextAria:"右のトロフィーを見る",
+          shelfAria:"トロフィーの棚",
+          btnGymEnter:"チュートリアル トーナメントに でる",
+          bracketLabel:"トーナメント表",
+          optionsLabel:"オプション", optionsTitle:"オプション", optListAria:"音の設定",
+          optSe:"こうかおん", optVib:"バイブレーション",
+          btnReset:"記録のリセット", resetMsg:"本当に記録を消しますか？",
+          btnResetYes:"消す", btnResetNo:"やめる", resetDone:"記録を消しました"
+        },
+        en: {
+          docTitle:"Title screen", logoAlt:"Mizu's Niinii Boxing", heroAlt:"Niinii throwing a punch with red gloves",
+          titleSub:"Dodge, then punch! A timing tournament.",
+          btnStart:"Tournament", btnOptions:"Options", guideSummary:"How to Play",
+          howto1:"When your rival <span class=\"hl-gold\">glows yellow</span>, that's the sign! Dodge to the <span class=\"hl\">opposite</span> side of the glowing glove.",
+          howto2:"Dodge and your rival wobbles. <span class=\"hl\">Punch while the stars are out</span> for a big counter hit!",
+          howto3:"Normal punches do small damage, and sometimes they get blocked.",
+          howto4:"Getting hit costs 1 heart. <span class=\"hl\">Lose all 3 and it's over</span>.",
+          titleNote:"Play with the buttons or the keyboard (arrow keys and Space).<br />Sound is on. Use the button at the top right to mute.",
+          gameLabel:"Match screen", heartsLabel:"Niinii", heartsAria:"Niinii's hearts", hpLabel:"Rival HP",
+          dodgeL:"Dodge Left", dodgeLSub:"← Key", dodgeLAria:"Dodge left",
+          punch:"Punch", punchSub:"Space Key", punchAria:"Punch",
+          dodgeR:"Dodge Right", dodgeRSub:"→ Key", dodgeRAria:"Dodge right",
+          controlsHint:"Dodge away from the glove for a counter chance!",
+          resultLabel:"Result screen", btnRetry:"Fight Again", btnToTitle:"Back to Title",
+          selectLabel:"Tournament Map", selectTitle:"Tournament Map", gymDoorAria:"Enter the Gym",
+          mapNote:"New here? Try the tutorial at the gym!",
+          gymLabel:"Gym", gymTitle:"Gym", btnToMap:"Back to Map",
+          cabinetTitle:"Trophy Shelf", cupRailAria:"Swipe left or right to see the trophies",
+          navPrevAria:"See trophies on the left", navNextAria:"See trophies on the right",
+          shelfAria:"Trophy shelf",
+          btnGymEnter:"Enter the Tutorial Tournament",
+          bracketLabel:"Tournament Bracket",
+          optionsLabel:"Options", optionsTitle:"Options", optListAria:"Settings",
+          optSe:"Sound Effects", optVib:"Vibration",
+          btnReset:"Reset Records", resetMsg:"Delete all records?",
+          btnResetYes:"Delete", btnResetNo:"Cancel", resetDone:"Records deleted."
+        }
+      };
+      function applyLang(){
+        var u = UI_TEXT[settings.lang];
+        document.documentElement.lang = settings.lang;
+        document.body.classList.toggle("lang-en", isEn());
+        $("lang-ja").classList.toggle("on", !isEn());
+        $("lang-en").classList.toggle("on", isEn());
+        $("lang-ja").setAttribute("aria-pressed", isEn() ? "false" : "true");
+        $("lang-en").setAttribute("aria-pressed", isEn() ? "true" : "false");
+        screenTitle.setAttribute("aria-label", u.docTitle);
+        var logo = document.querySelector(".game-logo");
+        if (logo) logo.setAttribute("alt", u.logoAlt);
+        var hero = document.querySelector(".title-hero");
+        if (hero) hero.setAttribute("alt", u.heroAlt);
+        $("title-sub").textContent = u.titleSub;
+        $("btn-start").textContent = u.btnStart;
+        $("btn-options").textContent = u.btnOptions;
+        $("guide-summary").textContent = u.guideSummary;
+        $("howto-1").innerHTML = u.howto1;
+        $("howto-2").innerHTML = u.howto2;
+        $("howto-3").innerHTML = u.howto3;
+        $("howto-4").innerHTML = u.howto4;
+        $("title-note").innerHTML = u.titleNote;
+        screenGame.setAttribute("aria-label", u.gameLabel);
+        $("hearts-label").textContent = u.heartsLabel;
+        heartsEl.setAttribute("aria-label", u.heartsAria);
+        $("hp-label").textContent = u.hpLabel;
+        $("ctl-dodge-l-main").textContent = u.dodgeL;
+        $("ctl-dodge-l-sub").textContent = u.dodgeLSub;
+        $("btn-dodge-left").setAttribute("aria-label", u.dodgeLAria);
+        $("ctl-punch-main").textContent = u.punch;
+        $("ctl-punch-sub").textContent = u.punchSub;
+        $("btn-punch").setAttribute("aria-label", u.punchAria);
+        $("ctl-dodge-r-main").textContent = u.dodgeR;
+        $("ctl-dodge-r-sub").textContent = u.dodgeRSub;
+        $("btn-dodge-right").setAttribute("aria-label", u.dodgeRAria);
+        $("controls-hint").textContent = u.controlsHint;
+        screenResult.setAttribute("aria-label", u.resultLabel);
+        $("btn-result-retry").textContent = u.btnRetry;
+        $("btn-result-title").textContent = u.btnToTitle;
+        screenSelect.setAttribute("aria-label", u.selectLabel);
+        $("select-title").textContent = u.selectTitle;
+        $("btn-select-title").textContent = u.btnToTitle;
+        $("btn-gym-door").setAttribute("aria-label", u.gymDoorAria);
+        $("map-note").textContent = u.mapNote;
+        screenGym.setAttribute("aria-label", u.gymLabel);
+        $("gym-title").textContent = u.gymTitle;
+        $("btn-gym-map").textContent = u.btnToMap;
+        $("cabinet-title").textContent = u.cabinetTitle;
+        $("cup-rail").setAttribute("aria-label", u.cupRailAria);
+        $("shelf-gym").setAttribute("aria-label", u.shelfAria);
+        var navPrev = document.querySelector(".cabinet-nav.prev"), navNext = document.querySelector(".cabinet-nav.next");
+        if (navPrev) navPrev.setAttribute("aria-label", u.navPrevAria);
+        if (navNext) navNext.setAttribute("aria-label", u.navNextAria);
+        $("btn-gym-enter").textContent = u.btnGymEnter;
+        screenBracket.setAttribute("aria-label", u.bracketLabel);
+        $("btn-bracket-title").textContent = u.btnToMap;
+        /* placeholders on screens that are re-rendered when shown */
+        $("bracket-name").textContent = tourName(viewTour);
+        $("match-label").textContent = roundLabel(G.match - tourOf(G.match).first);
+        $("opp-name").textContent = oppName(OPPONENTS[G.match]);
+        $("result-title").textContent = isEn() ? "You Win!" : "しょうり！";
+        $("btn-result-main").textContent = t("btnBracket");
+        screenOptions.setAttribute("aria-label", u.optionsLabel);
+        $("options-title").textContent = u.optionsTitle;
+        $("btn-options-title").textContent = u.btnToTitle;
+        $("opt-list").setAttribute("aria-label", u.optListAria);
+        $("opt-se-label").textContent = u.optSe;
+        $("opt-vib-label").textContent = u.optVib;
+        $("shelf-options").setAttribute("aria-label", u.shelfAria);
+        $("btn-reset-records").textContent = u.btnReset;
+        $("reset-msg").textContent = u.resetMsg;
+        $("btn-reset-yes").textContent = u.btnResetYes;
+        $("btn-reset-no").textContent = u.btnResetNo;
+        $("reset-done").textContent = u.resetDone;
+        syncAudioUI();
+        renderShelf();
+        if (G.screen === "select") renderSelect();
+        if (G.screen === "bracket") renderBracket();
+      }
+      function setLang(l){
+        if (settings.lang === l) return;
+        settings.lang = l;
+        saveSettings();
+        applyLang();
+      }
+      $("lang-ja").addEventListener("click", function(){ setLang("ja"); });
+      $("lang-en").addEventListener("click", function(){ setLang("en"); });
       syncAudioUI();
+      applyLang();
 
       renderHearts();
       renderShelf();
