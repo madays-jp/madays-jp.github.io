@@ -1316,14 +1316,14 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         return html + '</div>';
       }
       /* Presentation only. Saved records store totals, not a win history.
-         Interleave each tournament's first, second, … cup. One unearned
-         silhouette per empty tournament and a single space for the next win. */
+         One cup per tournament: repeat wins raise the count on its plate
+         instead of adding more cups. One unearned silhouette per empty
+         tournament and a single space for the next win. */
       function renderGymShelf(cabinet){
         var rail = $("cup-rail"), prev = cabinet.querySelector(".prev"), next = cabinet.querySelector(".next");
         var totals = TOURNAMENTS.map(function(t){return unreadable ? 0 : records[t.id].wins;});
-        var a = BigInt(Math.max(1,totals[0])), b = BigInt(Math.max(1,totals[1]));
-        var paired = a < b ? a : b, zero = BigInt(0), one = BigInt(1), two = BigInt(2);
-        var size = a+b+two, limit = BigInt(48), last = size>limit ? size-limit : zero;
+        var zero = BigInt(0), one = BigInt(1);
+        var size = BigInt(TOURNAMENTS.length + 2), limit = BigInt(48), last = size>limit ? size-limit : zero;
         var start = zero;
         var summary = cabinet.querySelector(".cup-summary");
         summary.innerHTML = unreadable ? "記録を確認できません" : totals[0]>1 || totals[1]>1 ?
@@ -1338,12 +1338,9 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           }else if(n===size-one){
             kind = "future"; label = unreadable ? "空き" : "つぎの１こ"; body = ""; plate = label;
           }else{
-            var i=n-one, inPair=i<two*paired;
-            var side=inPair ? Number(i%two) : a>b ? 0 : 1;
-            var number=(inPair ? i/two : i-paired)+one;
+            var side = Number(n - one);
             var name=TOURNAMENTS[side].short, has=totals[side]>0;
-            var caption = unreadable ? "確認できません" : !has ? "まだ ない" :
-              totals[side]===1 ? "優勝 1回" : number+"回目";
+            var caption = unreadable ? "確認できません" : !has ? "まだ ない" : "優勝 " + totals[side] + "回";
             kind = TOURNAMENTS[side].id+(has?" earned":" unwon");
             label = name+" "+caption;
             body = trophySvg(TOURNAMENTS[side]);
