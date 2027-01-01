@@ -101,6 +101,16 @@
         transition:transform .06s, box-shadow .06s;
       }
       .btn-start:active{ transform:translateY(4px); box-shadow:0 2px 0 var(--ink); }
+      .btn-options{
+        margin-top:12px; width:100%; max-width:400px;
+        background:#fff; color:var(--ink); font-size:1.05rem; font-weight:800;
+        border:3px solid var(--ink); border-radius:999px; padding:.6rem 1rem;
+        box-shadow:0 4px 0 var(--ink);
+        transition:transform .06s, box-shadow .06s;
+      }
+      .btn-options:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+      #screen-options{ padding:14px 6px 22px; align-items:center; }
+      #screen-options .shelf{ margin-top:16px; }
       .title-note{ color:#9aa3d6; font-size:.8rem; font-weight:700; margin-top:14px; line-height:1.6; }
 
       /* ---------- game HUD ---------- */
@@ -354,7 +364,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 .guide summary{color:#fff;padding:7px;cursor:pointer;font-weight:800}
 .guide .howto{margin:6px 0}
 .title-note{font-size:11px;line-height:1.45;margin:4px 0 0;text-wrap:balance;color:#ced6ee}
-@media(max-height:665px){.title-badge{font-size:11px;padding:3px 9px}#screen-title{padding:8px 12px}.title-hero{width:min(43dvh,76vw);margin-top:5px}.btn-start{margin-top:10px;padding:8px 5px}.guide{margin-top:8px}.guide summary{padding:4px;font-size:14px}.title-note{font-size:10.5px;line-height:1.32}h1.game-title-logo{margin-top:4px}.btn-mute-title{top:5px;right:5px}}
+@media(max-height:665px){.title-badge{font-size:11px;padding:3px 9px}#screen-title{padding:8px 12px}.title-hero{width:min(43dvh,76vw);margin-top:5px}.btn-start{margin-top:10px;padding:8px 5px}.btn-options{margin-top:8px;padding:6px 5px}.guide{margin-top:8px}.guide summary{padding:4px;font-size:14px}.title-note{font-size:10.5px;line-height:1.32}h1.game-title-logo{margin-top:4px}.btn-mute-title{top:5px;right:5px}}
 #screen-game{flex:none;height:100dvh;min-height:515px;padding:max(8px,env(safe-area-inset-top)) 10px 0;gap:8px}
 .hud{padding:6px 9px 9px;flex:none}
 .hud-top{gap:7px}.hud-top .opp-name{font-size:clamp(15px,4.6vw,19px)}
@@ -769,7 +779,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         <img class="title-hero" src="assets/niini-title.webp" alt="赤いグローブでパンチを繰り出すにいに" />
 
 <button class="btn-start" id="btn-start" type="button">トーナメントへ</button>
-<div class="shelf" id="shelf-title" aria-label="トロフィーの棚"></div>
+<button class="btn-options" id="btn-options" type="button">オプション</button>
 <details class="guide"><summary>あそびかた</summary><div class="howto">
 
           <ol>
@@ -1038,6 +1048,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         <button class="btn-run" id="btn-run" type="button" style="display:none"></button>
       </section>
 
+      <!-- ================= OPTIONS ================= -->
+      <section class="screen" id="screen-options" aria-label="オプション">
+        <div class="sub-top">
+          <h2 class="sub-title">オプション</h2>
+          <button class="btn-back" id="btn-options-title" type="button">タイトルへ もどる</button>
+        </div>
+        <div class="shelf" id="shelf-options" aria-label="トロフィーの棚"></div>
+      </section>
+
     </div>
 
     <script>
@@ -1169,7 +1188,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
       /* ================= DOM ================= */
       function $(id){ return document.getElementById(id); }
-      var screenTitle = $("screen-title"), screenGame = $("screen-game"), screenResult = $("screen-result"), screenBracket = $("screen-bracket"), screenSelect = $("screen-select"), screenGym = $("screen-gym");
+      var screenTitle = $("screen-title"), screenGame = $("screen-game"), screenResult = $("screen-result"), screenBracket = $("screen-bracket"), screenSelect = $("screen-select"), screenGym = $("screen-gym"), screenOptions = $("screen-options");
       var stageEl = $("stage"), oppEl = $("opp"), oppImg = $("opp-img"), playerEl = $("player");
       var bubbleEl = $("bubble"), popEl = $("pop-msg"), dmgEl = $("dmg-num"), flashEl = $("flash-red");
       var hpFill = $("hp-fill"), hpNum = $("hp-num"), heartsEl = $("hearts");
@@ -1401,7 +1420,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
 
       function renderShelf(){
         syncRecords();
-        var a = $("shelf-title"), b = $("shelf-select"), c = $("shelf-gym");
+        var a = $("shelf-options"), b = $("shelf-select"), c = $("shelf-gym");
         if (a) a.innerHTML = shelfHtml();
         if (b) b.innerHTML = shelfHtml();
         if (c) renderGymShelf(c);
@@ -1632,6 +1651,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         screenBracket.classList.toggle("active", name === "bracket");
         screenSelect.classList.toggle("active", name === "select");
         screenGym.classList.toggle("active", name === "gym");
+        screenOptions.classList.toggle("active", name === "options");
         window.scrollTo(0, 0);
       }
       var bubbleTimer = null;
@@ -2150,6 +2170,14 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       $("btn-gym-map").addEventListener("click", function(){
         renderSelect();
         showScreen("select");
+      });
+      $("btn-options").addEventListener("click", function(){
+        ensureAudio(); startBgm();
+        renderShelf();
+        showScreen("options");
+      });
+      $("btn-options-title").addEventListener("click", function(){
+        showScreen("title");
       });
       $("btn-gym-enter").addEventListener("click", function(){
         var tour = null;
