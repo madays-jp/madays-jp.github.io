@@ -1118,6 +1118,41 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         } catch (e) { return null; }
       }
       var records = freshRecords(), pending = { tutorial:0, main:0 }, unreadable = false;
+      var retryDelay = [900, 3000, 9000], retryStep = 0, retryTimer = null;
+      function hasPendingWins(){ return pending.tutorial > 0 || pending.main > 0; }
+      function retryWins(){
+        if (!hasPendingWins()) return;
+        if (document.hidden) syncRecords();
+        else renderShelf();
+      }
+      function scheduleWinRetry(){
+        clearTimeout(retryTimer);
+        retryTimer = null;
+        if (!hasPendingWins()) { retryStep = 0; return; }
+        if (!document.hidden && retryStep < retryDelay.length) {
+          retryTimer = setTimeout(function(){
+            retryStep++;
+            retryWins();
+          }, retryDelay[retryStep]);
+        }
+      }
+      // Exit is best effort. Do not create a second save store or overwrite unreadable records.
+      var refreshOnReturn = false;
+      function flushOnHide(){
+        if (!hasPendingWins()) return;
+        refreshOnReturn = true;
+        syncRecords();
+      }
+      function retryOnReturn(){
+        if (document.hidden || (!refreshOnReturn && !hasPendingWins())) return;
+        refreshOnReturn = false;
+        renderShelf();
+      }
+      document.addEventListener("visibilitychange", function(){
+        if (document.hidden) flushOnHide(); else retryOnReturn();
+      });
+      window.addEventListener("pagehide", flushOnHide);
+      window.addEventListener("pageshow", retryOnReturn);
       function syncRecords(){
         // Only merge this page's uncommitted wins into a readable v3/v4 record.
         var current = loadRecords(), warning = $("record-warning");
@@ -1125,8 +1160,11 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         if (current) {
           records = current;
           if (pending.tutorial || pending.main) {
-            TOURNAMENTS.forEach(function(t){ records[t.id].wins += pending[t.id]; });
-            for (var attempt = 0; attempt < 2; attempt++) {
+            var safe = TOURNAMENTS.every(function(t){
+              return Number.isSafeInteger(records[t.id].wins + pending[t.id]);
+            });
+            if (safe) TOURNAMENTS.forEach(function(t){ records[t.id].wins += pending[t.id]; });
+            for (var attempt = 0; safe && attempt < 2; attempt++) {
               try {
                 window.localStorage.setItem(SAVE_KEY, JSON.stringify(records));
                 pending.tutorial = pending.main = 0;
@@ -1135,10 +1173,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
             }
           }
         }
-        warning.textContent = pending.tutorial || pending.main
-          ? "優勝回数は未保存です。画面を移ると保存をやり直します。"
+        // A failed write must not increase the saved totals on the shelf.
+        if (current && hasPendingWins() && safe) {
+          TOURNAMENTS.forEach(function(t){ records[t.id].wins -= pending[t.id]; });
+        }
+        scheduleWinRetry();
+        warning.textContent = hasPendingWins()
+          ? "優勝は未保存。閉じずに画面を移ると再試行します。"
           : unreadable ? "記録が読めません。上書きせずに保護しています。" : "";
-        warning.hidden = !warning.textContent;
+        warning.hidden = !warning.textContent || !!(G && G.screen === "game");
       }
 
       function shelfHtml(){
@@ -1817,7 +1860,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         if (won) {
           ts.stage = Math.max(ts.stage, stage + 1);
           ts.lost = false;
-          if (stage === 2) pending[tour.id]++;
+          if (stage === 2) { pending[tour.id]++; retryStep = 0; }
         } else {
           // A replay can be a round earlier than the next scheduled match.
           ts.stage = stage;
@@ -1838,7 +1881,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           titleEl.textContent = "ゆうしょう！";
           titleEl.className = "result-title win";
           textEl.innerHTML = o.name + "を たおした！<br />" + tour.name + " ゆうしょう！<br />トロフィーを 手に入れたよ！"
-            + (!unreadable && records[tour.id].wins > 1 ? "<br />（" + records[tour.id].wins + "回目の ゆうしょう）" : "");
+            + (!unreadable && !hasPendingWins() && records[tour.id].wins > 1 ? "<br />（" + records[tour.id].wins + "回目の ゆうしょう）" : "");
           mainBtn.textContent = "トーナメント表を みる";
           mainBtn.onclick = function(){ viewTour = tour; renderBracket(); showScreen("bracket"); };
         } else if (won) {
