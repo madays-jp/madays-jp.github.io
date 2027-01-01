@@ -111,6 +111,22 @@
       .btn-options:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
       #screen-options{ padding:14px 6px 22px; align-items:center; }
       #screen-options .shelf{ margin-top:16px; }
+      .opt-list{
+        width:100%; max-width:400px; margin-top:16px;
+        background:var(--paper); border:3px solid var(--ink); border-radius:18px;
+        box-shadow:0 5px 0 var(--ink); padding:6px 14px;
+      }
+      .opt-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; }
+      .opt-row + .opt-row{ border-top:2px solid #e8e2d2; }
+      .opt-label{ font-weight:800; font-size:1rem; }
+      .opt-toggle{
+        min-width:96px; min-height:44px; padding:.4rem 1rem;
+        background:var(--blue); color:#fff; font-weight:800; font-size:.95rem;
+        border:2.5px solid var(--ink); border-radius:999px; box-shadow:0 3px 0 var(--ink);
+        transition:transform .06s, box-shadow .06s;
+      }
+      .opt-toggle.off{ background:#fff; color:var(--muted); }
+      .opt-toggle:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
       .title-note{ color:#9aa3d6; font-size:.8rem; font-weight:700; margin-top:14px; line-height:1.6; }
 
       /* ---------- game HUD ---------- */
@@ -1054,6 +1070,16 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           <h2 class="sub-title">オプション</h2>
           <button class="btn-back" id="btn-options-title" type="button">タイトルへ もどる</button>
         </div>
+        <div class="opt-list" aria-label="音の設定">
+          <div class="opt-row">
+            <span class="opt-label">BGM</span>
+            <button class="opt-toggle" id="opt-bgm" type="button" aria-pressed="true">オン</button>
+          </div>
+          <div class="opt-row">
+            <span class="opt-label">こうかおん</span>
+            <button class="opt-toggle" id="opt-se" type="button" aria-pressed="true">オン</button>
+          </div>
+        </div>
         <div class="shelf" id="shelf-options" aria-label="トロフィーの棚"></div>
       </section>
 
@@ -1063,8 +1089,19 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
     (function(){
       "use strict";
 
+      /* ================= Settings (sound) ================= */
+      var SETTINGS_KEY = "niini-boxing-settings-v1";
+      var settings = { bgm: true, se: true };
+      try {
+        var savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+        if (savedSettings) settings = { bgm: savedSettings.bgm !== false, se: savedSettings.se !== false };
+      } catch(e){ settings = { bgm: true, se: true }; }
+      function saveSettings(){
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch(e){}
+      }
+
       /* ================= Audio ================= */
-      var actx = null, masterGain = null, muted = false, bgmTimer = null, bgmStep = 0;
+      var actx = null, masterGain = null, bgmTimer = null, bgmStep = 0;
       function ensureAudio(){
         if (actx) { if (actx.state === "suspended") actx.resume(); return; }
         try {
@@ -1072,12 +1109,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
           if (!AC) return;
           actx = new AC();
           masterGain = actx.createGain();
-          masterGain.gain.value = muted ? 0 : 0.9;
+          masterGain.gain.value = 0.9;
           masterGain.connect(actx.destination);
         } catch(e){ actx = null; }
       }
       function tone(freq, t0, dur, type, vol, slideTo){
-        if (!actx || muted) return;
+        if (!actx) return;
         var o = actx.createOscillator(), g = actx.createGain();
         o.type = type || "square";
         o.frequency.setValueAtTime(freq, t0);
@@ -1089,7 +1126,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
         o.start(t0); o.stop(t0 + dur + 0.05);
       }
       function noiseBurst(t0, dur, vol, freqFrom, freqTo){
-        if (!actx || muted) return;
+        if (!actx) return;
         var len = Math.max(1, Math.floor(actx.sampleRate * dur));
         var buf = actx.createBuffer(1, len, actx.sampleRate);
         var d = buf.getChannelData(0);
@@ -1104,7 +1141,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       }
       function sfx(name){
         ensureAudio();
-        if (!actx || muted) return;
+        if (!actx || !settings.se) return;
         var t = actx.currentTime;
         if (name === "punch") { noiseBurst(t, 0.1, 0.5, 900, 200); tone(150, t, 0.12, "sine", 0.35, 60); }
         else if (name === "counter") { noiseBurst(t, 0.16, 0.7, 1400, 150); tone(200, t, 0.22, "sine", 0.5, 50); tone(880, t + 0.02, 0.1, "square", 0.1); tone(1320, t + 0.07, 0.12, "square", 0.1); }
@@ -1130,7 +1167,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       var BASS = [131,0,196,0, 131,0,196,0, 175,0,220,0, 196,0,147,0,
                   131,0,196,0, 175,0,220,0, 131,0,147,0, 131,0,0,0];
       function bgmTick(){
-        if (!actx || muted) return;
+        if (!actx || !settings.bgm) return;
         var t = actx.currentTime + 0.03;
         var i = bgmStep % 32;
         if (MELODY[i]) tone(MELODY[i], t, 0.16, "triangle", 0.075);
@@ -2216,17 +2253,45 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
       });
 
       var muteBtns = document.querySelectorAll(".js-mute");
-      function toggleMute(){
-        ensureAudio();
-        muted = !muted;
-        if (masterGain) masterGain.gain.value = muted ? 0 : 0.9;
+      function syncAudioUI(){
+        var allOff = !settings.bgm && !settings.se;
         for (var i = 0; i < muteBtns.length; i++){
-          muteBtns[i].querySelector(".icon-on").style.display = muted ? "none" : "";
-          muteBtns[i].querySelector(".icon-off").style.display = muted ? "" : "none";
-          muteBtns[i].setAttribute("aria-label", muted ? "音を出す" : "音を消す");
+          muteBtns[i].querySelector(".icon-on").style.display = allOff ? "none" : "";
+          muteBtns[i].querySelector(".icon-off").style.display = allOff ? "" : "none";
+          muteBtns[i].setAttribute("aria-label", allOff ? "音を出す" : "音を消す");
+        }
+        var b = $("opt-bgm"), s = $("opt-se");
+        if (b){
+          b.textContent = settings.bgm ? "オン" : "オフ";
+          b.classList.toggle("off", !settings.bgm);
+          b.setAttribute("aria-pressed", settings.bgm ? "true" : "false");
+        }
+        if (s){
+          s.textContent = settings.se ? "オン" : "オフ";
+          s.classList.toggle("off", !settings.se);
+          s.setAttribute("aria-pressed", settings.se ? "true" : "false");
         }
       }
+      function toggleMute(){
+        ensureAudio();
+        var bothOn = settings.bgm && settings.se;
+        settings.bgm = !bothOn;
+        settings.se = !bothOn;
+        saveSettings();
+        syncAudioUI();
+      }
       for (var mi = 0; mi < muteBtns.length; mi++) muteBtns[mi].addEventListener("click", toggleMute);
+      $("opt-bgm").addEventListener("click", function(){
+        settings.bgm = !settings.bgm;
+        saveSettings();
+        syncAudioUI();
+      });
+      $("opt-se").addEventListener("click", function(){
+        settings.se = !settings.se;
+        saveSettings();
+        syncAudioUI();
+      });
+      syncAudioUI();
 
       renderHearts();
       renderShelf();
