@@ -1187,7 +1187,11 @@ body.lang-en .gd-ja{ display:none; }
       var STR = {
         ja: {
           on:"オン", off:"オフ",
-          mute:"音を消す", unmute:"音を出す",
+          mute:"音を消す", unmute:"音を出す", enableBoth:"BGMとこうかおんを両方オンにする",
+          resetPending:"未保存の優勝を守るため、記録は消しませんでした。",
+          resetRead:"記録を読めないため、消しませんでした。",
+          resetChanged:"記録が更新されました。消さずに残しました。",
+          resetFailed:"記録を消せませんでした。もう一度お試しください。",
           niinii:"にいに",
           shelfTitle:"トロフィーの たな",
           notYet:"まだ ない", cantCheck:"確認できません", cantCheckRecords:"記録を確認できません",
@@ -1212,7 +1216,11 @@ body.lang-en .gd-ja{ display:none; }
         },
         en: {
           on:"On", off:"Off",
-          mute:"Mute sound", unmute:"Unmute sound",
+          mute:"Mute sound", unmute:"Unmute sound", enableBoth:"Turn on music and sound effects",
+          resetPending:"Reset canceled to protect an unsaved win.",
+          resetRead:"Can't read records. Nothing was deleted.",
+          resetChanged:"Records changed. Nothing was deleted.",
+          resetFailed:"Couldn't delete records. Please try again.",
           niinii:"Niinii",
           shelfTitle:"Trophy Shelf",
           notYet:"Not yet", cantCheck:"Can't check", cantCheckRecords:"Can't check records",
@@ -1546,11 +1554,23 @@ body.lang-en .gd-ja{ display:none; }
 
       /* Reset the saved trophy records only. Settings (sound / vibration /
          language) live under a different key and are never touched here. */
-      function resetRecords(){
-        records = freshRecords();
-        pending.tutorial = 0; pending.main = 0; retryStep = 0;
-        try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(records)); } catch(e){}
+      function resetProblem(expected){
+        if (hasPendingWins()) return t("resetPending");
+        var current = loadRecords();
+        if (!current) return t("resetRead");
+        if (unreadable || JSON.stringify(current) !== expected) {
+          renderShelf();
+          return t("resetChanged");
+        }
+        return "";
+      }
+      function resetRecords(expected){
+        var problem = resetProblem(expected);
+        if (problem) return problem;
+        try { window.localStorage.setItem(SAVE_KEY, JSON.stringify(freshRecords())); }
+        catch(e){ return t("resetFailed"); }
         renderShelf();
+        return "";
       }
       /* Presentation only. Saved records store totals, not a win history.
          One cup per tournament: repeat wins raise the count on its plate
@@ -2413,6 +2433,7 @@ body.lang-en .gd-ja{ display:none; }
         showScreen("options");
       });
       $("btn-options-title").addEventListener("click", function(){
+        closeReset();
         showScreen("title");
       });
       $("btn-gym-enter").addEventListener("click", function(){
@@ -2463,7 +2484,7 @@ body.lang-en .gd-ja{ display:none; }
         for (var i = 0; i < muteBtns.length; i++){
           muteBtns[i].querySelector(".icon-on").style.display = allOff ? "none" : "";
           muteBtns[i].querySelector(".icon-off").style.display = allOff ? "" : "none";
-          muteBtns[i].setAttribute("aria-label", allOff ? t("unmute") : t("mute"));
+          muteBtns[i].setAttribute("aria-label", allOff ? t("unmute") : settings.bgm && settings.se ? t("mute") : t("enableBoth"));
         }
         syncToggle($("opt-bgm"), settings.bgm);
         syncToggle($("opt-se"), settings.se);
@@ -2496,21 +2517,32 @@ body.lang-en .gd-ja{ display:none; }
       });
 
       /* ================= Reset records (options) ================= */
-      var resetDoneTimer = null;
-      $("btn-reset-records").addEventListener("click", function(){
+      var resetDoneTimer = null, resetSnapshot = null;
+      function closeReset(){
+        clearTimeout(resetDoneTimer);
+        resetSnapshot = null;
+        $("reset-confirm").hidden = true;
         $("reset-done").hidden = true;
+      }
+      function resetResult(problem){
+        closeReset();
+        var d = $("reset-done");
+        d.textContent = problem || UI_TEXT[settings.lang].resetDone;
+        d.style.color = problem ? "#ffe090" : "";
+        d.hidden = false;
+        if (!problem) resetDoneTimer = setTimeout(function(){ d.hidden = true; }, 2600);
+      }
+      $("btn-reset-records").addEventListener("click", function(){
+        closeReset();
+        var snapshot = JSON.stringify(records);
+        var problem = resetProblem(snapshot);
+        if (problem) return resetResult(problem);
+        resetSnapshot = snapshot;
         $("reset-confirm").hidden = false;
       });
-      $("btn-reset-no").addEventListener("click", function(){
-        $("reset-confirm").hidden = true;
-      });
+      $("btn-reset-no").addEventListener("click", closeReset);
       $("btn-reset-yes").addEventListener("click", function(){
-        $("reset-confirm").hidden = true;
-        resetRecords();
-        var d = $("reset-done");
-        d.hidden = false;
-        clearTimeout(resetDoneTimer);
-        resetDoneTimer = setTimeout(function(){ d.hidden = true; }, 2600);
+        if (resetSnapshot !== null) resetResult(resetRecords(resetSnapshot));
       });
 
       /* ================= Language ================= */
