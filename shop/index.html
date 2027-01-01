@@ -933,6 +933,12 @@
         padding: 8px 14px; min-height: 38px;
       }
       #bodyPanel .body-btn:active { background: var(--teal-deep); }
+      #bodyPanel .body-soon {
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 2px solid var(--teal); color: var(--teal-deep); background: #fff;
+        font-weight: 700; font-size: 13px; border-radius: 999px;
+        padding: 6px 14px; min-height: 38px; box-sizing: border-box;
+      }
       #bodyPanel .body-close {
         appearance: none; border: 0; cursor: pointer; background: transparent;
         color: #2c2118; font: inherit; font-size: 13.5px; font-weight: 700;
@@ -1190,6 +1196,16 @@
                       </div>
                     </div>
                   </div>
+                  <div class="body-app">
+                    <img src="assets/game-karada-zukan.webp" alt="" loading="lazy" />
+                    <div class="body-app-main">
+                      <p class="body-app-name" data-i18n="bodyAnatomyName">ミズーママのからだ図鑑</p>
+                      <p class="body-app-desc" data-i18n="bodyAnatomyBody">筋肉の名前を調べたり、骨格を指で動かして学べる図鑑アプリです。診断や治療のためのものではありません。</p>
+                      <div class="body-btns">
+                        <span class="body-soon" data-i18n="bodyAnatomySoon">準備中</span>
+                      </div>
+                    </div>
+                  </div>
                   <div class="body-btns">
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BN56NM+4QVE+5YJRM" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyNiplux">NIPLUXのマッサージ・美容家電を見てみる</a>
                     <a class="body-btn" href="https://px.a8.net/svt/ejp?a8mat=4BJ320+BBTY5U+Y92+BKRN6A" target="_blank" rel="nofollow sponsored noopener" data-i18n="bodyHandPad">リラックスハンドパッド（手のマッサージ）を見てみる</a>
@@ -1403,6 +1419,9 @@
             bodyCareTitle: "ママのからだケア",
             bodyTsuboName: "ミズーママのツボ講座",
             bodyTsuboBody: "気になる不調から、ツボの場所を探せるアプリです。",
+            bodyAnatomyName: "ミズーママのからだ図鑑",
+            bodyAnatomyBody: "筋肉の名前を調べたり、骨格を指で動かして学べる図鑑アプリです。診断や治療のためのものではありません。",
+            bodyAnatomySoon: "準備中",
             bodyNiplux: "NIPLUXのマッサージ・美容家電を見てみる",
             bodyHandPad: "リラックスハンドパッド（手のマッサージ）を見てみる",
             bodyTherapist: "ハンドセラピスト講座を見てみる",
@@ -1523,6 +1542,9 @@
             bodyCareTitle: "Mama's Body Care",
             bodyTsuboName: "Mizu Mama's Acupressure Lessons",
             bodyTsuboBody: "An app that helps you find acupressure points by the symptom you feel.",
+            bodyAnatomyName: "Mizu Mama's Body Atlas",
+            bodyAnatomyBody: "An atlas app for looking up muscle names and learning by moving a skeleton with your fingers. Not for diagnosis or treatment.",
+            bodyAnatomySoon: "Coming soon",
             bodyNiplux: "NIPLUX massage & beauty appliances",
             bodyHandPad: "Relax Hand Pad hand massager",
             bodyTherapist: "Hand Therapist & Reflexology course",
